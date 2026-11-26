@@ -44,7 +44,8 @@ final class MessagePlayer {
         Task { [phoneVoice] in await phoneVoice.stop() }
     }
 
-    private func clip(_ url: String) async throws -> PCMAudio {
+    /// The audio at a rendition's URL, from the last few clips when it is one of them.
+    func clip(_ url: String) async throws -> PCMAudio {
         if let cached = cache[url] { return cached }
         let audio = try await Self.decode(try await rooms.audio(url))
         cache[url] = audio

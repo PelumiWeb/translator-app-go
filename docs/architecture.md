@@ -449,6 +449,16 @@ app is written in.
 - Translated by Claude. A native speaker should read Yoruba and Hausa before
   launch, and any language before its App Store listing goes out.
 
+### 3.6b Out of the app: copy and share
+
+Since checkpoint 18.17 the iPhone copies the words of any message, and shares
+the user's own voice: the interpreter's last translation spoken in it
+(`SpokenClip`, handed over by `RemoteSpeechSynthesizer`) and the voice of
+messages they sent (`Message.ownVoice`). `SharedVoice` makes an M4A file
+(AAC, `PCMAudio.m4aFile`) only when the share sheet asks for it. Other
+people's voices are never offered: the voice step promises each person's
+voice is used only to speak their own words.
+
 ### 3.7 The keyboard, ahead
 
 iOS does not let a keyboard extension use the microphone. Apps that offer

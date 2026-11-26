@@ -39,10 +39,20 @@ struct RemoteSpeechSynthesizerTests {
     /// What the server makes from it.
     private let spoken = PCMAudio(samples: (0..<8_000).map { Int16($0 % 50) }, sampleRate: 22_050)
 
+    /// Stands in for what keeps the clip to share: records what it was handed, and its language.
+    private final class Kept: Sendable {
+        private let state = Mutex<[(PCMAudio, Language)]>([])
+        var all: [(PCMAudio, Language)] { state.withLock { $0 } }
+        func add(_ audio: PCMAudio, _ language: Language) { state.withLock { $0.append((audio, language)) } }
+    }
+
+    private let kept = Kept()
+
     private func synthesizer(hasVoice: Bool) -> RemoteSpeechSynthesizer {
         RemoteSpeechSynthesizer(
             backend: BackendClient(baseURL: server.baseURL, session: server.session),
             hasVoice: { hasVoice },
+            keep: { [kept] audio, language in kept.add(audio, language) },
             play: { [speaker] in speaker.play($0) },
             stopPlaying: { [speaker] in speaker.stop() },
             maxAttempts: 3,
@@ -93,6 +103,19 @@ struct RemoteSpeechSynthesizerTests {
         // Reported as started once, just before it plays: not while the voice is being made.
         #expect(speaker.startedAfter == [0])
         #expect(speaker.startedIn == [.own])
+    }
+
+    @Test func handsOverWhatItSpokeInTheUsersVoiceToBeShared() async throws {
+        enqueueSpeechAccepted()
+        server.enqueue(.events(sse(1, "queued") + sse(2, "processing") + sse(3, "done")))
+        enqueueAudio()
+
+        try await speak(with: synthesizer)
+
+        let handed = kept.all
+        #expect(handed.count == 1)
+        #expect(handed.first?.0 == spoken)
+        #expect(handed.first?.1 == Language("es"))
     }
 
     @Test func reconnectsToTheEventStreamAndStillPlaysTheResult() async throws {

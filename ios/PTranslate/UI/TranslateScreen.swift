@@ -17,9 +17,11 @@ struct TranslateScreen: View {
             state: InterpreterState(
                 phase: viewModel.phase,
                 stage: viewModel.stage,
+                recordingStarted: viewModel.recordingStarted,
                 text: viewModel.text,
                 translation: viewModel.translation,
                 error: viewModel.error,
+                ownVoice: viewModel.ownVoice.map { clip in SharedVoice(language: clip.language) { clip.audio } },
                 source: viewModel.source,
                 target: viewModel.target,
                 sourceLanguages: viewModel.sourceLanguages,
@@ -28,6 +30,8 @@ struct TranslateScreen: View {
             hasOwnVoice: hasOwnVoice,
             actions: InterpreterActions(
                 record: viewModel.recordTapped,
+                cancel: viewModel.cancelTapped,
+                startOver: viewModel.startOverTapped,
                 stopSpeaking: viewModel.stopSpeakingTapped,
                 selectSource: { viewModel.sourceSelected($0) },
                 selectTarget: { viewModel.targetSelected($0) },
@@ -43,9 +47,13 @@ struct TranslateScreen: View {
 struct InterpreterState {
     var phase: RecordingPhase
     var stage: InterpreterStage
+    /// When the recording in progress began.
+    var recordingStarted: Date?
     var text: String
     var translation: String
     var error: String?
+    /// The translation in the user's own voice, once spoken, to share.
+    var ownVoice: SharedVoice?
     var source: Language
     var target: Language
     var sourceLanguages: [Language]
@@ -54,6 +62,10 @@ struct InterpreterState {
 
 struct InterpreterActions {
     var record: () -> Void
+    /// While recording: throw it away.
+    var cancel: () -> Void = {}
+    /// While recording: throw it away and record again.
+    var startOver: () -> Void = {}
     var stopSpeaking: () -> Void
     var selectSource: (Language) -> Void
     var selectTarget: (Language) -> Void
@@ -72,7 +84,6 @@ private struct InterpreterContent: View {
     let actions: InterpreterActions
 
     @State private var picking: Side?
-    @State private var recordingSince: Date?
 
     private var idle: Bool { state.phase == .idle }
 
@@ -120,15 +131,23 @@ private struct InterpreterContent: View {
                             .font(.pearlMessage)
                             .foregroundStyle(Palette.fg3)
                     }
+                    // Press and hold either to copy it.
                     if !state.text.isEmpty {
                         Text(state.text)
                             .font(.pearlMessage)
                             .foregroundStyle(Palette.fg2)
+                            .textSelection(.enabled)
                     }
                     if !state.translation.isEmpty {
                         Text(state.translation)
                             .font(.pearlTranslation)
                             .tracking(-0.4)
+                            .foregroundStyle(Palette.them)
+                            .textSelection(.enabled)
+                    }
+                    if idle, let voice = state.ownVoice {
+                        ShareVoiceLink(voice: voice)
+                            .font(.pearlBody)
                             .foregroundStyle(Palette.them)
                     }
                     if let error = state.error {
@@ -141,18 +160,32 @@ private struct InterpreterContent: View {
             }
             .defaultScrollAnchor(.center)
 
-            TimelineView(.periodic(from: recordingSince ?? .now, by: 0.2)) { context in
-                let elapsed = recordingSince.map { Duration.seconds(context.date.timeIntervalSince($0)) } ?? .zero
+            TimelineView(.periodic(from: state.recordingStarted ?? .now, by: 0.2)) { context in
+                let elapsed = state.recordingStarted.map { Duration.seconds(context.date.timeIntervalSince($0)) } ?? .zero
                 VStack(spacing: 4) {
-                    RecordControl(
-                        state: controlState,
-                        label: controlLabel,
-                        value: state.stage == .recording ? clock(elapsed) : nil,
-                        enabled: state.phase != .working || speaking,
-                        area: 220,
-                        circle: 88,
-                        action: speaking ? actions.stopSpeaking : actions.record
-                    )
+                    // While recording, a false start can be thrown away: cancelled, or started over at once. The two
+                    // stay in the layout, hidden, so the microphone never moves.
+                    let recording = state.phase == .recording
+                    // Tucked into the rings' faint edge, so the three fit a phone's width.
+                    HStack(spacing: -16) {
+                        SideControl(systemImage: "xmark", label: "Cancel", action: actions.cancel)
+                            .opacity(recording ? 1 : 0)
+                            .disabled(!recording)
+                            .accessibilityHidden(!recording)
+                        RecordControl(
+                            state: controlState,
+                            label: controlLabel,
+                            value: state.stage == .recording ? clock(elapsed) : nil,
+                            enabled: state.phase != .working || speaking,
+                            area: 220,
+                            circle: 88,
+                            action: speaking ? actions.stopSpeaking : actions.record
+                        )
+                        SideControl(systemImage: "arrow.counterclockwise", label: "Start over", action: actions.startOver)
+                            .opacity(recording ? 1 : 0)
+                            .disabled(!recording)
+                            .accessibilityHidden(!recording)
+                    }
                     let words = words(elapsed: elapsed)
                     Text(words.headline)
                         .font(.pearlHeadline)
@@ -169,9 +202,6 @@ private struct InterpreterContent: View {
         .padding(.horizontal, 28)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Palette.bg.ignoresSafeArea())
-        .onChange(of: state.stage) { _, stage in
-            recordingSince = stage == .recording ? .now : nil
-        }
         .sensoryFeedback(trigger: state.stage) { old, new in
             // A light tap when recording starts, a confirmation when it stops, as the design asks.
             if new == .recording { return .impact(weight: .light) }
@@ -234,12 +264,49 @@ private struct InterpreterContent: View {
     }
 }
 
+/// A small round action beside the record control, named under its icon.
+private struct SideControl: View {
+    let systemImage: String
+    let label: LocalizedStringKey
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: 6) {
+                Image(systemName: systemImage)
+                    .font(.system(size: 18, weight: .medium))
+                    .foregroundStyle(Palette.fg)
+                    .frame(width: 48, height: 48)
+                    .background(Palette.bgRaised, in: Circle())
+                Text(label).font(.pearlMeta).foregroundStyle(Palette.fg2)
+            }
+            .frame(width: 72)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}
+
 #Preview("Preparing your voice") {
     InterpreterContent(
         state: InterpreterState(
             phase: .working, stage: .preparingSpeech,
             text: "Where can I buy a ticket for the night train to Seville?",
             translation: "¿Dónde puedo comprar un billete para el tren nocturno a Sevilla?",
+            error: nil, source: .english, target: .spanish, sourceLanguages: [.english, .spanish],
+            targetLanguages: [.english, .spanish]
+        ),
+        hasOwnVoice: true,
+        actions: InterpreterActions(record: {}, stopSpeaking: {}, selectSource: { _ in }, selectTarget: { _ in }, swap: {}, settings: {})
+    )
+    .preferredColorScheme(.dark)
+}
+
+#Preview("Recording, with cancel and start over") {
+    InterpreterContent(
+        state: InterpreterState(
+            phase: .recording, stage: .recording, recordingStarted: .now.addingTimeInterval(-4),
+            text: "", translation: "",
             error: nil, source: .english, target: .spanish, sourceLanguages: [.english, .spanish],
             targetLanguages: [.english, .spanish]
         ),

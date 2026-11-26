@@ -101,6 +101,32 @@ struct RoomsTests {
         return message
     }
 
+    @Test func copyTakesTheWordsAsTheUserSeesThem() {
+        let theirs = message("a", at: 0, renditions: [Rendition(lang: "en", status: .ready, text: "hello")])
+        #expect(theirs.copiedText(myLanguage: "en", showingOriginal: false) == "hello")
+        #expect(theirs.copiedText(myLanguage: "en", showingOriginal: true) == "hola")
+        // Not translated yet: what they said is all there is.
+        let waiting = message("b", at: 0, renditions: [Rendition(lang: "en", status: .translating)])
+        #expect(waiting.copiedText(myLanguage: "en", showingOriginal: false) == "hola")
+        // The user's own: what they said or wrote.
+        let mine = message("c", at: 0, mine: true, renditions: [Rendition(lang: "en", status: .ready, text: "hello")])
+        #expect(mine.copiedText(myLanguage: "es", showingOriginal: false) == "hola")
+    }
+
+    @Test(arguments: [
+        (true, Rendition(lang: "en", status: .ready, text: "hello", voice: .own, audioURL: "/a"), true),
+        // Same language: the user's own recording, still their voice.
+        (true, Rendition(lang: "es", status: .ready, voice: .original, audioURL: "/a"), true),
+        (true, Rendition(lang: "en", status: .speaking, text: "hello"), false),
+        (true, Rendition(lang: "en", status: .ready, text: "hello", voice: .phone), false),
+        // Someone else's voice never leaves the app.
+        (false, Rendition(lang: "en", status: .ready, text: "hello", voice: .own, audioURL: "/a"), false),
+    ])
+    func onlyTheUsersOwnVoiceCanBeShared(mine: Bool, delivery: Rendition, shareable: Bool) {
+        let note = message("a", at: 0, mine: mine, renditions: [delivery])
+        #expect((note.ownVoice != nil) == shareable)
+    }
+
     @Test @MainActor func aNewerCopyOfANoteReplacesTheOlderAndNotesStayInOrder() {
         let first = message("a", at: 1000)
         let second = message("b", at: 2000)

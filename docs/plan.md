@@ -1609,6 +1609,32 @@ the owner's request, with 18.15)
   `-AppleLanguages (es)` (or set the iPhone to Spanish): Welcome, Sign-in and
   the rest in Spanish; Arabic right to left
 
+**Checkpoint 18.17: copy, share in your own voice, and a false start in the
+interpreter** (built 2026-11-27, at the owner's request)
+- Copy: press and hold a message in a room for Copy: someone else's in the
+  user's language (or the original, when it is showing), the user's own as
+  they said or wrote it. In the interpreter, press and hold what was said or
+  its translation
+- Share in your own voice, to WhatsApp or anywhere: the interpreter's
+  translation once it was spoken in the user's voice, and in a room, a
+  message the user sent once its voice is ready (what the listener hears, or
+  their own recording in a same-language room). An M4A file (AAC, made on
+  the phone), made only when the share sheet asks for it; WhatsApp shows it
+  as an audio file, not as one of its voice notes (the owner is fine with
+  that). Only the user's own voice: other people's never leaves the app,
+  as the voice step promises
+- The interpreter, while recording: Cancel throws the recording away, Start
+  over throws it away and records again at once. Before, the only way out
+  of a false start was to stop, which interpreted it. Rooms already had this
+- Ahead of milestone 12 (voice notes shared in from other apps), which this
+  does not replace
+- Tests: the M4A file (AAC, its length), the voice handed over to share,
+  a new recording letting go of the last one, what Copy takes, only the
+  user's own voice shareable, cancel and start over
+- Verify: `make ios-test`; on the iPhone, interpret a sentence in your
+  voice and Share it to WhatsApp; in a room, press and hold a note you sent;
+  start a recording in the interpreter and tap Start over
+
 **Checkpoint 18.12: paid engines, within a monthly budget**
 - Paying people cannot be cut off by a free allowance that everyone shares.
   The owner moves each engine to its paid tier: Fish Audio's paid model with
@@ -1952,7 +1978,8 @@ sign-in, the day headings in a room, asking before words leave the phone,
 the voice passage in the person's language with its words sent as
 `transcript` and the interpreter speaking in the kept voice (18.15), the
 app's words in 20 languages (18.16: Android's `strings.xml` per language),
-and the paywall
+copy, sharing in your own voice and the interpreter's cancel and start over
+(18.17), and the paywall
 and subscriptions through Google Play Billing (a dependency to approve), with
 the server checking purchases with Google (the Play Developer API, and
 notifications through Cloud Pub/Sub). Then Google Play itself: a developer

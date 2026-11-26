@@ -62,6 +62,23 @@ extension Message {
         return readable ? rendition.text : nil
     }
 
+    /// The words of a message as the user sees them, to copy: someone else's in the user's language, unless the
+    /// original is showing, or not translated yet.
+    func copiedText(myLanguage: String?, showingOriginal: Bool) -> String {
+        if mine || showingOriginal { return transcript }
+        return words(for: myLanguage) ?? transcript
+    }
+
+    /// The user's own message in their own voice, once it is ready, to share: what the listener hears, or their own
+    /// recording when the listener speaks the same language. Nil for anyone else's message: only the user's own
+    /// voice leaves the app.
+    var ownVoice: Rendition? {
+        guard mine, let delivery, delivery.status == .ready, delivery.audioURL != nil,
+              delivery.voice == .own || delivery.voice == .original
+        else { return nil }
+        return delivery
+    }
+
     /// A room's last message, as one line of the list.
     func preview(myLanguage: String?) -> String {
         if mine { return String(localized: "You: \(transcript)") }

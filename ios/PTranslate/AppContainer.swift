@@ -28,6 +28,9 @@ final class AppContainer {
     /// that cannot be done.
     let synthesizer: any SpeechSynthesizer
 
+    /// The interpreter's last translation spoken in the user's voice, kept for them to share.
+    let spokenClip = SpokenClip()
+
     let pipeline: SpeechTranslationPipeline
 
     /// Writes down what was said: on this phone or on the server, as the route and the phone allow.
@@ -164,12 +167,13 @@ final class AppContainer {
             }
         }
 
-        let (voice, player) = (voice, player)
+        let (voice, player, spokenClip) = (voice, player, spokenClip)
         let phoneVoice = SystemSpeechSynthesizer()
         let synthesizer = FallbackSpeechSynthesizer(
             preferred: RemoteSpeechSynthesizer(
                 backend: backend,
                 hasVoice: { @MainActor in voice.state.duration != nil },
+                keep: { @MainActor audio, language in spokenClip.keep(audio, language: language) },
                 play: { @MainActor audio in try await player.play(audio) },
                 stopPlaying: { @MainActor in player.stop() }
             ),

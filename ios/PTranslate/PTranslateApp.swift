@@ -29,7 +29,8 @@ struct PTranslateApp: App {
                 speed: container.speed,
                 onDeviceAvailable: container.onDeviceTranscription,
                 thresholds: container.thresholds,
-                requestMicrophone: requestMicrophone
+                requestMicrophone: requestMicrophone,
+                spoken: container.spokenClip
             )
         )
         _voiceSetup = State(

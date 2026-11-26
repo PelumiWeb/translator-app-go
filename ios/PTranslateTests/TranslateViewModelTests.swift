@@ -401,6 +401,56 @@ struct TranslateViewModelTests {
         #expect(viewModel.target == Language("fr"))
     }
 
+    @Test func aNewRecordingLetsGoOfTheLastTranslationInTheUsersVoice() async {
+        let spoken = SpokenClip()
+        let viewModel = TranslateViewModel(
+            recorder: FakeRecorder(audio: oneSecond),
+            pipeline: SpeechTranslationPipeline(transcriber: saying("hello"), translator: FakeTranslator(), synthesizer: FakeSynthesizer()),
+            translator: FakeTranslator(),
+            models: models,
+            route: route,
+            speed: speed,
+            requestMicrophone: { true },
+            spoken: spoken,
+            now: { [clock] in clock.elapsed }
+        )
+        spoken.keep(oneSecond, language: Language("fr"))
+        #expect(viewModel.ownVoice?.language == Language("fr"))
+
+        await tap(viewModel)
+
+        #expect(viewModel.ownVoice == nil, "a new recording's share button must not offer the last one's voice")
+    }
+
+    @Test func cancellingARecordingThrowsItAway() async {
+        let recorder = FakeRecorder(audio: oneSecond)
+        let viewModel = makeViewModel(recorder: recorder, transcriber: saying("hello"))
+        await tap(viewModel)
+        #expect(viewModel.phase == .recording)
+        #expect(viewModel.recordingStarted != nil)
+
+        viewModel.cancelTapped()
+
+        #expect(recorder.cancelled == 1)
+        #expect(viewModel.phase == .idle)
+        #expect(viewModel.stage == .idle)
+        #expect(viewModel.recordingStarted == nil)
+        #expect(viewModel.text == "", "nothing is written down or translated")
+    }
+
+    @Test func startingOverThrowsTheRecordingAwayAndRecordsAgain() async {
+        let recorder = FakeRecorder(audio: oneSecond)
+        let viewModel = makeViewModel(recorder: recorder, transcriber: saying("hello"))
+        await tap(viewModel)
+
+        viewModel.startOverTapped()
+        await viewModel.work?.value
+
+        #expect(recorder.asked == ["start", "cancel", "start"])
+        #expect(viewModel.phase == .recording)
+        #expect(viewModel.text == "")
+    }
+
     @Test func languagesCannotBeChangedDuringARecording() async {
         let viewModel = makeViewModel(recorder: FakeRecorder(audio: oneSecond), transcriber: FakeTranscriber(events: []))
 

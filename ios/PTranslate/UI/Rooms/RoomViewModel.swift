@@ -212,6 +212,13 @@ final class RoomViewModel {
     }
 
     /// Plays a message, or stops it if it is playing. On the user's own, it plays what the listener hears.
+    /// The user's own message in their voice, to share out of the app; nil when it has no voice of theirs yet.
+    func sharedVoice(_ message: Message) -> SharedVoice? {
+        guard let rendition = message.ownVoice, let url = rendition.audioURL else { return nil }
+        let player = player
+        return SharedVoice(language: Language(rendition.lang)) { @MainActor in try await player.clip(url) }
+    }
+
     func playTapped(_ message: Message) {
         if playing == message.id {
             player.stop()

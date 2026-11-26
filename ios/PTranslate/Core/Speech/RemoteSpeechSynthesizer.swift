@@ -9,6 +9,7 @@ import Foundation
 struct RemoteSpeechSynthesizer: SpeechSynthesizer {
     private let backend: BackendClient
     private let hasVoice: @Sendable () async -> Bool
+    private let keep: @Sendable (PCMAudio, Language) async -> Void
     private let play: @Sendable (PCMAudio) async throws -> Void
     private let stopPlaying: @Sendable () async -> Void
     private let maxAttempts: Int
@@ -19,6 +20,8 @@ struct RemoteSpeechSynthesizer: SpeechSynthesizer {
     ///
     /// - Parameters:
     ///   - hasVoice: whether the user has recorded their voice; with none, nothing is asked of the server.
+    ///   - keep: given each translation spoken in the user's voice, and its language, before it plays, so it can be
+    ///     shared.
     ///   - play: plays audio and returns when it has finished or was stopped.
     ///   - stopPlaying: stops what `play` is playing.
     ///   - maxAttempts: how many times in a row a step may fail before giving up.
@@ -26,6 +29,7 @@ struct RemoteSpeechSynthesizer: SpeechSynthesizer {
     init(
         backend: BackendClient,
         hasVoice: @escaping @Sendable () async -> Bool,
+        keep: @escaping @Sendable (PCMAudio, Language) async -> Void = { _, _ in },
         play: @escaping @Sendable (PCMAudio) async throws -> Void,
         stopPlaying: @escaping @Sendable () async -> Void,
         maxAttempts: Int = 5,
@@ -33,6 +37,7 @@ struct RemoteSpeechSynthesizer: SpeechSynthesizer {
     ) {
         self.backend = backend
         self.hasVoice = hasVoice
+        self.keep = keep
         self.play = play
         self.stopPlaying = stopPlaying
         self.maxAttempts = maxAttempts
@@ -69,6 +74,7 @@ struct RemoteSpeechSynthesizer: SpeechSynthesizer {
         } catch {
             throw SpeechError(message: String(localized: "The server sent audio that cannot be played"))
         }
+        await keep(audio, language)
         onStart(.own)
         do {
             try await play(audio)

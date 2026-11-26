@@ -30,11 +30,21 @@ final class TranslateViewModel {
     private(set) var phase = RecordingPhase.idle
     private(set) var stage = InterpreterStage.idle
 
+    /// When the recording in progress began; the screen counts up from it.
+    private(set) var recordingStarted: Date?
+
     /// What was said, in the source language.
     private(set) var text = ""
 
     /// The same, in the target language. Empty until translated.
     private(set) var translation = ""
+
+    /// The translation, spoken in the user's own voice, once it has been: for them to share. Nil when it was the
+    /// phone's voice, or nothing was spoken.
+    var ownVoice: (audio: PCMAudio, language: Language)? {
+        guard let audio = spoken.audio, let language = spoken.language else { return nil }
+        return (audio, language)
+    }
 
     /// Where the last transcript came from and how long it took.
     private(set) var details: String?
@@ -78,6 +88,7 @@ final class TranslateViewModel {
     @ObservationIgnored private let recorder: any AudioRecorder
     @ObservationIgnored private let pipeline: SpeechTranslationPipeline
     @ObservationIgnored private let translator: any Translator
+    @ObservationIgnored private let spoken: SpokenClip
     @ObservationIgnored private let models: any ModelInstaller
     @ObservationIgnored private let routeSetting: RouteSetting
     @ObservationIgnored private let speed: any DeviceSpeed
@@ -100,10 +111,12 @@ final class TranslateViewModel {
         onDeviceAvailable: Bool = true,
         thresholds: FallbackThresholds = FallbackThresholds(),
         requestMicrophone: @escaping () async -> Bool,
+        spoken: SpokenClip = SpokenClip(),
         maxRecording: Duration = .seconds(30),
         now: @escaping () -> Duration = { clockOrigin.duration(to: .now) }
     ) {
         self.recorder = recorder
+        self.spoken = spoken
         self.pipeline = pipeline
         self.translator = translator
         self.models = models
@@ -134,6 +147,29 @@ final class TranslateViewModel {
         case .working:
             break
         }
+    }
+
+    /// Throws the recording in progress away, as if it never began: nothing is written down or translated.
+    func cancelTapped() {
+        guard phase == .recording else { return }
+        discardRecording()
+    }
+
+    /// Throws the recording in progress away and starts a new one at once, after a false start.
+    func startOverTapped() {
+        guard phase == .recording else { return }
+        discardRecording()
+        work = Task { await startRecording() }
+    }
+
+    private func discardRecording() {
+        recording?.cancel()
+        recording = nil
+        autoStop?.cancel()
+        autoStop = nil
+        recordingStarted = nil
+        phase = .idle
+        stage = .idle
     }
 
     /// The choice of route: automatic, this device, or the server. Not during a recording: the next result must
@@ -209,9 +245,11 @@ final class TranslateViewModel {
         }
         phase = .recording
         stage = .recording
+        recordingStarted = .now
         // A new recording clears the previous result but keeps the settings.
         text = ""
         translation = ""
+        spoken.clear()
         details = nil
         routing = nil
         error = nil
@@ -231,6 +269,7 @@ final class TranslateViewModel {
         recording = nil
         autoStop?.cancel()
         autoStop = nil
+        recordingStarted = nil
         phase = .working
         stage = .preparingAudio
         // Read once, so the whole run uses the languages chosen at this moment.

@@ -25,10 +25,17 @@ struct RoomScreen: View {
                             HStack {
                                 if message.mine {
                                     Spacer(minLength: 40)
-                                    card(message)
-                                } else {
-                                    // Press and hold one of theirs to report it.
+                                    // Press and hold one of the user's own to copy it, or share it in their voice.
                                     card(message).contextMenu {
+                                        copyButton(message)
+                                        if let voice = viewModel.sharedVoice(message) {
+                                            ShareVoiceLink(voice: voice)
+                                        }
+                                    }
+                                } else {
+                                    // Press and hold one of theirs to copy it, or report it.
+                                    card(message).contextMenu {
+                                        copyButton(message)
                                         Button { viewModel.reportTapped(message) } label: {
                                             Label(message.isText ? String(localized: "Report this message") : String(localized: "Report this voice note"), systemImage: "flag")
                                         }
@@ -172,6 +179,16 @@ struct RoomScreen: View {
                 played: viewModel.played.contains(message.id), showOriginal: viewModel.originals.contains(message.id),
                 onPlay: { viewModel.playTapped(message) }, onToggleOriginal: { viewModel.originalToggled(message) }
             )
+        }
+    }
+
+    private func copyButton(_ message: Message) -> some View {
+        Button {
+            UIPasteboard.general.string = message.copiedText(
+                myLanguage: viewModel.myLanguage, showingOriginal: viewModel.originals.contains(message.id)
+            )
+        } label: {
+            Label("Copy", systemImage: "doc.on.doc")
         }
     }
 
