@@ -21,7 +21,7 @@ struct TranslateScreen: View {
                 text: viewModel.text,
                 translation: viewModel.translation,
                 error: viewModel.error,
-                ownVoice: viewModel.ownVoice.map { clip in SharedVoice(language: clip.language) { clip.audio } },
+                canShareVoice: viewModel.canShareVoice,
                 source: viewModel.source,
                 target: viewModel.target,
                 sourceLanguages: viewModel.sourceLanguages,
@@ -32,6 +32,7 @@ struct TranslateScreen: View {
                 record: viewModel.recordTapped,
                 cancel: viewModel.cancelTapped,
                 startOver: viewModel.startOverTapped,
+                shareVoice: { viewModel.shareVoiceTapped(present: VoiceSharing.present) },
                 stopSpeaking: viewModel.stopSpeakingTapped,
                 selectSource: { viewModel.sourceSelected($0) },
                 selectTarget: { viewModel.targetSelected($0) },
@@ -52,8 +53,8 @@ struct InterpreterState {
     var text: String
     var translation: String
     var error: String?
-    /// The translation in the user's own voice, once spoken, to share.
-    var ownVoice: SharedVoice?
+    /// The translation has been spoken in the user's own voice, which can be shared.
+    var canShareVoice = false
     var source: Language
     var target: Language
     var sourceLanguages: [Language]
@@ -66,6 +67,8 @@ struct InterpreterActions {
     var cancel: () -> Void = {}
     /// While recording: throw it away and record again.
     var startOver: () -> Void = {}
+    /// Shares the translation spoken in the user's voice.
+    var shareVoice: () -> Void = {}
     var stopSpeaking: () -> Void
     var selectSource: (Language) -> Void
     var selectTarget: (Language) -> Void
@@ -145,10 +148,12 @@ private struct InterpreterContent: View {
                             .foregroundStyle(Palette.them)
                             .textSelection(.enabled)
                     }
-                    if idle, let voice = state.ownVoice {
-                        ShareVoiceLink(voice: voice)
-                            .font(.pearlBody)
-                            .foregroundStyle(Palette.them)
+                    if idle, state.canShareVoice {
+                        Button(action: actions.shareVoice) {
+                            Label("Share in your voice", systemImage: "square.and.arrow.up")
+                        }
+                        .font(.pearlBody)
+                        .foregroundStyle(Palette.them)
                     }
                     if let error = state.error {
                         Notice(text: error)

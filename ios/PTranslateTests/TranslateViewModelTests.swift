@@ -422,6 +422,35 @@ struct TranslateViewModelTests {
         #expect(viewModel.ownVoice == nil, "a new recording's share button must not offer the last one's voice")
     }
 
+    @Test func theTranslationInTheUsersVoiceIsSharedAsAFinishedM4AFile() async throws {
+        let spoken = SpokenClip()
+        let viewModel = TranslateViewModel(
+            recorder: FakeRecorder(audio: oneSecond),
+            pipeline: SpeechTranslationPipeline(transcriber: saying("hello"), translator: FakeTranslator(), synthesizer: FakeSynthesizer()),
+            translator: FakeTranslator(),
+            models: models,
+            route: route,
+            speed: speed,
+            requestMicrophone: { true },
+            spoken: spoken,
+            now: { [clock] in clock.elapsed }
+        )
+        #expect(!viewModel.canShareVoice, "nothing to share before anything is spoken in the user's voice")
+        spoken.keep(oneSecond, language: Language("fr"))
+        #expect(viewModel.canShareVoice)
+
+        var shared: URL?
+        viewModel.shareVoiceTapped { shared = $0 }
+        await viewModel.sharing?.value
+
+        // The share sheet is handed a file that exists already: WhatsApp refuses one only promised for later.
+        let file = try #require(shared)
+        defer { try? FileManager.default.removeItem(at: file.deletingLastPathComponent()) }
+        #expect(file.pathExtension == "m4a")
+        #expect(FileManager.default.fileExists(atPath: file.path(percentEncoded: false)))
+        #expect(viewModel.error == nil)
+    }
+
     @Test func cancellingARecordingThrowsItAway() async {
         let recorder = FakeRecorder(audio: oneSecond)
         let viewModel = makeViewModel(recorder: recorder, transcriber: saying("hello"))

@@ -48075,126 +48075,126 @@
         }
       }
     },
-    "Your voice in %@": {
+    "Your voice couldn't be shared just now.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "صوتك بـ%@"
+            "value": "تعذّرت مشاركة صوتك الآن."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deine Stimme auf %@"
+            "value": "Deine Stimme konnte gerade nicht geteilt werden."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu voz en %@"
+            "value": "No se ha podido compartir tu voz ahora mismo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Votre voix en %@"
+            "value": "Votre voix n'a pas pu être partagée pour le moment."
           }
         },
         "ha": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muryarku da %@"
+            "value": "Ba a iya raba muryarku yanzu ba."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ में आपकी आवाज़"
+            "value": "आपकी आवाज़ अभी शेयर नहीं की जा सकी।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suaramu dalam bahasa %@"
+            "value": "Suaramu tidak bisa dibagikan sekarang."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La tua voce in %@"
+            "value": "Non è stato possibile condividere la tua voce ora."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "あなたの声（%@）"
+            "value": "今は声を共有できませんでした。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "내 목소리 (%@)"
+            "value": "지금은 목소리를 공유할 수 없었어요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je stem in het %@"
+            "value": "Je stem kon nu niet worden gedeeld."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Twój głos (język: %@)"
+            "value": "Nie udało się teraz udostępnić twojego głosu."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sua voz em %@"
+            "value": "Não foi possível compartilhar sua voz agora."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ваш голос (язык: %@)"
+            "value": "Сейчас не удалось поделиться вашим голосом."
           }
         },
         "sw": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sauti yako kwa %@"
+            "value": "Sauti yako haikuweza kushirikiwa sasa hivi."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sesin, %@"
+            "value": "Sesin şu anda paylaşılamadı."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ваш голос (мова: %@)"
+            "value": "Зараз не вдалося поділитися вашим голосом."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Giọng của bạn bằng %@"
+            "value": "Chưa thể chia sẻ giọng của bạn lúc này."
           }
         },
         "yo": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ohùn rẹ ní %@"
+            "value": "A kò lè pín ohùn rẹ báyìí."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的声音（%@）"
+            "value": "暂时无法分享你的声音。"
           }
         }
       }

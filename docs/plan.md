@@ -1619,8 +1619,10 @@ interpreter** (built 2026-11-27, at the owner's request)
   translation once it was spoken in the user's voice, and in a room, a
   message the user sent once its voice is ready (what the listener hears, or
   their own recording in a same-language room). An M4A file (AAC, made on
-  the phone), made only when the share sheet asks for it; WhatsApp shows it
-  as an audio file, not as one of its voice notes (the owner is fine with
+  the phone), made first and then handed to the share sheet: WhatsApp
+  refused a file the sheet only promised to make when asked ("This item
+  can't be shared", found by the owner on 2026-11-27). WhatsApp shows it as
+  an audio file, not as one of its voice notes (the owner is fine with
   that). Only the user's own voice: other people's never leaves the app,
   as the voice step promises
 - The interpreter, while recording: Cancel throws the recording away, Start

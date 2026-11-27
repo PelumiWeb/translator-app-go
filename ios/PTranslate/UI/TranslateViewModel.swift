@@ -46,6 +46,8 @@ final class TranslateViewModel {
         return (audio, language)
     }
 
+    var canShareVoice: Bool { ownVoice != nil }
+
     /// Where the last transcript came from and how long it took.
     private(set) var details: String?
 
@@ -84,6 +86,8 @@ final class TranslateViewModel {
     @ObservationIgnored private(set) var download: Task<Void, Never>?
     @ObservationIgnored private(set) var measurement: Task<Void, Never>?
     @ObservationIgnored private(set) var stopping: Task<Void, Never>?
+    /// Making the spoken translation into a file to share.
+    @ObservationIgnored private(set) var sharing: Task<Void, Never>?
 
     @ObservationIgnored private let recorder: any AudioRecorder
     @ObservationIgnored private let pipeline: SpeechTranslationPipeline
@@ -134,6 +138,7 @@ final class TranslateViewModel {
         recording?.cancel() // let go of the microphone if the screen goes away
         autoStop?.cancel()
         work?.cancel()
+        sharing?.cancel()
     }
 
     /// The one button: starts a recording, or stops it and sends it off.
@@ -146,6 +151,20 @@ final class TranslateViewModel {
             work = Task { await stopAndProcess(startedAt: startedAt) }
         case .working:
             break
+        }
+    }
+
+    /// Makes the translation spoken in the user's voice into an audio file, then hands it to `present` to share.
+    func shareVoiceTapped(present: @escaping @MainActor (URL) -> Void) {
+        guard let voice = ownVoice else { return }
+        sharing?.cancel()
+        sharing = Task {
+            do {
+                present(try await voice.audio.m4aFile(named: VoiceSharing.fileName(voice.language)))
+            } catch is CancellationError {
+            } catch {
+                self.error = String(localized: "Your voice couldn't be shared just now.")
+            }
         }
     }
 

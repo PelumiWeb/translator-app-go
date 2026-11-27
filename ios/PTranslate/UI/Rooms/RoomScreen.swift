@@ -28,8 +28,10 @@ struct RoomScreen: View {
                                     // Press and hold one of the user's own to copy it, or share it in their voice.
                                     card(message).contextMenu {
                                         copyButton(message)
-                                        if let voice = viewModel.sharedVoice(message) {
-                                            ShareVoiceLink(voice: voice)
+                                        if viewModel.canShareVoice(message) {
+                                            Button { viewModel.shareVoiceTapped(message, present: VoiceSharing.present) } label: {
+                                                Label("Share in your voice", systemImage: "square.and.arrow.up")
+                                            }
                                         }
                                     }
                                 } else {

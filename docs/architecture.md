@@ -454,8 +454,10 @@ app is written in.
 Since checkpoint 18.17 the iPhone copies the words of any message, and shares
 the user's own voice: the interpreter's last translation spoken in it
 (`SpokenClip`, handed over by `RemoteSpeechSynthesizer`) and the voice of
-messages they sent (`Message.ownVoice`). `SharedVoice` makes an M4A file
-(AAC, `PCMAudio.m4aFile`) only when the share sheet asks for it. Other
+messages they sent (`Message.ownVoice`). The view model makes an M4A file
+(AAC, `PCMAudio.m4aFile`) first, and `VoiceSharing` hands the finished file
+to the share sheet: WhatsApp refuses an item the sheet only promises to make
+later. Other
 people's voices are never offered: the voice step promises each person's
 voice is used only to speak their own words.
 

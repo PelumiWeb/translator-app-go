@@ -100,6 +100,8 @@ final class RoomViewModel {
     @ObservationIgnored private var playback: Task<Void, Never>?
     @ObservationIgnored private var review: Task<Void, Never>?
     @ObservationIgnored private var blocking: Task<Void, Never>?
+    /// Making a voice into a file to share; a second tap replaces it.
+    @ObservationIgnored private(set) var sharing: Task<Void, Never>?
     /// The recordings of pending notes, for sending again.
     @ObservationIgnored private var wavs: [String: Data] = [:]
 
@@ -128,6 +130,7 @@ final class RoomViewModel {
         playback?.cancel()
         review?.cancel()
         blocking?.cancel()
+        sharing?.cancel()
         sending.values.forEach { $0.cancel() }
         player.stop()
     }
@@ -211,14 +214,27 @@ final class RoomViewModel {
         sending[id] = Task { await uploadText(id, text: text, lang: lang) }
     }
 
-    /// Plays a message, or stops it if it is playing. On the user's own, it plays what the listener hears.
-    /// The user's own message in their voice, to share out of the app; nil when it has no voice of theirs yet.
-    func sharedVoice(_ message: Message) -> SharedVoice? {
-        guard let rendition = message.ownVoice, let url = rendition.audioURL else { return nil }
-        let player = player
-        return SharedVoice(language: Language(rendition.lang)) { @MainActor in try await player.clip(url) }
+    /// Whether the user's own message has a voice of theirs to share out of the app yet.
+    func canShareVoice(_ message: Message) -> Bool {
+        message.ownVoice?.audioURL != nil
     }
 
+    /// Makes the user's own message, in their voice, into an audio file, then hands it to `present` to share.
+    func shareVoiceTapped(_ message: Message, present: @escaping @MainActor (URL) -> Void) {
+        guard let rendition = message.ownVoice, let url = rendition.audioURL else { return }
+        sharing?.cancel()
+        sharing = Task {
+            do {
+                let audio = try await player.clip(url)
+                present(try await audio.m4aFile(named: VoiceSharing.fileName(Language(rendition.lang))))
+            } catch is CancellationError {
+            } catch {
+                problem = String(localized: "Your voice couldn't be shared just now.")
+            }
+        }
+    }
+
+    /// Plays a message, or stops it if it is playing. On the user's own, it plays what the listener hears.
     func playTapped(_ message: Message) {
         if playing == message.id {
             player.stop()
