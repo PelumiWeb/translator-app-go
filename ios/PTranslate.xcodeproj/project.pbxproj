@@ -389,7 +389,7 @@
 				"BACKEND_URL[sdk=iphoneos*]" = "http://OgundipePelumi.local:8080";
 				CODE_SIGN_ENTITLEMENTS = PTranslate/PTranslate.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEVELOPMENT_TEAM = 4USZRKF452;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -423,7 +423,7 @@
 				BACKEND_URL = "https://shinar-api.southafricanorth.cloudapp.azure.com";
 				CODE_SIGN_ENTITLEMENTS = PTranslate/PTranslate.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEVELOPMENT_TEAM = 4USZRKF452;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
