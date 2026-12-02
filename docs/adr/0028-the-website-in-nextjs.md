@@ -143,3 +143,9 @@ is up. Each new dependency of
 Motion's, on an update, is a new dependency of the site. A Motion part used
 outside `LazyMotion`, or the full `motion` component, fails loudly
 (`strict`) rather than quietly loading everything.
+
+## Addendum, 2026-12-02: Glaze
+
+The site's look is now Glaze, light only, in Funnel Display and Funnel Sans
+in place of Pearl and IBM Plex (ADR 0037). The stack above is unchanged:
+CSS Modules, Motion for what changes with state, no CSS framework.

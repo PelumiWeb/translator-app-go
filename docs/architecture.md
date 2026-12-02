@@ -993,7 +993,8 @@ with the Android one. The only Swift packages are the ones ML Kit needs.
 | `framer-motion` 14.10.1, with `motion-dom`, `motion-utils` and `tslib` (*added* 2026-11-21) | Motion, the animation library: the journey's card moving between screens, the questions opening, the waitlist's choice sliding (ADR 0028, addendum). Imported as `framer-motion`, not through the `motion` package, so the build can leave out what the site doesn't use |
 
 No CSS framework, no linter, no test runner. Not motion-primitives, which
-needs Tailwind. IBM Plex Sans comes through `next/font`, part of Next.js.
+needs Tailwind. Funnel Display and Funnel Sans come through `next/font`,
+part of Next.js (IBM Plex until 2026-12-02, ADR 0037).
 
 ## 7. Planned ADRs
 
@@ -1038,6 +1039,7 @@ Written in the milestone where the decision is implemented.
 | 0034 | Paid from the start: subscriptions with a free trial, checked by our server (written) | 21 |
 | 0035 | Block, report, and acting on reports (written) | 16 |
 | 0036 | The Glaze design on the iPhone (written) | 18 |
+| 0037 | The website in Glaze (written) | 18 |
 
 ## 8. Known limits
 
@@ -1128,21 +1130,24 @@ about 2 cents a minute of voice note between two languages (milestone 21).
 Added 2026-11-18 (ADR 0028). Shinar's website is a Next.js project in
 `web/`, exported as plain files into `web/out/`: no server runs it. Its home
 page tells one voice note's journey, from Rosa in Madrid to her grandson in
-Lagos, with the app's real stages, timings and wording, drawn from Pearl's
-parts (`docs/design/brief-4-motion.md` is the brief for its design).
+Lagos, with the app's real stages, timings and wording, in Glaze, light only
+(ADR 0037; its design and timelines are in `docs/design/glaze/website/`).
 
 ```
-web/app          the home page, its layout, the Pearl tokens (globals.css), the
+web/app          the home page, its layout, the Glaze tokens (globals.css), the
                  icon; privacy/, terms/ and support/, the pages the stores ask for;
                  og.png/, the link preview picture, drawn at build time
-web/components   the logo, the note parts (dots, play button, bar, rings),
-                 the hero's loop, the journey and its stage frames, the sample,
-                 the header and footer, who it's for, the ways to talk
-web/lib/site.ts  the name (once, ADR 0021), the copy, the journey's stages
+web/components   Glaze's parts (buttons, chips, the language pair, the mark,
+                 bricks), the hero's crossing, the walkthrough, who it's for,
+                 the ways to talk, the questions, the waitlist, the sample,
+                 the header and footer
+web/lib          site.ts: the name (once, ADR 0021), the copy, the journey's
+                 stages; glaze.ts: the tokens for the preview picture;
+                 useClock.ts: the two motion moments' clock
 web/public       files served as they are; sample/ holds the hero's audio
 ```
 
-It shows only what the app does today, and stays dark, as the apps do. Its
+It shows only what the app does today, in Glaze, light only. Its
 one form is the waitlist (ADR 0030), which posts to `/v1/waitlist` on the
 name that served the page. It is hosted on Vercel (ADR 0031), a project
 from this repository with its Root Directory `web`, built on each push to
@@ -1156,10 +1161,12 @@ says only what the apps and the server do, and names the services the apps'
 privacy pages name; it changes when they change. Shinar is for people 16
 and over.
 
-The home page, in order: the promise, with the loop over the Welcome
-screen's two voices; who it's for; the journey (`#how`); the three ways to
-talk; what is kept of your voice; the questions; how joining goes and the
-waitlist (`#join`). Its motion is Pearl's own: the mark's intro in the
-header, and the wordmark's rise-and-fade as each part comes into view; under
-Reduce Motion, nothing moves. A link to the site shows `/og.png`, so the
-site's address is set once, as `SITE_URL` in `web/lib/site.ts`.
+The home page, in order: the promise on a glaze slab, beside Rosa's note
+crossing from her card to his; who it's for; the walkthrough of a note's
+seven steps (`#how`); the three ways to talk; what is kept of your voice;
+the questions (`#faq`); how joining goes and the waitlist (`#join`). Its
+motion is two moments, the crossing and the walkthrough, each with a pause
+button and paused off screen or in a hidden tab, both on one clock
+(`web/lib/useClock.ts`); the hero enters once, and the decorative loops end.
+Under Reduce Motion, nothing moves. A link to the site shows `/og.png`, so
+the site's address is set once, as `SITE_URL` in `web/lib/site.ts`.

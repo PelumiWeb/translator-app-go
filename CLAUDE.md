@@ -220,14 +220,18 @@ migrations/          plain SQL, embedded in the binary
 ### Website
 
 - Next.js with TypeScript, exported as plain files: nothing on it needs a
-  server. CSS Modules; no CSS framework. CSS keyframes for what loops or
-  plays on its own, Motion (`framer-motion`, ADR 0028 addendum) for what
-  changes with state: a card between screens, an answer opening. Use its
-  `m` components (the provider loads the features lazily) and Pearl's
-  easing (`web/lib/motion.ts`).
-- Pearl, dark only, from the same tokens as the Android app (the iPhone moved
-  to Glaze on 2026-12-02; the site follows when the owner asks). The name
-  lives only in `web/lib/site.ts`.
+  server. CSS Modules; no CSS framework. CSS keyframes and transitions for
+  what loops or plays on its own, Motion (`framer-motion`, ADR 0028
+  addendum) for what changes with state: an answer opening, the waitlist's
+  choice. Use its `m` components (the provider loads the features lazily)
+  and the one easing (`web/lib/motion.ts`, `--ease`).
+- Glaze, light only, like the iPhone (ADR 0037; the site's rules are in
+  `docs/design/glaze/README.md`, "The website"): tokens only from
+  `web/app/globals.css`, never a hex in a component; Funnel Display and
+  Funnel Sans. Two motion moments, the hero's crossing and the walkthrough,
+  each with a pause button and paused off screen; nothing else loops for
+  ever. Check 1440, 1024, 768, 390 and 320 wide, and Reduce Motion. The
+  name lives only in `web/lib/site.ts`.
 - It shows only what the app does today (brief round 4, section 8).
 - The privacy page says only what the apps and the server do, and names the
   services they use (ADR 0032). A change to what is kept, or to who helps,

@@ -1682,6 +1682,43 @@ owner's request; iPhone only)
   conversation (play a note, record one), Face to face, Add someone and You,
   with the iPhone in light and in dark, and once at the largest text size
 
+**Checkpoint 18.19: the website in Glaze** (built 2026-12-02, at the owner's
+request)
+- The owner designed the website in Glaze and handed it over
+  (`docs/design/glaze/website/`: the design as source, its rules, the
+  task). ADR 0037; the site's rules in `docs/design/glaze/README.md`, "The
+  website"
+- Glaze's tokens as CSS custom properties, light only; Funnel Display and
+  Funnel Sans in place of IBM Plex; `theme-color` glaze
+- The home page rebuilt to the design: the hero on a glaze slab with Rosa's
+  note crossing from her card to his; who it's for, each pair beside its
+  languages; the seven-step walkthrough, its ground following the step;
+  the three ways to talk; the gold "Your voice stays yours" slab; the
+  questions; the sign-up on glaze; the footer on ink. The help, privacy and
+  terms pages and the link preview picture in Glaze too
+- Two motion moments on one clock (`web/lib/useClock.ts`), each with a
+  pause button, paused off screen and in a hidden tab: the crossing (ticks
+  of 100 ms, 0 to 118) and the walkthrough (a step every 3.2 s, a click
+  jumps and pauses). The loops that are decoration end and start when seen.
+  Reduce Motion: nothing moves; the hero's finished card, the last step
+- The waitlist posts exactly as before (endpoint, payload, bot trap,
+  messages), in a white card; one question open at a time, the first open
+- Where the design shows what the app does not do, the page shows what it
+  does: an ID and a QR glyph, not an 8-character code; the notification in
+  the server's words. The questions keep `#faq`
+- Not added, as the handoff asked: Tailwind, shadcn/ui, Sonner, Tabler
+  Icons, and the Taste Skill and Impeccable design skills. None is on the
+  approved list; the site has each part without them. The owner's call
+- Checked in Chrome at 1440, 1024, 768 (640), 390 and 320: no overflow, the
+  page the same height at every step, both moments, their pauses, the
+  questions, and the waitlist against the local server (Android, joined);
+  Reduce Motion in headless Chrome. Screenshots in `docs/glaze/website/`.
+  Not run: Lighthouse, the two skills' audits
+- Not yet: a Glaze favicon, with the app icon
+- Verify: `make web-preview`, then http://localhost:3100 at full width and
+  narrow; pause each moment; click a step; open two questions; join the
+  list with the server running (`make server-run`)
+
 **Checkpoint 18.12: paid engines, within a monthly budget**
 - Paying people cannot be cut off by a free allowance that everyone shares.
   The owner moves each engine to its paid tier: Fish Audio's paid model with

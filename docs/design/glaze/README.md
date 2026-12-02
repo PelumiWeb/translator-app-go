@@ -1,15 +1,17 @@
 # Glaze: Shinar's design
 
 Glaze is cobalt glaze, gold and white, after the glazed brick of the plain of
-Shinar. It replaced Pearl in the iPhone app on 2026-12-02 (ADR 0036). Android
-and the website are still Pearl until they are moved (milestone 22 for
-Android; the website when the owner asks).
+Shinar. It replaced Pearl in the iPhone app on 2026-12-02 (ADR 0036), and on
+the website the same day (ADR 0037). Android is still Pearl until milestone
+22.
 
 The designs are on the owner's canvas, page "Glaze":
 https://claude.ai/artifact/DbnJDtRR9Xcg8RR88kVuMb. Seven screens: Chats,
 Conversation, Recording, Face to face, Add someone, Your voice, and
 Conversation at night. Screenshots of the iPhone app built to them, in light,
-dark and the largest text size, are in `docs/glaze/`.
+dark and the largest text size, are in `docs/glaze/`. The website's design,
+its handoff and its timelines are in `website/`; screenshots of the built
+site are in `docs/glaze/website/`.
 
 These rules apply to every screen, designed or not.
 
@@ -91,3 +93,38 @@ five to a column.
   your voice in Spanish". No em dashes. No "seamless", "elevate", "unleash".
 - What a screen says about privacy matches what the server keeps. Change the
   words, not the facts.
+
+## The website
+
+The site is the louder version: bigger slabs of colour, bigger type, and two
+motion moments. Its handoff is `website/` (written for another repo; ADR
+0037 says what was built here and why). These rules add to the ones above.
+
+- **Light only.** The light tokens, as CSS custom properties in
+  `web/app/globals.css`, plus the site's own: `goldText` `#3E2F05` (body
+  text on gold), `goldLabel` `#5C4508` (labels and inactive steps on gold),
+  `lens` `#FCE7B5` (the overlap in the mark) and `shade` `#05143C` (the
+  colour of shadows). `web/lib/glaze.ts` has the same values for the link
+  preview picture. Gold is never text on white or on glaze.
+- **Type.** Funnel Display 700: the hero `clamp(46px, 5.4vw, 78px)`, 0.96,
+  -0.035em; section titles `clamp(38px, 4.6vw, 66px)`, 1, -0.03em (the
+  `title-2` class); the two statements ("Your voice stays yours.", "Try it
+  first") `clamp(44px, 7vw, 104px)` and `clamp(44px, 6vw, 88px)`, 0.95.
+  Funnel Display 500 for the spoken lines. Funnel Sans for the rest: lead
+  `clamp(18px, 1.6vw, 22px)`, body 18/1.5, small 14 to 15, labels 600.
+- **Layout.** Content between the same two edges in every section: 1280
+  wide at most, `clamp(20px, 5vw, 64px)` at the sides (`.container`).
+  Sections `clamp(80px, 10vw, 140px)` top and bottom. Slabs radius 48,
+  cards 28 to 32, chips 7 to 10, buttons 16 (56 tall; the nav's 48, radius
+  14). Check at 1440, 1024, 768, 390 and 320: nothing overflows, every
+  control is at least 44 tall.
+- **Motion.** One easing, `cubic-bezier(0.22, 0.61, 0.36, 1)`. The hero
+  enters once. Buttons rise 2 on hover and press to 1 at 0.98; cards rise 2.
+  Two moments only, the hero's crossing and the walkthrough, each with a
+  pause button, each pausing off screen and in a hidden tab
+  (`web/lib/useClock.ts`). Loops that are only decoration end, and start
+  when seen (`SeenGate`). Only transform, opacity, clip-path and colour
+  move; no scroll-driven motion, no parallax, no fade-in on every section.
+  Reduce Motion: nothing moves, nothing is hidden.
+- **Words.** The site's copy stays as it is; new labels come from the
+  design. No em dashes. Buttons are a verb and an object.
