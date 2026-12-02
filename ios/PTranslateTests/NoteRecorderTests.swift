@@ -85,6 +85,22 @@ struct NoteRecorderTests {
         #expect(notes.elapsed == .seconds(25))
     }
 
+    @Test func theLevelIsTheMicrophonesOnlyWhileRecording() throws {
+        let notes = notes()
+        recorder.level = 0.6
+        #expect(notes.level == 0)
+
+        try notes.start()
+        #expect(notes.level == 0.6)
+
+        notes.pause()
+        #expect(notes.level == 0)
+
+        notes.resume()
+        notes.stop()
+        #expect(notes.level == 0)
+    }
+
     @Test func cancellingThrowsTheNoteAway() throws {
         let notes = notes()
         try notes.start()

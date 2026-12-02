@@ -194,6 +194,10 @@ migrations/          plain SQL, embedded in the binary
   C functions.
 - Tests use Swift Testing, built into Xcode. Network tests stub `URLSession`
   with a `URLProtocol`; no third-party test libraries.
+- The look is Glaze (`docs/design/glaze/README.md`, ADR 0036), light and
+  dark: colours only from `Palette`, type only through `.textRole(...)`,
+  never a hex or a font name in a view. Sound is drawn as bricks. Check light,
+  dark and a large text size before calling a screen done.
 - The app speaks the iPhone's language, in 20 languages besides English
   (checkpoint 18.16): every word shown is translatable, in
   `Localizable.xcstrings`. Literals in `Text`, `Button` and the like are
@@ -221,8 +225,9 @@ migrations/          plain SQL, embedded in the binary
   changes with state: a card between screens, an answer opening. Use its
   `m` components (the provider loads the features lazily) and Pearl's
   easing (`web/lib/motion.ts`).
-- Pearl, dark only, from the same tokens as the apps. The name lives only in
-  `web/lib/site.ts`.
+- Pearl, dark only, from the same tokens as the Android app (the iPhone moved
+  to Glaze on 2026-12-02; the site follows when the owner asks). The name
+  lives only in `web/lib/site.ts`.
 - It shows only what the app does today (brief round 4, section 8).
 - The privacy page says only what the apps and the server do, and names the
   services they use (ADR 0032). A change to what is kept, or to who helps,

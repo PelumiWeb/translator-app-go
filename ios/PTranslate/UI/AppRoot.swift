@@ -26,7 +26,7 @@ struct AppRoot: View {
                     .id(account.session?.profile.id ?? "signed out")
             }
         }
-        .tint(Palette.them)
+        .tint(Palette.link)
         .onChange(of: account.session?.token) { old, new in
             // Signing out, or deleting the account, leaves nothing of the person on this phone.
             if old != nil && new == nil {
@@ -74,7 +74,7 @@ private struct OnboardingFlow: View {
     }
 }
 
-/// The signed-up app: Rooms, the Interpreter and Profile in the system's tab bar, as the design asks on iPhone.
+/// The signed-up app: Chats, Face to face and You in the system's tab bar, which iOS 26 draws in glass.
 private struct MainTabs: View {
     let container: AppContainer
     let translate: TranslateViewModel
@@ -102,7 +102,7 @@ private struct MainTabs: View {
 
     var body: some View {
         TabView(selection: $tab) {
-            Tab("Rooms", systemImage: "bubble.left", value: TabID.rooms) {
+            Tab("Chats", systemImage: "bubble.left", value: TabID.rooms) {
                 NavigationStack(path: $roomsPath) {
                     RoomsScreen(viewModel: rooms, addHandle: $addHandle) { roomsPath.append($0.id) }
                         .navigationDestination(for: String.self) { roomID in
@@ -113,14 +113,14 @@ private struct MainTabs: View {
                         }
                 }
             }
-            Tab("Interpreter", systemImage: "arrow.left.arrow.right", value: TabID.interpreter) {
+            Tab("Face to face", systemImage: "bubble.left.and.bubble.right", value: TabID.interpreter) {
                 if container.subscriptions.locked {
                     LockedInterpreter { paywall = true }
                 } else {
                     TranslateScreen(viewModel: translate, hasOwnVoice: container.voice.state.duration != nil)
                 }
             }
-            Tab("Profile", systemImage: "person", value: TabID.profile) {
+            Tab("You", systemImage: "person.crop.circle", value: TabID.profile) {
                 NavigationStack(path: $profilePath) {
                     ProfileScreen(viewModel: profile, translate: translate, subscriptions: container.subscriptions)
                         .navigationDestination(for: ProfileDestination.self) { destination in

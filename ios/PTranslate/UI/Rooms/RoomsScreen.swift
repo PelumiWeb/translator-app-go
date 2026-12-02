@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The people the user talks with. `addHandle` is an ID from a link (shinar://add/...) to look up in the "Add
-/// someone" sheet straight away.
+/// Chats: the people the user talks with, under the glaze slab. `addHandle` is an ID from a link (shinar://add/...)
+/// to look up in the "Add someone" sheet straight away.
 struct RoomsScreen: View {
     let viewModel: RoomsViewModel
     @Binding var addHandle: String?
@@ -10,19 +10,43 @@ struct RoomsScreen: View {
     @State private var adding = false
 
     var body: some View {
-        Group {
-            if !viewModel.loading && viewModel.rooms.isEmpty {
-                EmptyRooms(me: viewModel.me, onAdd: { adding = true })
-            } else {
-                list
+        @Bindable var viewModel = viewModel
+        VStack(spacing: 0) {
+            HeaderSlab(spacing: 14, bottom: 22) {
+                HStack(spacing: 12) {
+                    Text("Chats").textRole(.title).accessibilityAddTraits(.isHeader)
+                    Spacer()
+                    Button { adding = true } label: {
+                        Image(systemName: "person.badge.plus")
+                            .font(.system(size: 20, weight: .semibold))
+                            .foregroundStyle(Palette.onGold)
+                            .frame(width: 44, height: 44)
+                            .background(Palette.gold, in: RoundedRectangle(cornerRadius: 12))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Add someone")
+                }
+                if !viewModel.rooms.isEmpty {
+                    SlabSearchField(prompt: "Search people", text: $viewModel.query)
+                }
+            }
+            Group {
+                if !viewModel.loading && viewModel.rooms.isEmpty {
+                    EmptyRooms(me: viewModel.me, onAdd: { adding = true })
+                } else {
+                    list
+                }
+            }
+            .frame(maxHeight: .infinity)
+            .overlay(alignment: .top) {
+                if !viewModel.connected {
+                    Toast(text: "Connection lost. Reconnecting…").padding(.top, 8)
+                }
             }
         }
-        .background(Palette.bg)
-        .overlay(alignment: .top) {
-            if !viewModel.connected {
-                Toast(text: "Connection lost. Reconnecting…").padding(.top, 8)
-            }
-        }
+        .background(Palette.ground)
+        .navigationTitle("Chats")
+        .toolbar(.hidden, for: .navigationBar)
         .task { await viewModel.follow() }
         .sheet(isPresented: $adding, onDismiss: viewModel.sheetClosed) {
             if let me = viewModel.me {
@@ -45,64 +69,141 @@ struct RoomsScreen: View {
     }
 
     private var list: some View {
-        @Bindable var viewModel = viewModel
-        return List {
-            if let problem = viewModel.problem {
-                Notice(text: problem).listRowBackground(Color.clear)
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 2) {
+                if let problem = viewModel.problem {
+                    Notice(text: problem).padding(12)
+                }
+                ForEach(viewModel.shown) { room in
+                    Button { onOpenRoom(room) } label: {
+                        ChatRow(room: room, myLanguage: viewModel.me?.language)
+                    }
+                    .buttonStyle(RowButtonStyle())
+                }
+                if viewModel.query.isEmpty {
+                    Button { adding = true } label: { AddRow() }
+                        .buttonStyle(RowButtonStyle())
+                }
             }
-            ForEach(viewModel.shown) { room in
-                Button { onOpenRoom(room) } label: { RoomRow(room: room, myLanguage: viewModel.me?.language) }
-                    .buttonStyle(.plain)
-                    .listRowBackground(Palette.bg)
-                    .listRowSeparatorTint(Palette.fg.opacity(0.08))
-                    .alignmentGuide(.listRowSeparatorLeading) { _ in 62 }
-            }
+            .padding(.horizontal, 8)
+            .padding(.vertical, 10)
         }
-        .listStyle(.plain)
-        .scrollContentBackground(.hidden)
-        .navigationTitle("Rooms")
-        .searchable(text: $viewModel.query, prompt: "Search")
-        .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                Button { adding = true } label: { Image(systemName: "plus") }
-                    .accessibilityLabel("Add someone")
-            }
-        }
+        .scrollDismissesKeyboard(.immediately)
         .refreshable { await viewModel.load() }
     }
 }
 
-private struct RoomRow: View {
+/// A row pressed: the surface a little stronger.
+private struct RowButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .background(configuration.isPressed ? Palette.surfaceStrong : .clear, in: RoundedRectangle(cornerRadius: 16))
+    }
+}
+
+/// A conversation in the list: who, when, and a line of the last message in the user's language. Unread ones sit on
+/// a surface, with the time in glaze and a gold brick. At the accessibility text sizes the parts stack, as iOS lists do,
+/// so names and messages are not cut to a few letters.
+private struct ChatRow: View {
     let room: Room
     let myLanguage: String?
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var name: String { room.other?.shownName ?? String(localized: "Deleted account") }
+    private var unread: Bool { room.unread > 0 }
+
     var body: some View {
-        let name = room.other?.shownName ?? String(localized: "Deleted account")
-        HStack(alignment: .top, spacing: 14) {
-            Avatar(name: name)
-            VStack(alignment: .leading, spacing: 2) {
-                HStack {
-                    Text(name).font(.pearlMessageStrong).foregroundStyle(Palette.fg).lineLimit(1)
-                    Spacer()
-                    Text(roomTime(room.lastMessage?.createdAt ?? room.createdAt)).font(.pearlMeta).foregroundStyle(Palette.fg2)
-                }
-                HStack(alignment: .top) {
-                    Text(room.lastMessage?.preview(myLanguage: myLanguage) ?? String(localized: "No messages yet"))
-                        .font(.custom("IBMPlexSans", size: 15, relativeTo: .subheadline))
-                        .foregroundStyle(Palette.fg.opacity(0.72))
-                        .lineLimit(2)
-                    Spacer(minLength: 8)
-                    if room.unread > 0 {
-                        Circle().fill(Palette.them).frame(width: 10, height: 10).padding(.top, 6)
-                            .accessibilityLabel("\(room.unread) new")
+        Group {
+            if typeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack {
+                        AvatarTile(name: name, size: 52)
+                        Spacer()
+                        if unread { dot }
+                    }
+                    title.lineLimit(3)
+                    time
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        voice
+                        preview.lineLimit(3)
                     }
                 }
-                if let language = room.other?.lang {
-                    Text("hears \(language.ownName)").font(.pearlMeta).foregroundStyle(Palette.them).padding(.top, 2)
+            } else {
+                HStack(spacing: 14) {
+                    AvatarTile(name: name, size: 52)
+                    VStack(alignment: .leading, spacing: 3) {
+                        HStack(alignment: .firstTextBaseline, spacing: 8) {
+                            title.lineLimit(1)
+                            Spacer(minLength: 8)
+                            time
+                        }
+                        HStack(spacing: 8) {
+                            voice
+                            preview.lineLimit(1)
+                            Spacer(minLength: 0)
+                            if unread { dot }
+                        }
+                    }
                 }
             }
         }
-        .padding(.vertical, 8)
+        .padding(12)
+        .background(unread ? Palette.surface : .clear, in: RoundedRectangle(cornerRadius: 16))
+        .contentShape(Rectangle())
+    }
+
+    private var title: some View {
+        Text(verbatim: name).textRole(.bodyStrong).foregroundStyle(Palette.ink)
+    }
+
+    private var time: some View {
+        Text(verbatim: roomTime(room.lastMessage?.createdAt ?? room.createdAt))
+            .textRole(unread ? .captionStrong : .caption)
+            .foregroundStyle(unread ? Palette.link : Palette.ink2)
+    }
+
+    /// A voice note's length beside a play glyph.
+    @ViewBuilder
+    private var voice: some View {
+        if let last = room.lastMessage, !last.isText {
+            HStack(spacing: 4) {
+                Image(systemName: "play.fill").font(.system(size: 10))
+                Text(verbatim: clock(last.duration))
+            }
+            .textRole(unread ? .captionStrong : .caption)
+            .foregroundStyle(unread ? Palette.ink : Palette.ink2)
+            .monospacedDigit()
+        }
+    }
+
+    private var preview: some View {
+        Text(verbatim: room.lastMessage?.preview(myLanguage: myLanguage) ?? String(localized: "No messages yet"))
+            .textRole(.preview)
+            .foregroundStyle(Palette.ink2)
+    }
+
+    private var dot: some View {
+        BrickDot().accessibilityLabel("\(room.unread) new")
+    }
+}
+
+/// The last row: adding someone, by their ID.
+private struct AddRow: View {
+    var body: some View {
+        HStack(spacing: 14) {
+            Image(systemName: "plus")
+                .font(.system(size: 20, weight: .semibold))
+                .foregroundStyle(Palette.ink)
+                .frame(width: 52, height: 52)
+                .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Palette.gold, lineWidth: 2))
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Add someone with their ID").textRole(.bodyStrong).foregroundStyle(Palette.link)
+                Text("People find you only by your ID").textRole(.caption).foregroundStyle(Palette.ink2)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(12)
         .contentShape(Rectangle())
     }
 }
@@ -112,25 +213,24 @@ private struct EmptyRooms: View {
     let onAdd: () -> Void
 
     var body: some View {
-        VStack(spacing: 0) {
-            Spacer()
-            TwoVoices()
-            Text("No one here yet.").font(.pearlTitle).foregroundStyle(Palette.fg).padding(.top, 28)
-            Text("Add someone by their ID or QR code. You'll hear them in \(me?.lang?.localName ?? "your language"), in their own voice.")
-                .font(.pearlLead).foregroundStyle(Palette.fg2)
-                .multilineTextAlignment(.center)
-                .padding(.top, 10).padding(.bottom, 24)
-            Button("Add someone", action: onAdd).buttonStyle(PrimaryButtonStyle())
-            if let me, !me.handle.isEmpty {
-                ShareLink(item: addLink(me.handle), message: Text(shareMessage(me.handle))) {
-                    Text("Share my ID, @\(me.handle)")
+        ScrollView {
+            VStack(spacing: 0) {
+                ShinarMark().frame(width: 150).padding(.top, 40)
+                Text("No one here yet.").textRole(.section).foregroundStyle(Palette.ink).padding(.top, 28)
+                Text("Add someone by their ID or QR code. You'll hear them in \(me?.lang?.localName ?? "your language"), in their own voice.")
+                    .textRole(.body).foregroundStyle(Palette.ink2)
+                    .multilineTextAlignment(.center)
+                    .padding(.top, 10).padding(.bottom, 24)
+                Button("Add someone", action: onAdd).buttonStyle(PrimaryButtonStyle())
+                if let me, !me.handle.isEmpty {
+                    ShareLink(item: addLink(me.handle), message: Text(shareMessage(me.handle))) {
+                        Text("Share my ID, @\(me.handle)")
+                    }
+                    .buttonStyle(SecondaryButtonStyle())
+                    .padding(.top, 12)
                 }
-                .buttonStyle(SecondaryButtonStyle())
-                .padding(.top, 12)
             }
-            Spacer()
+            .padding(.horizontal, 24)
         }
-        .padding(.horizontal, 28)
-        .navigationTitle("Rooms")
     }
 }

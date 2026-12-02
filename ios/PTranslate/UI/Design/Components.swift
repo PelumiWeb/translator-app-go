@@ -1,23 +1,67 @@
 import SwiftUI
 
-/// The main action of a screen: a capsule in the colour that means "you".
+/// The main action of a screen: a glaze brick with white words.
 struct PrimaryButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.custom("IBMPlexSans-Medm", size: 16, relativeTo: .body))
-            .foregroundStyle(Palette.onYou)
-            .frame(maxWidth: .infinity, minHeight: 52)
-            .padding(.horizontal, 24)
-            .background(Palette.you.opacity(isEnabled ? 1 : 0.3), in: Capsule())
+            .textRole(.bodyStrong)
+            .foregroundStyle(Palette.onGlaze)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity, minHeight: 50)
+            .padding(.horizontal, 20)
+            .background(Palette.glaze.opacity(isEnabled ? 1 : 0.35), in: RoundedRectangle(cornerRadius: 14))
             .opacity(configuration.isPressed ? 0.8 : 1)
     }
 }
 
+/// The second action beside a primary one: outlined, in the link colour.
+struct SecondaryButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .textRole(.bodyStrong)
+            .foregroundStyle(isEnabled ? Palette.link : Palette.inkMuted)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity, minHeight: 50)
+            .padding(.horizontal, 20)
+            .background(configuration.isPressed ? Palette.surfaceStrong : Palette.field, in: RoundedRectangle(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Palette.line, lineWidth: 1.5))
+            .contentShape(RoundedRectangle(cornerRadius: 14))
+    }
+}
+
+/// A small gold action inside a card, as "Add".
+struct GoldButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .textRole(.bodyStrong)
+            .foregroundStyle(Palette.onGold)
+            .frame(minWidth: 44, minHeight: 44)
+            .padding(.horizontal, 20)
+            .background(Palette.gold.opacity(isEnabled ? 1 : 0.5), in: RoundedRectangle(cornerRadius: 12))
+            .opacity(configuration.isPressed ? 0.8 : 1)
+    }
+}
+
+/// Deleting something the person made, as their voice: soft red, never an alarm.
+struct DangerButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .textRole(.bodyStrong)
+            .foregroundStyle(Palette.danger)
+            .frame(maxWidth: .infinity, minHeight: 46)
+            .background(Palette.dangerSoft, in: RoundedRectangle(cornerRadius: 14))
+            .opacity(configuration.isPressed ? 0.7 : 1)
+    }
+}
+
 extension View {
-    /// The design's glass buttons. Liquid Glass came with iOS 26; before that they are the plain bordered button,
-    /// the nearest look iOS 18 has.
+    /// Liquid Glass came with iOS 26; before that, the plain bordered button, the nearest look iOS 18 has.
     @ViewBuilder
     func glassButtonStyle() -> some View {
         if #available(iOS 26, *) {
@@ -28,72 +72,43 @@ extension View {
     }
 }
 
-/// A quiet action: underlined text, as "Not now, use the phone's voice" in the design.
-struct LinkButton: View {
+/// A quiet action: words in the link colour, as "Show original" or "Not now, use the phone's voice".
+struct TextButton: View {
     let title: LocalizedStringKey
+    var role: TextRole = .previewStrong
     let action: () -> Void
 
-    init(_ title: LocalizedStringKey, action: @escaping () -> Void) {
+    init(_ title: LocalizedStringKey, role: TextRole = .previewStrong, action: @escaping () -> Void) {
         self.title = title
+        self.role = role
         self.action = action
     }
 
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.pearlBody)
-                .underline()
-                .foregroundStyle(Palette.fg.opacity(0.72))
+                .textRole(role)
+                .foregroundStyle(Palette.link)
                 .multilineTextAlignment(.center)
-                .padding(.vertical, 10)
-                .padding(.horizontal, 12)
+                .frame(minHeight: 44)
+                .padding(.horizontal, 8)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }
 }
 
-/// Something the person should know, never styled as an alarm: warm text with an outline icon, as the handoff
-/// suggests for errors. The text comes already in the person's language, from where the problem was put in words.
+/// Something the person should know, never styled as an alarm: an outline icon and the words. The text comes already in
+/// the person's language, from where the problem was put in words.
 struct Notice: View {
     let text: String
 
     var body: some View {
         Label {
-            Text(text)
-                .font(.pearlBody)
-                .foregroundStyle(Palette.fg)
+            Text(text).textRole(.preview).foregroundStyle(Palette.ink)
         } icon: {
-            Image(systemName: "info.circle")
-                .foregroundStyle(Palette.fg)
+            Image(systemName: "info.circle").foregroundStyle(Palette.ink2)
         }
-    }
-}
-
-/// The design's dot waveform: dots whose size follows `levels`, the played part (`played`, 0 to 1) at full strength
-/// and the rest faded.
-struct DotWaveform: View {
-    let levels: [Float]
-    let color: Color
-    var played: Double = 1
-
-    var body: some View {
-        Canvas { canvas, size in
-            guard !levels.isEmpty else { return }
-            let step = size.width / CGFloat(levels.count)
-            for (index, level) in levels.enumerated() {
-                let diameter = 3 + 7 * CGFloat(min(max(level, 0), 1))
-                let center = CGPoint(x: step * (CGFloat(index) + 0.5), y: size.height / 2)
-                var layer = canvas
-                layer.opacity = (Double(index) + 0.5) / Double(levels.count) <= played ? 1 : 0.3
-                layer.fill(
-                    Path(ellipseIn: CGRect(x: center.x - diameter / 2, y: center.y - diameter / 2, width: diameter, height: diameter)),
-                    with: .color(color)
-                )
-            }
-        }
-        .frame(minHeight: 20)
-        .accessibilityHidden(true)
     }
 }
 

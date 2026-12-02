@@ -15,7 +15,7 @@ struct LaunchCover: View {
 
     var body: some View {
         ZStack {
-            Palette.bg
+            Palette.ground
             ShinarMark(apart: apart, lens: lens, ripple: ripple)
                 .frame(width: 135)
                 .overlay(alignment: .bottom) {

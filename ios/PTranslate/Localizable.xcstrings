@@ -252,6 +252,136 @@
         }
       }
     },
+    "%@ will hear it in %@, in your voice.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيسمعه %1$@ بـ%2$@، بصوتك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ hört es auf %2$@, mit deiner Stimme."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ will hear it in %2$@, in your voice."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ lo oirá en %2$@, con tu voz."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ l'entendra en %2$@, avec votre voix."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ zai ji shi da %2$@, da muryarku."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ इसे %2$@ में, आपकी आवाज़ में सुनेंगे।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ akan mendengarnya dalam bahasa %2$@, dengan suaramu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ lo sentirà in %2$@, con la tua voce."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ さんには%2$@で、あなたの声で届きます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 님은 %2$@로, 내 목소리로 듣게 돼요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ hoort het in het %2$@, met jouw stem."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ usłyszy to w języku: %2$@, twoim głosem."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ vai ouvir em %2$@, com a sua voz."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ услышит это на языке «%2$@» вашим голосом."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ atasikia kwa %2$@, kwa sauti yako."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ bunu senin sesinle, %2$@ olarak duyacak."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ почує це мовою «%2$@» вашим голосом."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ sẽ nghe bằng %2$@, với giọng của bạn."
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ yóò gbọ́ ọ ní %2$@, ní ohùn rẹ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 会用%2$@听到，而且是你的声音。"
+          }
+        }
+      }
+    },
     "%@%@": {
       "localizations": {
         "en": {
@@ -648,6 +778,130 @@
           "stringUnit": {
             "state": "translated",
             "value": "还剩 %lld 秒"
+          }
+        }
+      }
+    },
+    "%lld seconds max": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ثانية كحد أقصى"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Höchstens %lld Sekunden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máximo %lld segundos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld secondes max."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daƙiƙa %lld a mafi yawa"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अधिकतम %lld सेकंड"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maksimal %lld detik"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Massimo %lld secondi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最大%lld秒"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최대 %lld초"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximaal %lld seconden"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maks. %lld sekund"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máximo de %lld segundos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не больше %lld секунд"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upeo wa sekunde %lld"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En fazla %lld saniye"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не більше %lld секунд"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tối đa %lld giây"
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kò ju ìṣẹ́jú-àáyá %lld lọ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最长 %lld 秒"
           }
         }
       }
@@ -1757,6 +2011,130 @@
           "stringUnit": {
             "state": "translated",
             "value": "通过 ID 或二维码添加联系人。你会用%@听到对方，而且是对方自己的声音。"
+          }
+        }
+      }
+    },
+    "Add someone with their ID": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف شخصًا بمعرّفه"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jemanden per ID hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir a alguien por su ID"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter quelqu'un avec son ID"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ƙara wani ta ID ɗinsa"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "किसी को उनकी ID से जोड़ें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tambahkan seseorang lewat ID-nya"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi qualcuno con il suo ID"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IDで相手を追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID로 사람 추가"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voeg iemand toe met hun ID"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj kogoś przez ID"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar alguém pelo ID"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавить собеседника по ID"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ongeza mtu kwa kitambulisho chake"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birini kimliğiyle ekle"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Додати співрозмовника за ID"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm người bằng ID của họ"
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fi ẹnìkan kún un pẹ̀lú ID rẹ̀"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过 ID 添加联系人"
           }
         }
       }
@@ -4365,7 +4743,255 @@
         }
       }
     },
+    "Chats": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدردشات"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chats"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chats"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discussions"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hirarraki"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चैट"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrolan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チャット"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "채팅"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chats"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czaty"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чаты"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mazungumzo"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbetler"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чати"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trò chuyện"
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ìjíròrò"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "聊天"
+          }
+        }
+      }
+    },
     "Checking the download": {},
+    "Clear": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löschen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साफ़ करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancella"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "消去"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지우기"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wissen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистить"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Futa"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temizle"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистити"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa"
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pa á rẹ́"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除"
+          }
+        }
+      }
+    },
     "Close": {
       "localizations": {
         "ar": {
@@ -7094,126 +7720,126 @@
         }
       }
     },
-    "Delete your voice in Profile, under Your voice: your messages then use the phone's voice. Delete your account, and your profile, your voice and everything you said in your rooms are deleted with it, except a message someone reported, which stays with the report until we have looked into it.": {
+    "Delete your voice in the You tab, under Your voice: your messages then use the phone's voice. Delete your account, and your profile, your voice and everything you said in your rooms are deleted with it, except a message someone reported, which stays with the report until we have looked into it.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "احذف صوتك من الملف الشخصي، تحت «صوتك»: ستستخدم رسائلك حينها صوت الهاتف. وإذا حذفت حسابك، يُحذف معه ملفك الشخصي وصوتك وكل ما قلته في غرفك، إلا رسالة أبلغ عنها أحدهم، فتبقى مع البلاغ حتى ننظر فيه."
+            "value": "احذف صوتك من تبويب «أنت»، تحت «صوتك»: ستستخدم رسائلك حينها صوت الهاتف. وإذا حذفت حسابك، يُحذف معه ملفك الشخصي وصوتك وكل ما قلته في غرفك، إلا رسالة أبلغ عنها أحدهم، فتبقى مع البلاغ حتى ننظر فيه."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lösche deine Stimme unter Profil, bei Deine Stimme: Deine Nachrichten verwenden dann die Stimme des Telefons. Wenn du dein Konto löschst, werden dein Profil, deine Stimme und alles, was du in deinen Räumen gesagt hast, mit gelöscht, außer einer Nachricht, die jemand gemeldet hat – sie bleibt bei der Meldung, bis wir sie geprüft haben."
+            "value": "Lösche deine Stimme im Tab Du, bei Deine Stimme: Deine Nachrichten verwenden dann die Stimme des Telefons. Wenn du dein Konto löschst, werden dein Profil, deine Stimme und alles, was du in deinen Räumen gesagt hast, mit gelöscht, außer einer Nachricht, die jemand gemeldet hat – sie bleibt bei der Meldung, bis wir sie geprüft haben."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Borra tu voz en Perfil, en Tu voz: tus mensajes usarán entonces la voz del teléfono. Si eliminas tu cuenta, se borran con ella tu perfil, tu voz y todo lo que dijiste en tus salas, salvo un mensaje que alguien haya denunciado, que se queda con la denuncia hasta que la hayamos revisado."
+            "value": "Borra tu voz en la pestaña Tú, en Tu voz: tus mensajes usarán entonces la voz del teléfono. Si eliminas tu cuenta, se borran con ella tu perfil, tu voz y todo lo que dijiste en tus salas, salvo un mensaje que alguien haya denunciado, que se queda con la denuncia hasta que la hayamos revisado."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supprimez votre voix dans Profil, sous Votre voix : vos messages utiliseront alors la voix du téléphone. Si vous supprimez votre compte, votre profil, votre voix et tout ce que vous avez dit dans vos salons sont supprimés avec lui, sauf un message signalé par quelqu'un, qui reste avec le signalement jusqu'à ce que nous l'ayons examiné."
+            "value": "Supprimez votre voix dans l'onglet Vous, sous Votre voix : vos messages utiliseront alors la voix du téléphone. Si vous supprimez votre compte, votre profil, votre voix et tout ce que vous avez dit dans vos salons sont supprimés avec lui, sauf un message signalé par quelqu'un, qui reste avec le signalement jusqu'à ce que nous l'ayons examiné."
           }
         },
         "ha": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ku goge muryarku a Bayanin martaba, ƙarƙashin Muryarku: saƙonninku za su yi amfani da muryar waya. Idan kuka goge asusunku, bayanin martabarku, muryarku da duk abin da kuka faɗa a ɗakunanku za su goge tare da shi, sai dai saƙon da wani ya kai ƙara a kansa, wanda zai zauna tare da ƙarar har sai mun duba ta."
+            "value": "Ku goge muryarku a shafin Ku, ƙarƙashin Muryarku: saƙonninku za su yi amfani da muryar waya. Idan kuka goge asusunku, bayanin martabarku, muryarku da duk abin da kuka faɗa a ɗakunanku za su goge tare da shi, sai dai saƙon da wani ya kai ƙara a kansa, wanda zai zauna tare da ƙarar har sai mun duba ta."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अपनी आवाज़ प्रोफ़ाइल में, आपकी आवाज़ के अंतर्गत हटाएँ: तब आपके संदेश फ़ोन की आवाज़ इस्तेमाल करेंगे। अपना अकाउंट हटाने पर आपकी प्रोफ़ाइल, आपकी आवाज़ और आपने अपने रूम में जो कुछ कहा, सब उसके साथ हट जाता है, सिवाय उस संदेश के जिसकी किसी ने रिपोर्ट की हो — वह रिपोर्ट के साथ तब तक रहता है जब तक हम उसे देख न लें।"
+            "value": "अपनी आवाज़ आप टैब में, आपकी आवाज़ के अंतर्गत हटाएँ: तब आपके संदेश फ़ोन की आवाज़ इस्तेमाल करेंगे। अपना अकाउंट हटाने पर आपकी प्रोफ़ाइल, आपकी आवाज़ और आपने अपने रूम में जो कुछ कहा, सब उसके साथ हट जाता है, सिवाय उस संदेश के जिसकी किसी ने रिपोर्ट की हो — वह रिपोर्ट के साथ तब तक रहता है जब तक हम उसे देख न लें।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hapus suaramu di Profil, di bagian Suaramu: pesanmu lalu memakai suara ponsel. Jika kamu menghapus akun, profilmu, suaramu, dan semua yang kamu ucapkan di ruangmu ikut terhapus, kecuali pesan yang dilaporkan seseorang, yang tetap bersama laporannya sampai kami memeriksanya."
+            "value": "Hapus suaramu di tab Kamu, di bagian Suaramu: pesanmu lalu memakai suara ponsel. Jika kamu menghapus akun, profilmu, suaramu, dan semua yang kamu ucapkan di ruangmu ikut terhapus, kecuali pesan yang dilaporkan seseorang, yang tetap bersama laporannya sampai kami memeriksanya."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elimina la tua voce in Profilo, alla voce La tua voce: i tuoi messaggi useranno allora la voce del telefono. Se elimini l'account, il tuo profilo, la tua voce e tutto ciò che hai detto nelle tue stanze vengono eliminati con esso, tranne un messaggio segnalato da qualcuno, che resta con la segnalazione finché non l'abbiamo esaminata."
+            "value": "Elimina la tua voce nella scheda Tu, alla voce La tua voce: i tuoi messaggi useranno allora la voce del telefono. Se elimini l'account, il tuo profilo, la tua voce e tutto ciò che hai detto nelle tue stanze vengono eliminati con esso, tranne un messaggio segnalato da qualcuno, che resta con la segnalazione finché non l'abbiamo esaminata."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "声はプロフィールの「あなたの声」から削除できます。削除すると、メッセージは電話の声で読み上げられます。アカウントを削除すると、プロフィール、声、ルームで話したすべてが一緒に削除されます。ただし誰かが報告したメッセージは、確認が終わるまで報告と一緒に残ります。"
+            "value": "声は「あなた」タブの「あなたの声」から削除できます。削除すると、メッセージは電話の声で読み上げられます。アカウントを削除すると、プロフィール、声、ルームで話したすべてが一緒に削除されます。ただし誰かが報告したメッセージは、確認が終わるまで報告と一緒に残ります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "목소리는 프로필의 '내 목소리'에서 삭제할 수 있어요. 그러면 메시지는 휴대폰 음성을 사용합니다. 계정을 삭제하면 프로필, 목소리, 대화방에서 한 모든 말이 함께 삭제됩니다. 단, 누군가 신고한 메시지는 저희가 검토를 마칠 때까지 신고와 함께 남습니다."
+            "value": "목소리는 '나' 탭의 '내 목소리'에서 삭제할 수 있어요. 그러면 메시지는 휴대폰 음성을 사용합니다. 계정을 삭제하면 프로필, 목소리, 대화방에서 한 모든 말이 함께 삭제됩니다. 단, 누군가 신고한 메시지는 저희가 검토를 마칠 때까지 신고와 함께 남습니다."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verwijder je stem in Profiel, onder Je stem: je berichten gebruiken dan de stem van de telefoon. Verwijder je je account, dan worden je profiel, je stem en alles wat je in je ruimtes hebt gezegd mee verwijderd, behalve een bericht dat iemand heeft gemeld; dat blijft bij de melding tot we die hebben bekeken."
+            "value": "Verwijder je stem op het tabblad Jij, onder Je stem: je berichten gebruiken dan de stem van de telefoon. Verwijder je je account, dan worden je profiel, je stem en alles wat je in je ruimtes hebt gezegd mee verwijderd, behalve een bericht dat iemand heeft gemeld; dat blijft bij de melding tot we die hebben bekeken."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usuń swój głos w Profilu, w sekcji Twój głos: twoje wiadomości będą wtedy używać głosu telefonu. Po usunięciu konta usuwane są wraz z nim twój profil, twój głos i wszystko, co powiedziałeś w swoich pokojach, z wyjątkiem wiadomości, którą ktoś zgłosił — zostaje ona przy zgłoszeniu, dopóki go nie sprawdzimy."
+            "value": "Usuń swój głos w karcie Ty, w sekcji Twój głos: twoje wiadomości będą wtedy używać głosu telefonu. Po usunięciu konta usuwane są wraz z nim twój profil, twój głos i wszystko, co powiedziałeś w swoich pokojach, z wyjątkiem wiadomości, którą ktoś zgłosił — zostaje ona przy zgłoszeniu, dopóki go nie sprawdzimy."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apague sua voz em Perfil, em Sua voz: suas mensagens passam a usar a voz do telefone. Se excluir sua conta, seu perfil, sua voz e tudo o que você disse nas suas salas são apagados junto, exceto uma mensagem que alguém denunciou, que fica com a denúncia até a analisarmos."
+            "value": "Apague sua voz na aba Você, em Sua voz: suas mensagens passam a usar a voz do telefone. Se excluir sua conta, seu perfil, sua voz e tudo o que você disse nas suas salas são apagados junto, exceto uma mensagem que alguém denunciou, que fica com a denúncia até a analisarmos."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Удалите голос в Профиле, в разделе «Ваш голос»: тогда ваши сообщения будут звучать голосом телефона. Если удалить аккаунт, вместе с ним удаляются ваш профиль, ваш голос и всё, что вы говорили в своих комнатах, кроме сообщения, на которое кто-то пожаловался: оно остаётся с жалобой, пока мы её не рассмотрим."
+            "value": "Удалите голос на вкладке «Вы», в разделе «Ваш голос»: тогда ваши сообщения будут звучать голосом телефона. Если удалить аккаунт, вместе с ним удаляются ваш профиль, ваш голос и всё, что вы говорили в своих комнатах, кроме сообщения, на которое кто-то пожаловался: оно остаётся с жалобой, пока мы её не рассмотрим."
           }
         },
         "sw": {
           "stringUnit": {
             "state": "translated",
-            "value": "Futa sauti yako kwenye Wasifu, chini ya Sauti yako: ujumbe wako utatumia sauti ya simu. Ukifuta akaunti yako, wasifu wako, sauti yako na kila kitu ulichosema kwenye vyumba vyako hufutwa pamoja nayo, isipokuwa ujumbe ambao mtu ameuripoti, unaobaki na ripoti hadi tuikague."
+            "value": "Futa sauti yako kwenye kichupo cha Wewe, chini ya Sauti yako: ujumbe wako utatumia sauti ya simu. Ukifuta akaunti yako, wasifu wako, sauti yako na kila kitu ulichosema kwenye vyumba vyako hufutwa pamoja nayo, isipokuwa ujumbe ambao mtu ameuripoti, unaobaki na ripoti hadi tuikague."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sesini Profil'de, Sesin bölümünden sil: mesajların o zaman telefonun sesini kullanır. Hesabını silersen profilin, sesin ve odalarında söylediğin her şey onunla birlikte silinir; yalnızca birinin şikâyet ettiği bir mesaj, biz inceleyene kadar şikâyetle birlikte kalır."
+            "value": "Sesini Sen sekmesinde, Sesin bölümünden sil: mesajların o zaman telefonun sesini kullanır. Hesabını silersen profilin, sesin ve odalarında söylediğin her şey onunla birlikte silinir; yalnızca birinin şikâyet ettiği bir mesaj, biz inceleyene kadar şikâyetle birlikte kalır."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Видаліть голос у Профілі, у розділі «Ваш голос»: тоді ваші повідомлення звучатимуть голосом телефона. Якщо видалити акаунт, разом із ним видаляються ваш профіль, ваш голос і все, що ви казали у своїх кімнатах, окрім повідомлення, на яке хтось поскаржився: воно залишається зі скаргою, доки ми її не розглянемо."
+            "value": "Видаліть голос на вкладці «Ви», у розділі «Ваш голос»: тоді ваші повідомлення звучатимуть голосом телефона. Якщо видалити акаунт, разом із ним видаляються ваш профіль, ваш голос і все, що ви казали у своїх кімнатах, окрім повідомлення, на яке хтось поскаржився: воно залишається зі скаргою, доки ми її не розглянемо."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Xóa giọng của bạn trong Hồ sơ, mục Giọng của bạn: khi đó tin nhắn của bạn dùng giọng của điện thoại. Khi bạn xóa tài khoản, hồ sơ, giọng và mọi điều bạn đã nói trong các phòng sẽ bị xóa theo, trừ tin nhắn đã bị ai đó báo cáo — tin nhắn đó ở lại cùng báo cáo cho đến khi chúng tôi xem xét xong."
+            "value": "Xóa giọng của bạn trong thẻ Bạn, mục Giọng của bạn: khi đó tin nhắn của bạn dùng giọng của điện thoại. Khi bạn xóa tài khoản, hồ sơ, giọng và mọi điều bạn đã nói trong các phòng sẽ bị xóa theo, trừ tin nhắn đã bị ai đó báo cáo — tin nhắn đó ở lại cùng báo cáo cho đến khi chúng tôi xem xét xong."
           }
         },
         "yo": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pa ohùn rẹ rẹ́ nínú Profaili, lábẹ́ Ohùn rẹ: àwọn ìfiranṣẹ́ rẹ yóò máa lo ohùn fóònù. Tí o bá pa àkọọ́lẹ̀ rẹ rẹ́, profaili rẹ, ohùn rẹ àti gbogbo ohun tí o sọ nínú àwọn yàrá rẹ yóò parẹ́ pẹ̀lú rẹ̀, àyàfi ìfiranṣẹ́ tí ẹnìkan fi ẹjọ́ rẹ̀ sùn, èyí tí yóò dúró pẹ̀lú ẹjọ́ náà títí a ó fi wò ó."
+            "value": "Pa ohùn rẹ rẹ́ nínú táàbù Ìwọ, lábẹ́ Ohùn rẹ: àwọn ìfiranṣẹ́ rẹ yóò máa lo ohùn fóònù. Tí o bá pa àkọọ́lẹ̀ rẹ rẹ́, profaili rẹ, ohùn rẹ àti gbogbo ohun tí o sọ nínú àwọn yàrá rẹ yóò parẹ́ pẹ̀lú rẹ̀, àyàfi ìfiranṣẹ́ tí ẹnìkan fi ẹjọ́ rẹ̀ sùn, èyí tí yóò dúró pẹ̀lú ẹjọ́ náà títí a ó fi wò ó."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在“个人资料”的“你的声音”中删除你的声音：之后你的消息将使用手机的声音。删除账户后，你的个人资料、声音以及你在各个房间说过的一切都会一并删除，只有被别人举报的消息除外——它会随举报保留，直到我们处理完毕。"
+            "value": "在“你”标签的“你的声音”中删除你的声音：之后你的消息将使用手机的声音。删除账户后，你的个人资料、声音以及你在各个房间说过的一切都会一并删除，只有被别人举报的消息除外——它会随举报保留，直到我们处理完毕。"
           }
         }
       }
@@ -8717,6 +9343,130 @@
         }
       }
     },
+    "Face to face": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وجهًا لوجه"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegenüber"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cara a cara"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face à face"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuska da fuska"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आमने-सामने"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tatap muka"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faccia a faccia"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "対面"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대면"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oog in oog"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twarzą w twarz"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cara a cara"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лицом к лицу"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana kwa ana"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüz yüze"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Віч-на-віч"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trực tiếp"
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ojú sí ojú"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "面对面"
+          }
+        }
+      }
+    },
     "Fast": {
       "localizations": {
         "ar": {
@@ -10205,6 +10955,130 @@
         }
       }
     },
+    "Hidden": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مخفي"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgeblendet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oculto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masqué"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A ɓoye"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "छिपा है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disembunyikan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nascosto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "非表示"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "숨겨짐"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verborgen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukryty"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oculto"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скрыт"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imefichwa"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizli"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приховано"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã ẩn"
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ó farapamọ́"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已隐藏"
+          }
+        }
+      }
+    },
     "Hide original": {
       "localizations": {
         "ar": {
@@ -10701,126 +11575,250 @@
         }
       }
     },
-    "In Profile, under Your voice. Your messages will then use the phone's voice.": {
+    "In %@'s own voice": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "في الملف الشخصي، تحت «صوتك». ستستخدم رسائلك حينها صوت الهاتف."
+            "value": "بصوت %@ نفسه"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unter Profil, bei Deine Stimme. Deine Nachrichten verwenden dann die Stimme des Telefons."
+            "value": "Mit der eigenen Stimme von %@"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En Perfil, en Tu voz. Tus mensajes usarán entonces la voz del teléfono."
+            "value": "Con la propia voz de %@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dans Profil, sous Votre voix. Vos messages utiliseront alors la voix du téléphone."
+            "value": "Avec la voix de %@"
           }
         },
         "ha": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Bayanin martaba, ƙarƙashin Muryarku. Saƙonninku za su yi amfani da muryar waya bayan haka."
+            "value": "Da muryar %@ ta kansa"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "प्रोफ़ाइल में, आपकी आवाज़ के अंतर्गत। तब आपके संदेश फ़ोन की आवाज़ इस्तेमाल करेंगे।"
+            "value": "%@ की अपनी आवाज़ में"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Di Profil, di bagian Suaramu. Pesanmu lalu akan memakai suara ponsel."
+            "value": "Dengan suara %@ sendiri"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "In Profilo, alla voce La tua voce. I tuoi messaggi useranno allora la voce del telefono."
+            "value": "Con la voce di %@"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "プロフィールの「あなたの声」から。削除すると、メッセージは電話の声で読み上げられます。"
+            "value": "%@ さん自身の声で"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "프로필의 '내 목소리'에서 삭제할 수 있어요. 그러면 메시지는 휴대폰 음성을 사용합니다."
+            "value": "%@ 님의 목소리 그대로"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "In Profiel, onder Je stem. Je berichten gebruiken dan de stem van de telefoon."
+            "value": "Met de eigen stem van %@"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "W Profilu, w sekcji Twój głos. Twoje wiadomości będą wtedy używać głosu telefonu."
+            "value": "Własnym głosem: %@"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Em Perfil, em Sua voz. Suas mensagens passarão a usar a voz do telefone."
+            "value": "Na própria voz de %@"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "В Профиле, в разделе «Ваш голос». Тогда ваши сообщения будут звучать голосом телефона."
+            "value": "Собственным голосом: %@"
           }
         },
         "sw": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kwenye Wasifu, chini ya Sauti yako. Ujumbe wako utatumia sauti ya simu baada ya hapo."
+            "value": "Kwa sauti ya %@ mwenyewe"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Profil'de, Sesin bölümünde. Mesajların o zaman telefonun sesini kullanır."
+            "value": "%@ kişisinin kendi sesiyle"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "У Профілі, у розділі «Ваш голос». Тоді ваші повідомлення звучатимуть голосом телефона."
+            "value": "Власним голосом: %@"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trong Hồ sơ, mục Giọng của bạn. Khi đó tin nhắn của bạn sẽ dùng giọng của điện thoại."
+            "value": "Bằng chính giọng của %@"
           }
         },
         "yo": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nínú Profaili, lábẹ́ Ohùn rẹ. Àwọn ìfiranṣẹ́ rẹ yóò máa lo ohùn fóònù lẹ́yìn náà."
+            "value": "Ní ohùn %@ fúnra rẹ̀"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在“个人资料”的“你的声音”中。之后你的消息将使用手机的声音。"
+            "value": "%@ 本人的声音"
+          }
+        }
+      }
+    },
+    "In the You tab, under Your voice. Your messages will then use the phone's voice.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في تبويب «أنت»، تحت «صوتك». ستستخدم رسائلك حينها صوت الهاتف."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Tab Du, bei Deine Stimme. Deine Nachrichten verwenden dann die Stimme des Telefons."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la pestaña Tú, en Tu voz. Tus mensajes usarán entonces la voz del teléfono."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans l'onglet Vous, sous Votre voix. Vos messages utiliseront alors la voix du téléphone."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A shafin Ku, ƙarƙashin Muryarku. Saƙonninku za su yi amfani da muryar waya bayan haka."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप टैब में, आपकी आवाज़ के अंतर्गत। तब आपके संदेश फ़ोन की आवाज़ इस्तेमाल करेंगे।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di tab Kamu, di bagian Suaramu. Pesanmu lalu akan memakai suara ponsel."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nella scheda Tu, alla voce La tua voce. I tuoi messaggi useranno allora la voce del telefono."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「あなた」タブの「あなたの声」から。削除すると、メッセージは電話の声で読み上げられます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "'나' 탭의 '내 목소리'에서 삭제할 수 있어요. 그러면 메시지는 휴대폰 음성을 사용합니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Op het tabblad Jij, onder Je stem. Je berichten gebruiken dan de stem van de telefoon."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W karcie Ty, w sekcji Twój głos. Twoje wiadomości będą wtedy używać głosu telefonu."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na aba Você, em Sua voz. Suas mensagens passarão a usar a voz do telefone."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На вкладке «Вы», в разделе «Ваш голос». Тогда ваши сообщения будут звучать голосом телефона."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kwenye kichupo cha Wewe, chini ya Sauti yako. Ujumbe wako utatumia sauti ya simu baada ya hapo."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sen sekmesinde, Sesin bölümünde. Mesajların o zaman telefonun sesini kullanır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На вкладці «Ви», у розділі «Ваш голос». Тоді ваші повідомлення звучатимуть голосом телефона."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trong thẻ Bạn, mục Giọng của bạn. Khi đó tin nhắn của bạn sẽ dùng giọng của điện thoại."
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nínú táàbù Ìwọ, lábẹ́ Ohùn rẹ. Àwọn ìfiranṣẹ́ rẹ yóò máa lo ohùn fóònù lẹ́yìn náà."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在“你”标签的“你的声音”中。之后你的消息将使用手机的声音。"
           }
         }
       }
@@ -13178,6 +14176,136 @@
           "stringUnit": {
             "state": "translated",
             "value": "消息"
+          }
+        }
+      }
+    },
+    "Message %@ in %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رسالة إلى %1$@ بـ%2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachricht an %1$@ auf %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Message %1$@ in %2$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mensaje para %1$@ en %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message à %1$@ en %2$@"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saƙo zuwa ga %1$@ da %2$@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ को %2$@ में संदेश"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesan untuk %1$@ dalam bahasa %2$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messaggio a %1$@ in %2$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ さんへのメッセージ（%2$@）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 님에게 메시지 (%2$@)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bericht aan %1$@ in het %2$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiadomość do: %1$@ · %2$@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mensagem para %1$@ em %2$@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сообщение для %1$@ · %2$@"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ujumbe kwa %1$@ kwa %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ kişisine mesaj (%2$@)"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повідомлення для %1$@ · %2$@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhắn %1$@ bằng %2$@"
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ìfiranṣẹ́ sí %1$@ ní %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用%2$@给 %1$@ 发消息"
           }
         }
       }
@@ -18268,6 +19396,130 @@
         }
       }
     },
+    "Paused": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوقف مؤقتًا"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausiert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En pausa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En pause"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An dakata"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रुका हुआ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dijeda"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In pausa"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一時停止中"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일시 정지됨"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gepauzeerd"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wstrzymano"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пауза"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imesitishwa"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatıldı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пауза"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã tạm dừng"
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ó dúró díẹ̀"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已暂停"
+          }
+        }
+      }
+    },
     "Paused · %@": {
       "localizations": {
         "ar": {
@@ -18636,6 +19888,130 @@
           "stringUnit": {
             "state": "translated",
             "value": "付款失败 · Apple 正在重试"
+          }
+        }
+      }
+    },
+    "People find you only by your ID": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يجدك الناس إلا بمعرّفك"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Man findet dich nur über deine ID"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo te encuentran por tu ID"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On ne vous trouve que par votre ID"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mutane suna samun ku ta ID ɗinku kawai"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लोग आपको सिर्फ़ आपकी ID से ढूँढ सकते हैं"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orang hanya bisa menemukanmu lewat ID-mu"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ti trovano solo con il tuo ID"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたを見つけられるのはIDからだけです"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 사람은 내 ID로만 나를 찾을 수 있어요"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mensen vinden je alleen via je ID"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inni znajdą cię tylko po twoim ID"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As pessoas só encontram você pelo seu ID"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вас можно найти только по вашему ID"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watu wanakupata kwa kitambulisho chako pekee"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İnsanlar seni yalnızca kimliğinle bulur"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вас можна знайти лише за вашим ID"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mọi người chỉ tìm thấy bạn qua ID của bạn"
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Àwọn ènìyàn lè rí ọ nípasẹ̀ ID rẹ nìkan"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "别人只能通过你的 ID 找到你"
           }
         }
       }
@@ -21617,6 +22993,130 @@
         }
       }
     },
+    "Record my voice again": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجّل صوتي مرة أخرى"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meine Stimme neu aufnehmen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabar mi voz de nuevo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer ma voix à nouveau"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sake naɗa muryata"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेरी आवाज़ फिर से रिकॉर्ड करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekam suaraku lagi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registra di nuovo la mia voce"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "声をもう一度録音"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 목소리 다시 녹음"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mijn stem opnieuw opnemen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagraj mój głos ponownie"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gravar minha voz de novo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записать мой голос заново"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekodi sauti yangu tena"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesimi yeniden kaydet"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записати мій голос знову"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ghi âm lại giọng của tôi"
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tún gba ohùn mi sílẹ̀"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新录制我的声音"
+          }
+        }
+      }
+    },
     "Record your voice": {
       "localizations": {
         "ar": {
@@ -21741,126 +23241,126 @@
         }
       }
     },
-    "Record your voice in Settings to hear yourself": {
+    "Record your voice in the You tab to hear yourself": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "سجّل صوتك من الإعدادات لتسمع نفسك"
+            "value": "سجّل صوتك من تبويب «أنت» لتسمع نفسك"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nimm deine Stimme in den Einstellungen auf, um dich selbst zu hören"
+            "value": "Nimm deine Stimme im Tab Du auf, um dich selbst zu hören"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Graba tu voz en Ajustes para oírte a ti mismo"
+            "value": "Graba tu voz en la pestaña Tú para oírte a ti mismo"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enregistrez votre voix dans Réglages pour vous entendre"
+            "value": "Enregistrez votre voix dans l'onglet Vous pour vous entendre"
           }
         },
         "ha": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ku naɗi muryarku a Saituna don ku ji kanku"
+            "value": "Ku naɗi muryarku a shafin Ku don ku ji kanku"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "खुद को सुनने के लिए सेटिंग में अपनी आवाज़ रिकॉर्ड करें"
+            "value": "खुद को सुनने के लिए आप टैब में अपनी आवाज़ रिकॉर्ड करें"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rekam suaramu di Pengaturan untuk mendengar dirimu sendiri"
+            "value": "Rekam suaramu di tab Kamu untuk mendengar dirimu sendiri"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registra la tua voce in Impostazioni per sentirti"
+            "value": "Registra la tua voce nella scheda Tu per sentirti"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "自分の声で聞くには、設定で声を録音してください"
+            "value": "自分の声で聞くには、「あなた」タブで声を録音してください"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "내 목소리로 들으려면 설정에서 목소리를 녹음하세요"
+            "value": "내 목소리로 들으려면 '나' 탭에서 목소리를 녹음하세요"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Neem je stem op in Instellingen om jezelf te horen"
+            "value": "Neem je stem op op het tabblad Jij om jezelf te horen"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nagraj swój głos w Ustawieniach, żeby usłyszeć siebie"
+            "value": "Nagraj swój głos w karcie Ty, żeby usłyszeć siebie"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Grave sua voz nos Ajustes para ouvir a si mesmo"
+            "value": "Grave sua voz na aba Você para ouvir a si mesmo"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Запишите свой голос в Настройках, чтобы слышать себя"
+            "value": "Запишите свой голос на вкладке «Вы», чтобы слышать себя"
           }
         },
         "sw": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rekodi sauti yako kwenye Mipangilio ili ujisikie"
+            "value": "Rekodi sauti yako kwenye kichupo cha Wewe ili ujisikie"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kendini duymak için sesini Ayarlar'da kaydet"
+            "value": "Kendini duymak için sesini Sen sekmesinde kaydet"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Запишіть свій голос у Параметрах, щоб чути себе"
+            "value": "Запишіть свій голос на вкладці «Ви», щоб чути себе"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ghi âm giọng của bạn trong Cài đặt để nghe chính mình"
+            "value": "Ghi âm giọng của bạn trong thẻ Bạn để nghe chính mình"
           }
         },
         "yo": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gba ohùn rẹ sílẹ̀ nínú Ètò kí o lè gbọ́ ara rẹ"
+            "value": "Gba ohùn rẹ sílẹ̀ nínú táàbù Ìwọ kí o lè gbọ́ ara rẹ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在设置中录下你的声音，就能听到自己"
+            "value": "在“你”标签中录下你的声音，就能听到自己"
           }
         }
       }
@@ -24227,6 +25727,130 @@
         }
       }
     },
+    "Search people": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابحث عن أشخاص"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personen suchen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar personas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher des personnes"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nemi mutane"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लोगों को खोजें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cari orang"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca persone"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人を検索"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사람 검색"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mensen zoeken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szukaj osób"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar pessoas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поиск людей"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tafuta watu"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kişi ara"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пошук людей"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tìm người"
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wá àwọn ènìyàn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索联系人"
+          }
+        }
+      }
+    },
     "See the plan": {
       "localizations": {
         "ar": {
@@ -25963,6 +27587,130 @@
         }
       }
     },
+    "Share your ID or QR code with the people you want to talk to. Nobody can search for you by name.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شارك معرّفك أو رمز QR مع من تريد التحدث إليهم. لا يمكن لأحد البحث عنك باسمك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teile deine ID oder deinen QR-Code mit den Menschen, mit denen du sprechen möchtest. Niemand kann dich über deinen Namen suchen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparte tu ID o tu código QR con las personas con las que quieres hablar. Nadie puede buscarte por tu nombre."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partagez votre ID ou votre code QR avec les personnes à qui vous voulez parler. Personne ne peut vous chercher par votre nom."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raba ID ɗinku ko lambar QR da mutanen da kuke son magana da su. Babu wanda zai iya nemanku da sunanku."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपनी ID या QR कोड उन लोगों से शेयर करें जिनसे आप बात करना चाहते हैं। कोई भी आपको आपके नाम से नहीं खोज सकता।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bagikan ID atau kode QR-mu kepada orang yang ingin kamu ajak bicara. Tidak ada yang bisa mencarimu lewat nama."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condividi il tuo ID o il tuo codice QR con le persone con cui vuoi parlare. Nessuno può cercarti per nome."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "話したい相手にIDかQRコードを共有してください。名前であなたを検索することはできません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이야기하고 싶은 사람에게 내 ID나 QR 코드를 공유하세요. 이름으로는 아무도 나를 검색할 수 없어요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deel je ID of QR-code met de mensen met wie je wilt praten. Niemand kan je op naam zoeken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udostępnij swój ID lub kod QR osobom, z którymi chcesz rozmawiać. Nikt nie może wyszukać cię po imieniu."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartilhe seu ID ou código QR com as pessoas com quem quer conversar. Ninguém consegue procurar você pelo nome."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поделитесь своим ID или QR-кодом с теми, с кем хотите говорить. Никто не может найти вас по имени."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shiriki kitambulisho chako au msimbo wa QR na watu unaotaka kuzungumza nao. Hakuna anayeweza kukutafuta kwa jina."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kimliğini ya da QR kodunu konuşmak istediğin kişilerle paylaş. Kimse seni adınla arayamaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поділіться своїм ID або QR-кодом із тими, з ким хочете говорити. Ніхто не може знайти вас за іменем."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chia sẻ ID hoặc mã QR của bạn với những người bạn muốn trò chuyện. Không ai có thể tìm bạn bằng tên."
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pín ID rẹ tàbí kóòdù QR rẹ fún àwọn tí o fẹ́ bá sọ̀rọ̀. Kò sí ẹni tí ó lè wá ọ pẹ̀lú orúkọ rẹ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把你的 ID 或二维码分享给想聊天的人。没有人能按名字搜到你。"
+          }
+        }
+      }
+    },
     "Show original": {
       "localizations": {
         "ar": {
@@ -26083,6 +27831,130 @@
           "stringUnit": {
             "state": "translated",
             "value": "显示原文"
+          }
+        }
+      }
+    },
+    "Shown": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ظاهر"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eingeblendet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiché"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana nunawa"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दिख रहा है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ditampilkan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visibile"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表示中"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "표시됨"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zichtbaar"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widoczny"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visível"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показан"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inaonyeshwa"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gösteriliyor"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показано"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang hiện"
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ó ń hàn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已显示"
           }
         }
       }
@@ -28067,6 +29939,260 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在用你的声音说"
+          }
+        }
+      }
+    },
+    "Speaks %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتحدث %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spricht %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Habla %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parle %@"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yana magana da %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ बोलते हैं"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berbicara bahasa %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parla %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@を話します"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용 언어: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spreekt %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mówi: %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fala %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Говорит: %@"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anazungumza %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ konuşuyor"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Говорить: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nói %@"
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ó ń sọ %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "说%@"
+          }
+        }
+      }
+    },
+    "Speaks %@. You hear %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتحدث %1$@. تسمع بـ%2$@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spricht %1$@. Du hörst %2$@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Speaks %1$@. You hear %2$@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Habla %1$@. Oyes en %2$@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parle %1$@. Vous entendez en %2$@."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yana magana da %1$@. Kuna ji da %2$@."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ बोलते हैं। आप %2$@ में सुनते हैं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berbicara bahasa %1$@. Kamu mendengar bahasa %2$@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parla %1$@. Senti in %2$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@を話します。あなたには%2$@で聞こえます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용 언어: %1$@. 내가 듣는 언어: %2$@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spreekt %1$@. Jij hoort %2$@."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mówi: %1$@. Słyszysz: %2$@."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fala %1$@. Você ouve em %2$@."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Говорит: %1$@. Вы слышите: %2$@."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anazungumza %1$@. Unasikia %2$@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ konuşuyor. Sen %2$@ duyuyorsun."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Говорить: %1$@. Ви чуєте: %2$@."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nói %1$@. Bạn nghe %2$@."
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ó ń sọ %1$@. Ìwọ ń gbọ́ %2$@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "说%1$@。你听到的是%2$@。"
           }
         }
       }
@@ -36493,6 +38619,130 @@
         }
       }
     },
+    "Then your messages use the phone's voice.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستستخدم رسائلك حينها صوت الهاتف."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Nachrichten verwenden dann die Stimme des Telefons."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus mensajes usarán entonces la voz del teléfono."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos messages utiliseront alors la voix du téléphone."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saƙonninku za su yi amfani da muryar waya bayan haka."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तब आपके संदेश फ़ोन की आवाज़ इस्तेमाल करेंगे।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesanmu lalu akan memakai suara ponsel."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi messaggi useranno allora la voce del telefono."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "そのあと、メッセージは電話の声で読み上げられます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그러면 메시지는 휴대폰 음성을 사용해요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je berichten gebruiken dan de stem van de telefoon."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoje wiadomości będą wtedy używać głosu telefonu."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suas mensagens passam a usar a voz do telefone."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тогда ваши сообщения будут звучать голосом телефона."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ujumbe wako utatumia sauti ya simu baada ya hapo."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesajların o zaman telefonun sesini kullanır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тоді ваші повідомлення звучатимуть голосом телефона."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khi đó tin nhắn của bạn sẽ dùng giọng của điện thoại."
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Àwọn ìfiranṣẹ́ rẹ yóò máa lo ohùn fóònù lẹ́yìn náà."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "之后你的消息将使用手机的声音。"
+          }
+        }
+      }
+    },
     "They hear": {
       "localizations": {
         "ar": {
@@ -38013,6 +40263,130 @@
           "stringUnit": {
             "state": "translated",
             "value": "别人通过它找到你。"
+          }
+        }
+      }
+    },
+    "This is how your people hear you": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هكذا يسمعك أحبّاؤك"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So hören dich deine Leute"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Así te oye tu gente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est ainsi que vos proches vous entendent"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haka mutanenku suke jin ku"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके अपने आपको ऐसे सुनते हैं"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beginilah orang-orangmu mendengarmu"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È così che ti sentono i tuoi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたの大切な人には、こう聞こえます"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 사람들은 나를 이렇게 들어요"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zo horen jouw mensen je"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tak słyszą cię twoi bliscy"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "É assim que os seus ouvem você"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Так вас слышат ваши близкие"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hivi ndivyo watu wako wanavyokusikia"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İnsanların seni böyle duyuyor"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Так вас чують ваші близькі"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Người thân nghe bạn như thế này"
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Báyìí ni àwọn ènìyàn rẹ ṣe ń gbọ́ ọ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的亲友听到的就是这个声音"
           }
         }
       }
@@ -42355,6 +44729,130 @@
           "stringUnit": {
             "state": "translated",
             "value": "你说的话会显示在这里，下面是对方将听到的内容。"
+          }
+        }
+      }
+    },
+    "What you say appears here. They read it at the top, and hear it in your voice.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما تقوله يظهر هنا. يقرؤه الطرف الآخر في الأعلى ويسمعه بصوتك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was du sagst, erscheint hier. Die andere Person liest es oben und hört es mit deiner Stimme."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que dices aparece aquí. La otra persona lo lee arriba y lo oye con tu voz."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que vous dites apparaît ici. L'autre personne le lit en haut et l'entend avec votre voix."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abin da kuka faɗa yana bayyana a nan. Suna karanta shi a sama, kuma suna jin sa da muryarku."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप जो कहते हैं वह यहाँ दिखता है। सामने वाले उसे ऊपर पढ़ते हैं और आपकी आवाज़ में सुनते हैं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yang kamu ucapkan muncul di sini. Mereka membacanya di bagian atas dan mendengarnya dengan suaramu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ciò che dici appare qui. L'altra persona lo legge in alto e lo sente con la tua voce."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたが話した内容がここに表示されます。相手は上に表示された訳を読み、あなたの声で聞きます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내가 말한 내용이 여기 나타나요. 상대는 위쪽에서 읽고, 내 목소리로 들어요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wat je zegt verschijnt hier. Zij lezen het bovenaan en horen het met jouw stem."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To, co mówisz, pojawi się tutaj. Druga osoba przeczyta to u góry i usłyszy twoim głosem."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que você diz aparece aqui. A outra pessoa lê em cima e ouve com a sua voz."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Здесь появится то, что вы говорите. Собеседник прочтёт это вверху и услышит вашим голосом."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unachosema kinaonekana hapa. Wanakisoma juu na kukisikia kwa sauti yako."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Söylediğin burada görünür. Karşındaki kişi onu üstte okur ve senin sesinle duyar."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тут з'явиться те, що ви кажете. Співрозмовник прочитає це вгорі й почує вашим голосом."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Những gì bạn nói hiện ở đây. Họ đọc ở phía trên và nghe bằng giọng của bạn."
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohun tí o sọ yóò hàn níbí. Wọn yóò kà á lókè, wọn yóò sì gbọ́ ọ ní ohùn rẹ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你说的话会显示在这里。对方在上方阅读，并用你的声音听到。"
           }
         }
       }
@@ -47083,6 +49581,130 @@
         }
       }
     },
+    "Your recording, on our server.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيلك، على خادمنا."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Aufnahme, auf unserem Server."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu grabación, en nuestro servidor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre enregistrement, sur notre serveur."
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naɗinku, a sabar mu."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी रिकॉर्डिंग, हमारे सर्वर पर।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekamanmu, di server kami."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tua registrazione, sul nostro server."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたの録音を、私たちのサーバーに。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 녹음을 저희 서버에 보관합니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je opname, op onze server."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoje nagranie, na naszym serwerze."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua gravação, no nosso servidor."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваша запись — на нашем сервере."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekodi yako, kwenye seva yetu."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydın, sunucumuzda."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваш запис — на нашому сервері."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bản ghi âm của bạn, trên máy chủ của chúng tôi."
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohùn tí o gbà sílẹ̀, lórí sáfà wa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的录音，保存在我们的服务器上。"
+          }
+        }
+      }
+    },
     "Your rooms couldn't be loaded just now.": {
       "localizations": {
         "ar": {
@@ -48199,6 +50821,130 @@
         }
       }
     },
+    "Your voice is ready": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صوتك جاهز"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Stimme ist bereit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu voz está lista"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre voix est prête"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muryarku ta shirya"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी आवाज़ तैयार है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suaramu sudah siap"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tua voce è pronta"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたの声の準備ができました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 목소리가 준비됐어요"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je stem is klaar"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twój głos jest gotowy"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua voz está pronta"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваш голос готов"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauti yako iko tayari"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesin hazır"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваш голос готовий"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giọng của bạn đã sẵn sàng"
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohùn rẹ ti ṣetán"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的声音已准备好"
+          }
+        }
+      }
+    },
     "Your voice is recorded": {
       "localizations": {
         "ar": {
@@ -48319,6 +51065,130 @@
           "stringUnit": {
             "state": "translated",
             "value": "你的声音已录好"
+          }
+        }
+      }
+    },
+    "Your voice stays yours": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صوتك يبقى لك"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Stimme bleibt deine"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu voz sigue siendo tuya"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre voix reste la vôtre"
+          }
+        },
+        "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muryarku tana zama taku"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी आवाज़ आपकी ही रहती है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suaramu tetap milikmu"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tua voce resta tua"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたの声はあなたのもの"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 목소리는 나의 것"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je stem blijft van jou"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twój głos należy do ciebie"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua voz continua sendo sua"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваш голос остаётся вашим"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauti yako inabaki kuwa yako"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesin senin kalır"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваш голос лишається вашим"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giọng của bạn vẫn là của bạn"
+          }
+        },
+        "yo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohùn rẹ ṣì jẹ́ tìrẹ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的声音始终属于你"
           }
         }
       }

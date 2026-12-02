@@ -90,8 +90,8 @@ private struct VoiceSetupContent: View {
                 }
             }
         }
-        .foregroundStyle(Palette.fg)
-        .background(Palette.bg.ignoresSafeArea())
+        .foregroundStyle(Palette.ink)
+        .background(Palette.ground.ignoresSafeArea())
         .sensoryFeedback(trigger: stage) { old, new in
             // A light tap when recording starts, a confirmation when it stops, as the design asks.
             if new == .recording { return .impact(weight: .light) }
@@ -106,17 +106,17 @@ private struct VoiceSetupContent: View {
     @ViewBuilder
     private var intro: some View {
         Text("Your voice")
-            .font(.pearlLabel)
+            .textRole(.captionStrong)
         (saved == nil ? Text("Be heard in your own voice") : Text("Your voice is recorded"))
-            .font(.pearlTitle)
+            .textRole(.section)
         (saved.map { Text("\($0.components.seconds) seconds. Record a new one, or keep the one you have.") }
             ?? Text("Read the lines below aloud, at your normal pace. About 20 seconds. You'll hear it back before anything is kept."))
-        .font(.pearlBody)
-        .foregroundStyle(Palette.fg2)
+        .textRole(.preview)
+        .foregroundStyle(Palette.ink2)
         Teleprompter(lines: passage, current: 0)
             .padding(.vertical, 16)
         RecordControl(state: .idle, label: saved == nil ? "Start recording" : "Record a new one", action: actions.record)
-        LinkButton(saved == nil ? "Not now, use the phone's voice" : "Keep the one I have", action: actions.skip)
+        TextButton(saved == nil ? "Not now, use the phone's voice" : "Keep the one I have", action: actions.skip)
     }
 
     @ViewBuilder
@@ -126,22 +126,20 @@ private struct VoiceSetupContent: View {
             let elapsed = Duration.seconds(context.date.timeIntervalSince(recordingStarted ?? context.date))
             VStack(spacing: 12) {
                 Text("Listening")
-                    .font(.pearlLabel)
+                    .textRole(.captionStrong)
                 Text(clock(elapsed))
-                    .font(.pearlTimer)
-                    .tracking(-0.9)
-                    .monospacedDigit()
+                    .textRole(.timer)
                 (elapsed < VoiceSampleRules.minimum ? Text("Keep going. A few more seconds.")
                     : elapsed < VoiceSampleRules.target ? Text("Keep going. Read to the end.")
                     : Text("That's enough. Tap to stop."))
-                .font(.pearlSmall)
-                .foregroundStyle(Palette.fg2)
+                .textRole(.caption)
+                .foregroundStyle(Palette.ink2)
                 Teleprompter(lines: passage, current: lineAt(elapsed, in: passage))
                     .padding(.vertical, 24)
                 RecordControl(state: .recording, label: "Stop recording", value: clock(elapsed), action: actions.record)
             }
         }
-        LinkButton("Not now, use the phone's voice", action: actions.skip)
+        TextButton("Not now, use the phone's voice", action: actions.skip)
     }
 
     /// After recording: listen back, and agree to the voice being kept, in the design's plain words: what is kept,
@@ -151,7 +149,7 @@ private struct VoiceSetupContent: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     (problem == nil ? Text("That's your voice. Keep it?") : Text("Let's try that again."))
-                        .font(.pearlScreenTitle)
+                        .textRole(.name)
                         .accessibilityAddTraits(.isHeader)
                     // While it plays, the played part of the waveform fills in.
                     TimelineView(.animation(paused: !playing)) { context in
@@ -160,18 +158,18 @@ private struct VoiceSetupContent: View {
                         HStack(spacing: 12) {
                             Button(action: actions.listen) {
                                 Image(systemName: playing ? "pause.fill" : "play.fill")
-                                    .font(.system(size: 15))
-                                    .foregroundStyle(Palette.you)
-                                    .frame(width: 44, height: 44)
-                                    .background(Palette.onYou, in: Circle())
+                                    .font(.system(size: 17))
+                                    .foregroundStyle(Palette.onGold)
+                                    .frame(width: 48, height: 48)
+                                    .background(Palette.gold, in: RoundedRectangle(cornerRadius: 13))
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel(playing ? "Stop listening" : "Listen")
-                            DotWaveform(levels: levels, color: Palette.onYou, played: played)
-                            Text(clock(recorded)).font(.pearlMeta).monospacedDigit().foregroundStyle(Palette.onYou)
+                            BrickWaveform(levels: levels, played: playing ? played : 0, idle: Palette.onGlaze.opacity(0.35))
+                            Text(clock(recorded)).textRole(.caption).monospacedDigit().foregroundStyle(Palette.onGlaze2)
                         }
-                        .padding(12)
-                        .background(Palette.you, in: RoundedRectangle(cornerRadius: 12))
+                        .padding(14)
+                        .background(Palette.glaze, in: RoundedRectangle(cornerRadius: 18))
                     }
                     if let problem {
                         Hint(text: problem, systemImage: "ear")
@@ -181,7 +179,7 @@ private struct VoiceSetupContent: View {
                             title: "What it's for",
                             text: "Only to speak your own words, when someone plays a message you sent. Fish Audio makes the speech for us."
                         )
-                        ConsentBlock(title: "Delete it any time", text: "In Profile, under Your voice. Your messages will then use the phone's voice.")
+                        ConsentBlock(title: "Delete it any time", text: "In the You tab, under Your voice. Your messages will then use the phone's voice.")
                     }
                     if let error {
                         Notice(text: error)
@@ -202,7 +200,7 @@ private struct VoiceSetupContent: View {
                 } else {
                     Button("Record again", action: actions.record).buttonStyle(PrimaryButtonStyle())
                 }
-                LinkButton(saved == nil ? "Use the phone's voice instead" : "Keep the one I have", action: actions.skip)
+                TextButton(saved == nil ? "Use the phone's voice instead" : "Keep the one I have", action: actions.skip)
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 8)
@@ -216,8 +214,8 @@ private struct ConsentBlock: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(title).font(.custom("IBMPlexSans-Medm", size: 17, relativeTo: .body)).foregroundStyle(Palette.fg)
-            Text(text).font(.pearlLead).foregroundStyle(Palette.fg2).lineSpacing(4)
+            Text(title).textRole(.bodyStrong).foregroundStyle(Palette.ink)
+            Text(text).textRole(.body).foregroundStyle(Palette.ink2)
         }
     }
 }
@@ -230,16 +228,15 @@ private struct Teleprompter: View {
     var body: some View {
         VStack(spacing: 14) {
             Text(current > 0 ? lines[current - 1] : " ")
-                .font(.pearlPassageOther)
-                .foregroundStyle(Palette.fg4)
+                .textRole(.body)
+                .foregroundStyle(Palette.ink2)
                 .frame(minHeight: 44, alignment: .bottom)
             Text(lines[current])
-                .font(.pearlPassageCurrent)
-                .tracking(-0.25)
-                .foregroundStyle(Palette.fg)
+                .textRole(.faceLine)
+                .foregroundStyle(Palette.ink)
             Text(current + 1 < lines.count ? lines[current + 1] : " ")
-                .font(.pearlPassageOther)
-                .foregroundStyle(Palette.fg3)
+                .textRole(.body)
+                .foregroundStyle(Palette.inkMuted)
                 .frame(minHeight: 44, alignment: .top)
         }
         .multilineTextAlignment(.center)
@@ -271,7 +268,6 @@ private extension VoiceSetupActions {
         stage: .recording, recordingStarted: .now.addingTimeInterval(-12), recorded: .zero, levels: [], problem: nil,
         playing: false, saved: nil, error: nil, actions: .inert
     )
-    .preferredColorScheme(.dark)
 }
 
 #Preview("Recording, in Yoruba") {
@@ -280,7 +276,6 @@ private extension VoiceSetupActions {
         stage: .recording, recordingStarted: .now.addingTimeInterval(-12), recorded: .zero, levels: [], problem: nil,
         playing: false, saved: nil, error: nil, actions: .inert
     )
-    .preferredColorScheme(.dark)
 }
 
 #Preview("Too short") {
@@ -289,5 +284,4 @@ private extension VoiceSetupActions {
         problem: "That was only 4 seconds. About 20 are needed: please read the whole passage",
         playing: false, saved: nil, error: nil, actions: .inert
     )
-    .preferredColorScheme(.dark)
 }

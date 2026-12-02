@@ -12,20 +12,22 @@ struct ServicesScreen: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                Text("How your words travel").font(.pearlScreenTitle).foregroundStyle(Palette.fg)
+                Text("How your words travel").textRole(.name).foregroundStyle(Palette.ink)
                     .padding(.top, 52)
                     .accessibilityAddTraits(.isHeader)
                 Text("Three services help \(Brand.name) carry what you say to the other person. Each gets only what its part needs, never your name or your ID.")
-                    .font(.pearlLead).foregroundStyle(Palette.fg2).padding(.top, 8)
+                    .textRole(.body).foregroundStyle(Palette.ink2).padding(.top, 8)
 
                 VStack(alignment: .leading, spacing: 20) {
                     ForEach(Self.services, id: \.name) { service in
                         HStack(alignment: .top, spacing: 14) {
-                            Image(systemName: service.symbol).font(.system(size: 20)).foregroundStyle(Palette.them)
+                            Image(systemName: service.symbol).font(.system(size: 18)).foregroundStyle(Palette.glaze)
+                                .frame(width: 36, height: 36)
+                                .background(Palette.surface, in: RoundedRectangle(cornerRadius: 10))
                                 .frame(width: 28)
                             VStack(alignment: .leading, spacing: 4) {
-                                Text(service.name).font(.pearlMessageStrong).foregroundStyle(Palette.fg)
-                                Text(service.text).font(.pearlMessage).foregroundStyle(Palette.fg2)
+                                Text(service.name).textRole(.bodyStrong).foregroundStyle(Palette.ink)
+                                Text(service.text).textRole(.body).foregroundStyle(Palette.ink2)
                             }
                         }
                         .accessibilityElement(children: .combine)
@@ -34,7 +36,7 @@ struct ServicesScreen: View {
                 .padding(.top, 28)
 
                 Text("You can read this again in Profile, under What we keep, and why.")
-                    .font(.pearlBody).foregroundStyle(Palette.fg2).padding(.top, 24)
+                    .textRole(.preview).foregroundStyle(Palette.ink2).padding(.top, 24)
                 if let problem {
                     Notice(text: problem).padding(.top, 16)
                 }
@@ -49,12 +51,12 @@ struct ServicesScreen: View {
                     .disabled(saving)
                 // Without them nothing can be translated or spoken, so the way out is to leave.
                 Button("Not now, sign out") { Task { await account.signOut() } }
-                    .font(.pearlMeta).foregroundStyle(Palette.fg2)
+                    .textRole(.micro).foregroundStyle(Palette.ink2)
                     .padding(.vertical, 8)
             }
             .padding(.horizontal, 16).padding(.bottom, 8)
         }
-        .background(Palette.bg)
+        .background(Palette.ground)
     }
 
     private func agree() {

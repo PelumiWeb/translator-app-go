@@ -76,6 +76,8 @@ private final class EngineRecording: Recording {
         end()
     }
 
+    var level: Float { capture.level }
+
     private func end() {
         engine.inputNode.removeTap(onBus: 0)
         engine.stop()
@@ -93,6 +95,7 @@ private final class Capture: @unchecked Sendable {
     private let maxSamples: Int
     private let lock = NSLock()
     private var collected: [Int16] = []
+    private var lastLevel: Float = 0
 
     init(from inputFormat: AVAudioFormat, maxSamples: Int) throws {
         guard
@@ -115,6 +118,11 @@ private final class Capture: @unchecked Sendable {
 
     var samples: [Int16] {
         lock.withLock { collected }
+    }
+
+    /// The loudness of the last buffer, 0 to 1.
+    var level: Float {
+        lock.withLock { lastLevel }
     }
 
     func append(_ buffer: AVAudioPCMBuffer) {
@@ -142,8 +150,21 @@ private final class Capture: @unchecked Sendable {
             }
             guard error == nil, let channel = converted.int16ChannelData else { return }
 
-            let count = min(Int(converted.frameLength), maxSamples - collected.count)
-            collected.append(contentsOf: UnsafeBufferPointer(start: channel[0], count: count))
+            let fresh = UnsafeBufferPointer(start: channel[0], count: Int(converted.frameLength))
+            lastLevel = Self.loudness(fresh)
+            let count = min(fresh.count, maxSamples - collected.count)
+            collected.append(contentsOf: fresh.prefix(count))
         }
     }
+
+    /// The root mean square of `samples` on a decibel scale, from -50 dB (0) to full scale (1): speech sits around
+    /// the middle, a quiet room near the bottom.
+    private static func loudness(_ samples: UnsafeBufferPointer<Int16>) -> Float {
+        guard !samples.isEmpty else { return 0 }
+        let sum = samples.reduce(Float(0)) { $0 + Float($1) * Float($1) }
+        let rms = (sum / Float(samples.count)).squareRoot() / Float(Int16.max)
+        let decibels = 20 * log10(max(rms, 1e-6))
+        return min(max((decibels + 50) / 50, 0), 1)
+    }
 }
+

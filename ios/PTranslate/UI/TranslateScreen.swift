@@ -1,16 +1,14 @@
 import SwiftUI
 
-/// The interpreter: speak in one language, and it is said in another, in your own voice. Laid out as the design's
-/// interpreter: the two languages, what was said and its translation, then the record control and a line saying what
-/// is happening, so the screen never looks frozen.
+/// Face to face: speak in one language, and it is said in another, in your own voice. Two halves, as the design lays
+/// the phone between two people: the listener's in gold at the top, turned to face them, with the translation; the
+/// speaker's in glaze at the bottom, with what they said, the record brick and a line saying what is happening, so the
+/// screen never looks frozen. The two languages sit on the seam.
 ///
-/// - Parameters:
-///   - hasOwnVoice: whether the user has recorded their voice, which changes some of the wording.
-///   - onSettingsTapped: opens settings; nil in the tabbed app, where they are under Profile.
+/// - Parameter hasOwnVoice: whether the user has recorded their voice, which changes some of the wording.
 struct TranslateScreen: View {
     let viewModel: TranslateViewModel
     let hasOwnVoice: Bool
-    var onSettingsTapped: (() -> Void)?
 
     var body: some View {
         InterpreterContent(
@@ -36,8 +34,7 @@ struct TranslateScreen: View {
                 stopSpeaking: viewModel.stopSpeakingTapped,
                 selectSource: { viewModel.sourceSelected($0) },
                 selectTarget: { viewModel.targetSelected($0) },
-                swap: viewModel.swapLanguagesTapped,
-                settings: onSettingsTapped
+                swap: viewModel.swapLanguagesTapped
             )
         )
         .task { await viewModel.loadLanguages() }
@@ -73,7 +70,6 @@ struct InterpreterActions {
     var selectSource: (Language) -> Void
     var selectTarget: (Language) -> Void
     var swap: () -> Void
-    var settings: (() -> Void)?
 }
 
 private enum Side: Identifiable {
@@ -87,6 +83,8 @@ private struct InterpreterContent: View {
     let actions: InterpreterActions
 
     @State private var picking: Side?
+    /// Room for half the language pill, which sits on the seam and grows with the text.
+    @ScaledMetric(relativeTo: .subheadline) private var seamInset: CGFloat = 44
 
     private var idle: Bool { state.phase == .idle }
 
@@ -96,25 +94,10 @@ private struct InterpreterContent: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // Settings in a row of its own, so long language names below never run into it.
-            HStack {
-                Spacer()
-                if let settings = actions.settings {
-                Button(action: settings) {
-                    Image(systemName: "slider.horizontal.3")
-                        .font(.system(size: 17))
-                        .foregroundStyle(Palette.fg2)
-                        .frame(width: 36, height: 36)
-                }
-                .glassButtonStyle()
-                .buttonBorderShape(.circle)
-                .disabled(!idle)
-                .accessibilityLabel("Settings")
-                }
-            }
-            .frame(minHeight: 24)
-            .padding(.trailing, -12)
-
+            theirHalf
+            yourHalf
+        }
+        .overlay {
             LanguageChips(
                 source: state.source,
                 target: state.target,
@@ -124,89 +107,8 @@ private struct InterpreterContent: View {
                 onTargetTapped: { picking = .target },
                 onSwapTapped: actions.swap
             )
-            .padding(.top, 4)
-
-            // What was said and what it became. Long translations scroll; they are never cut short.
-            ScrollView {
-                VStack(spacing: 16) {
-                    if state.text.isEmpty && state.translation.isEmpty && state.stage == .idle {
-                        Text("What you say appears here, and under it what they will hear.")
-                            .font(.pearlMessage)
-                            .foregroundStyle(Palette.fg3)
-                    }
-                    // Press and hold either to copy it.
-                    if !state.text.isEmpty {
-                        Text(state.text)
-                            .font(.pearlMessage)
-                            .foregroundStyle(Palette.fg2)
-                            .textSelection(.enabled)
-                    }
-                    if !state.translation.isEmpty {
-                        Text(state.translation)
-                            .font(.pearlTranslation)
-                            .tracking(-0.4)
-                            .foregroundStyle(Palette.them)
-                            .textSelection(.enabled)
-                    }
-                    if idle, state.canShareVoice {
-                        Button(action: actions.shareVoice) {
-                            Label("Share in your voice", systemImage: "square.and.arrow.up")
-                        }
-                        .font(.pearlBody)
-                        .foregroundStyle(Palette.them)
-                    }
-                    if let error = state.error {
-                        Notice(text: error)
-                    }
-                }
-                .multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 24)
-            }
-            .defaultScrollAnchor(.center)
-
-            TimelineView(.periodic(from: state.recordingStarted ?? .now, by: 0.2)) { context in
-                let elapsed = state.recordingStarted.map { Duration.seconds(context.date.timeIntervalSince($0)) } ?? .zero
-                VStack(spacing: 4) {
-                    // While recording, a false start can be thrown away: cancelled, or started over at once. The two
-                    // stay in the layout, hidden, so the microphone never moves.
-                    let recording = state.phase == .recording
-                    // Tucked into the rings' faint edge, so the three fit a phone's width.
-                    HStack(spacing: -16) {
-                        SideControl(systemImage: "xmark", label: "Cancel", action: actions.cancel)
-                            .opacity(recording ? 1 : 0)
-                            .disabled(!recording)
-                            .accessibilityHidden(!recording)
-                        RecordControl(
-                            state: controlState,
-                            label: controlLabel,
-                            value: state.stage == .recording ? clock(elapsed) : nil,
-                            enabled: state.phase != .working || speaking,
-                            area: 220,
-                            circle: 88,
-                            action: speaking ? actions.stopSpeaking : actions.record
-                        )
-                        SideControl(systemImage: "arrow.counterclockwise", label: "Start over", action: actions.startOver)
-                            .opacity(recording ? 1 : 0)
-                            .disabled(!recording)
-                            .accessibilityHidden(!recording)
-                    }
-                    let words = words(elapsed: elapsed)
-                    Text(words.headline)
-                        .font(.pearlHeadline)
-                        .foregroundStyle(Palette.fg)
-                        .monospacedDigit()
-                    Text(words.subline ?? " ")
-                        .font(.pearlSmall)
-                        .foregroundStyle(Palette.fg2)
-                }
-                .multilineTextAlignment(.center)
-            }
-            .padding(.bottom, 16)
+            .padding(.horizontal, 16)
         }
-        .padding(.horizontal, 28)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Palette.bg.ignoresSafeArea())
         .sensoryFeedback(trigger: state.stage) { old, new in
             // A light tap when recording starts, a confirmation when it stops, as the design asks.
             if new == .recording { return .impact(weight: .light) }
@@ -220,6 +122,135 @@ private struct InterpreterContent: View {
             case .target:
                 LanguagePicker(title: "They hear", options: state.targetLanguages, selected: state.target, onSelect: actions.selectTarget)
             }
+        }
+    }
+
+    /// The listener's half, in gold and turned to face them: their language in its own name, and the translation.
+    private var theirHalf: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(verbatim: state.target.ownName)
+                    .textRole(.captionStrong)
+                    .foregroundStyle(Palette.onGold.opacity(0.75))
+                if !state.translation.isEmpty {
+                    // Press and hold to copy it.
+                    Text(state.translation)
+                        .textRole(.faceLine)
+                        .foregroundStyle(Palette.onGold)
+                        .textSelection(.enabled)
+                }
+            }
+            .environment(\.locale, Locale(identifier: state.target.tag))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 24)
+            .padding(.vertical, 24)
+        }
+        .defaultScrollAnchor(.bottom)
+        // Before turning, the top is the seam's side.
+        .padding(.top, seamInset)
+        .rotationEffect(.degrees(180))
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Palette.gold.ignoresSafeArea(edges: .top))
+        .accessibilityLabel(Text("They hear \(state.target.localName)"))
+        .accessibilityElement(children: .contain)
+    }
+
+    /// The speaker's half, in glaze: what they said, the record brick at the bottom, and what is happening. With large
+    /// text, or a long sentence, the half scrolls rather than running over the seam.
+    private var yourHalf: some View {
+        ViewThatFits(in: .vertical) {
+            VStack(alignment: .leading, spacing: 0) {
+                said
+                Spacer(minLength: 16)
+                controls
+            }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    said
+                    controls
+                }
+            }
+            .defaultScrollAnchor(.bottom)
+        }
+        .padding(.horizontal, 24)
+        .padding(.top, seamInset)
+        .padding(.bottom, 20)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Palette.glaze.ignoresSafeArea(edges: .bottom))
+    }
+
+    /// What the speaker said, and what can be done with it.
+    private var said: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            if state.text.isEmpty && state.translation.isEmpty && state.stage == .idle {
+                Text("What you say appears here. They read it at the top, and hear it in your voice.")
+                    .textRole(.body)
+                    .foregroundStyle(Palette.onGlaze2)
+            }
+            // Press and hold to copy it.
+            if !state.text.isEmpty {
+                Text(state.text)
+                    .textRole(.transcript)
+                    .foregroundStyle(Palette.onGlaze)
+                    .textSelection(.enabled)
+            }
+            if idle, state.canShareVoice {
+                Button(action: actions.shareVoice) {
+                    Label("Share in your voice", systemImage: "square.and.arrow.up")
+                        .textRole(.previewStrong)
+                        .foregroundStyle(Palette.onGlaze)
+                        .padding(.horizontal, 14)
+                        .frame(minHeight: 44)
+                        .background(Palette.onGlaze.opacity(0.16), in: RoundedRectangle(cornerRadius: 12))
+                }
+                .buttonStyle(.plain)
+            }
+            if let error = state.error {
+                Label {
+                    Text(error).textRole(.preview)
+                } icon: {
+                    Image(systemName: "info.circle")
+                }
+                .foregroundStyle(Palette.onGlaze)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// The record brick and what is happening, with cancel and start over while recording.
+    private var controls: some View {
+        TimelineView(.periodic(from: state.recordingStarted ?? .now, by: 0.2)) { context in
+            let elapsed = state.recordingStarted.map { Duration.seconds(context.date.timeIntervalSince($0)) } ?? .zero
+            let words = words(elapsed: elapsed)
+            // While recording, a false start can be thrown away: cancelled, or started over at once.
+            let recording = state.phase == .recording
+            HStack(spacing: 14) {
+                RecordControl(
+                    state: controlState,
+                    label: controlLabel,
+                    value: state.stage == .recording ? clock(elapsed) : nil,
+                    enabled: state.phase != .working || speaking,
+                    size: 72,
+                    gold: true,
+                    action: speaking ? actions.stopSpeaking : actions.record
+                )
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(words.headline)
+                        .textRole(.bodyStrong)
+                        .monospacedDigit()
+                    if let subline = words.subline {
+                        Text(subline).textRole(.caption).foregroundStyle(Palette.onGlaze2)
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityElement(children: .combine)
+                Spacer(minLength: 0)
+                if recording {
+                    SlabButton(systemImage: "xmark", label: "Cancel", action: actions.cancel)
+                    SlabButton(systemImage: "arrow.counterclockwise", label: "Start over", action: actions.startOver)
+                }
+            }
+            .foregroundStyle(Palette.onGlaze)
         }
     }
 
@@ -261,34 +292,11 @@ private struct InterpreterContent: View {
         case .speaking(.phone):
             return (
                 String(localized: "Speaking in the phone's voice"),
-                hasOwnVoice ? String(localized: "Your voice could not be made this time") : String(localized: "Record your voice in Settings to hear yourself")
+                hasOwnVoice ? String(localized: "Your voice could not be made this time") : String(localized: "Record your voice in the You tab to hear yourself")
             )
         case .done: return (String(localized: "Tap to speak again"), String(localized: "You speak \(source). They hear \(target)."))
         case .failed: return (String(localized: "Tap to try again"), nil)
         }
-    }
-}
-
-/// A small round action beside the record control, named under its icon.
-private struct SideControl: View {
-    let systemImage: String
-    let label: LocalizedStringKey
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            VStack(spacing: 6) {
-                Image(systemName: systemImage)
-                    .font(.system(size: 18, weight: .medium))
-                    .foregroundStyle(Palette.fg)
-                    .frame(width: 48, height: 48)
-                    .background(Palette.bgRaised, in: Circle())
-                Text(label).font(.pearlMeta).foregroundStyle(Palette.fg2)
-            }
-            .frame(width: 72)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
     }
 }
 
@@ -302,9 +310,8 @@ private struct SideControl: View {
             targetLanguages: [.english, .spanish]
         ),
         hasOwnVoice: true,
-        actions: InterpreterActions(record: {}, stopSpeaking: {}, selectSource: { _ in }, selectTarget: { _ in }, swap: {}, settings: {})
+        actions: InterpreterActions(record: {}, stopSpeaking: {}, selectSource: { _ in }, selectTarget: { _ in }, swap: {})
     )
-    .preferredColorScheme(.dark)
 }
 
 #Preview("Recording, with cancel and start over") {
@@ -316,7 +323,6 @@ private struct SideControl: View {
             targetLanguages: [.english, .spanish]
         ),
         hasOwnVoice: true,
-        actions: InterpreterActions(record: {}, stopSpeaking: {}, selectSource: { _ in }, selectTarget: { _ in }, swap: {}, settings: {})
+        actions: InterpreterActions(record: {}, stopSpeaking: {}, selectSource: { _ in }, selectTarget: { _ in }, swap: {})
     )
-    .preferredColorScheme(.dark)
 }

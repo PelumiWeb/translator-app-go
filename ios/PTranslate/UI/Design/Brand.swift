@@ -10,8 +10,7 @@ enum Brand {
     static let website = URL(string: "https://web-nine-phi-84.vercel.app")!
 }
 
-/// The mark: two voices, mint for them on the left and warm white for you on the right, overlapping above a horizon
-/// line. The intro moves the circles `apart` (in the logo's units), fades the overlap (`lens`) and sends a ripple
+/// The mark: two voices, gold for them on the left and glaze for you on the right, overlapping above a horizon line. The intro moves the circles `apart` (in the logo's units), fades the overlap (`lens`) and sends a ripple
 /// out from each (`ripple`, 0 to 1); at rest it is the logo.
 struct ShinarMark: View, Animatable {
     var apart: Double = 0
@@ -39,24 +38,24 @@ struct ShinarMark: View, Animatable {
             var line = Path()
             line.move(to: point(8, 62))
             line.addLine(to: point(112, 62))
-            canvas.stroke(line, with: .color(Palette.fg.opacity(0.5)), style: StrokeStyle(lineWidth: 2.5 * unit, lineCap: .round))
+            canvas.stroke(line, with: .color(Palette.ink2), style: StrokeStyle(lineWidth: 2.5 * unit, lineCap: .round))
 
             let radius = 22 * unit
             let left = point(46 - apart, 40)
             let right = point(74 + apart, 40)
-            canvas.fill(circle(left, radius), with: .color(Palette.them))
-            canvas.fill(circle(right, radius), with: .color(Palette.you))
+            canvas.fill(circle(left, radius), with: .color(Palette.gold))
+            canvas.fill(circle(right, radius), with: .color(Palette.bubbleMine))
             if lens > 0 {
                 var overlap = canvas
                 overlap.clip(to: circle(left, radius))
-                overlap.fill(circle(right, radius), with: .color(Palette.lens.opacity(lens)))
+                overlap.fill(circle(right, radius), with: .color(Palette.onGlaze2.opacity(lens)))
             }
             if ripple > 0 && ripple < 1 {
                 var rings = canvas
                 rings.opacity = 0.6 * (1 - ripple)
                 let grown = radius * (1 + 0.6 * ripple)
-                rings.stroke(circle(left, grown), with: .color(Palette.them), lineWidth: 1.25 * unit)
-                rings.stroke(circle(right, grown), with: .color(Palette.you), lineWidth: 1.25 * unit)
+                rings.stroke(circle(left, grown), with: .color(Palette.gold), lineWidth: 1.25 * unit)
+                rings.stroke(circle(right, grown), with: .color(Palette.bubbleMine), lineWidth: 1.25 * unit)
             }
         }
         .aspectRatio(108 / 50, contentMode: .fit)
@@ -64,15 +63,15 @@ struct ShinarMark: View, Animatable {
     }
 }
 
-/// The name as the logo writes it: lowercase, IBM Plex Sans Medium, tracked in.
+/// The name as the logo writes it: lowercase, Funnel Display, tracked in.
 struct Wordmark: View {
     let size: CGFloat
 
     var body: some View {
         Text(Brand.name.lowercased())
-            .font(.custom("IBMPlexSans-Medm", size: size, relativeTo: .title))
+            .font(.display(size, relativeTo: .title))
             .tracking(-0.04 * size)
-            .foregroundStyle(Palette.fg)
+            .foregroundStyle(Palette.ink)
             .accessibilityLabel(Brand.name)
     }
 }

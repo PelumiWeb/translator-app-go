@@ -41,6 +41,11 @@ final class NoteRecorder {
         recording?.cancel()
     }
 
+    /// How loud the microphone is, 0 to 1, while recording; read by the level meter as it redraws.
+    var level: Float {
+        phase == .recording ? recording?.level ?? 0 : 0
+    }
+
     /// Time recorded so far; for a stopped note, its length.
     var elapsed: Duration {
         guard let stretchFrom else { return banked }

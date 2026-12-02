@@ -3,7 +3,7 @@ import SwiftUI
 
 /// The paywall: Apple's own subscription view for the one plan, which shows the price, the free week and how it
 /// renews in the person's currency, with Restore and the terms, as App Review asks (Guideline 3.1.2). Shinar's words
-/// go above it. Not designed yet: built from Pearl's type and colours.
+/// go above it. Not designed yet: built from Glaze's type and colours.
 struct PaywallSheet: View {
     let subscriptions: Subscriptions
 
@@ -34,9 +34,8 @@ struct PaywallSheet: View {
             // Restored, or bought on another device meanwhile.
             if subscribed == true { dismiss() }
         }
-        .containerBackground(Palette.bg, for: .subscriptionStore)
-        .tint(Palette.you)
-        .preferredColorScheme(.dark)
+        .containerBackground(Palette.ground, for: .subscriptionStore)
+        .tint(Palette.glaze)
     }
 }
 
@@ -45,15 +44,15 @@ private struct PaywallHeader: View {
 
     var body: some View {
         VStack(spacing: 14) {
-            Text(Brand.name).font(.pearlScreenTitle).foregroundStyle(Palette.fg)
-            Text("Be heard in your own voice").font(.pearlLead).foregroundStyle(Palette.them)
+            Text(Brand.name).textRole(.name).foregroundStyle(Palette.ink)
+            Text("Be heard in your own voice").textRole(.bodyStrong).foregroundStyle(Palette.link)
             VStack(spacing: 8) {
                 Text("Send voice notes and messages to anyone. They hear them in their language, in your voice.")
                 // The cap is the server's (TRIAL_VOICE_MINUTES and TRIAL_TEXT_MESSAGES); change the two together.
                 Text("Your free week includes 10 minutes of voice notes and 50 messages.")
                 Text("Reading and hearing what you're sent is always free.")
             }
-            .font(.pearlMessage).foregroundStyle(Palette.fg2)
+            .textRole(.body).foregroundStyle(Palette.ink2)
             .multilineTextAlignment(.center)
             if let problem {
                 Notice(text: problem.words)
@@ -130,16 +129,20 @@ struct LockedInterpreter: View {
     var body: some View {
         VStack(spacing: 18) {
             Spacer()
-            Image(systemName: "arrow.left.arrow.right").font(.system(size: 34)).foregroundStyle(Palette.them)
-            Text("The interpreter").font(.pearlScreenTitle).foregroundStyle(Palette.fg)
+            Image(systemName: "bubble.left.and.bubble.right.fill")
+                .font(.system(size: 30)).foregroundStyle(Palette.gold)
+                .frame(width: 72, height: 72)
+                .background(Palette.glaze, in: RoundedRectangle(cornerRadius: 20))
+                .accessibilityHidden(true)
+            Text("Face to face").textRole(.name).foregroundStyle(Palette.ink).accessibilityAddTraits(.isHeader)
             Text("Two people, one phone, each speaking their own language. It comes with your free week, and with the subscription after it.")
-                .font(.pearlMessage).foregroundStyle(Palette.fg2).multilineTextAlignment(.center)
+                .textRole(.body).foregroundStyle(Palette.ink2).multilineTextAlignment(.center)
             Button("Start your free week", action: onSeePlan).buttonStyle(PrimaryButtonStyle())
             Spacer()
         }
         .padding(.horizontal, 32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Palette.bg)
+        .background(Palette.ground)
     }
 }
 

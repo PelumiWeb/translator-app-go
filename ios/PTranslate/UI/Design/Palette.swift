@@ -1,39 +1,71 @@
 import SwiftUI
 import UIKit
 
-/// The "Pearl" palette from the design handoff (docs/design/pearl). Two colours carry meaning, and only two: `you` for
-/// everything that is the person holding the phone, `them` for the person they talk to. Layers are told apart by
-/// colour, not by shadows.
+/// The "Glaze" palette (docs/design/glaze): cobalt glaze, gold and white, after the glazed brick of the plain of
+/// Shinar. Light and dark, following the phone. No component writes a colour of its own: every colour on screen is one
+/// of these.
 ///
-/// Only dark is designed, so the app is dark whatever the phone's setting (`UIUserInterfaceStyle` in Info.plist).
-/// The light values are the handoff's proposal, kept for when light mode is designed; they are not shown.
+/// Gold is a fill, never text on white, where it fails contrast; text on gold is `onGold` in both modes.
 enum Palette {
-    static let bg = dynamic(light: warmWhite, dark: petrol)
-    static let bgRaised = dynamic(light: UIColor(hex: 0xDCEFE9), dark: UIColor(hex: 0x173539))
-    static let bgDeep = dynamic(light: UIColor(hex: 0xE5DFD3), dark: UIColor(hex: 0x071416))
-    static let fg = dynamic(light: petrol, dark: warmWhite)
-    /// Secondary text, meta, timestamps.
-    static let fg2 = dynamic(light: petrol.withAlphaComponent(0.64), dark: warmWhite.withAlphaComponent(0.64))
-    /// Upcoming lines of the passage.
-    static let fg3 = dynamic(light: petrol.withAlphaComponent(0.44), dark: warmWhite.withAlphaComponent(0.44))
-    /// Lines of the passage already read.
-    static let fg4 = dynamic(light: petrol.withAlphaComponent(0.32), dark: warmWhite.withAlphaComponent(0.32))
-    static let you = dynamic(light: petrol, dark: warmWhite)
-    static let onYou = dynamic(light: warmWhite, dark: petrol)
-    static let youHalo = dynamic(light: petrol.withAlphaComponent(0.10), dark: warmWhite.withAlphaComponent(0.12))
-    static let youRing = dynamic(light: petrol.withAlphaComponent(0.22), dark: warmWhite.withAlphaComponent(0.28))
-    static let them = dynamic(light: UIColor(hex: 0x1C6E62), dark: UIColor(hex: 0x7FD1C1))
-    static let onThem = dynamic(light: warmWhite, dark: petrol)
-    /// Where the two circles of the logo overlap.
-    static let lens = dynamic(light: UIColor(hex: 0x7FD1C1), dark: UIColor(hex: 0xB9E0D3))
-    /// For destructive actions only ("Delete account"). Never for errors.
-    static let destructive = dynamic(light: UIColor(hex: 0xA6452C), dark: UIColor(hex: 0xF2A08A))
+    /// The screen.
+    static let ground = dynamic(light: 0xFFFFFF, dark: 0x0B1633)
+    /// Their messages, cards, grouped rows, an unread chat.
+    static let surface = dynamic(light: 0xEEF2FA, dark: 0x15244A)
+    /// A pale avatar tile, a pressed row.
+    static let surfaceStrong = dynamic(light: 0xDCE5F6, dark: 0x22335F)
+    /// Borders of fields and tiles.
+    static let line = dynamic(light: 0xCCD6EA, dark: 0x2A3B66)
+    /// Dividers.
+    static let lineSoft = dynamic(light: 0xDCE3F0, dark: 0x22335F)
+    /// What is typed into: the ground in light, a surface in dark.
+    static let field = dynamic(light: 0xFFFFFF, dark: 0x15244A)
 
-    private static let petrol = UIColor(hex: 0x0E2426)
-    private static let warmWhite = UIColor(hex: 0xF3EEE4)
+    /// The header slab, primary buttons, the record brick.
+    static let glaze = fixed(0x1A4BB0)
+    /// The user's own messages.
+    static let bubbleMine = dynamic(light: 0x1A4BB0, dark: 0x2A5FD0)
+    static let onGlaze = fixed(0xFFFFFF)
+    static let onGlaze2 = fixed(0xDCE5F6)
+    /// A tile set on the slab, as the avatar over a conversation: white by day, pale blue at night.
+    static let slabTile = dynamic(light: 0xFFFFFF, dark: 0xDCE5F6)
 
-    private static func dynamic(light: UIColor, dark: UIColor) -> Color {
-        Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? dark : light })
+    /// Text.
+    static let ink = dynamic(light: 0x0D2A6B, dark: 0xF3F6FD)
+    /// Secondary text, timestamps.
+    static let ink2 = dynamic(light: 0x4A5878, dark: 0xA9B7D6)
+    /// Words not yet spoken, placeholders.
+    static let inkMuted = dynamic(light: 0x5A6989, dark: 0x8C9BC0)
+    /// Text buttons.
+    static let link = dynamic(light: 0x1A4BB0, dark: 0x8FB0FF)
+
+    /// Voice and light: played bricks, the word being spoken, live dots, the other person's half face to face.
+    static let gold = fixed(0xF2B23A)
+    /// Text and glyphs on gold: the light mode's ink, in both modes.
+    static let onGold = fixed(0x0D2A6B)
+    /// A language chip on white.
+    static let goldSoft = dynamic(light: 0xFCEBC4, dark: 0x3A3318)
+    /// Bricks not yet played.
+    static let brickIdle = dynamic(light: 0xC3CFE6, dark: 0x33457A)
+
+    /// A note's play brick: ink with a gold glyph by day, gold with a dark glyph at night.
+    static let playBrick = dynamic(light: 0x0D2A6B, dark: 0xF2B23A)
+    static let onPlayBrick = dynamic(light: 0xF2B23A, dark: 0x0B1633)
+
+    /// A voice that is ready.
+    static let success = dynamic(light: 0x187A50, dark: 0x5CCB94)
+    static let successSoft = dynamic(light: 0xE3F3EA, dark: 0x123326)
+    /// For destructive actions only ("Delete my voice"). Never for errors.
+    static let danger = dynamic(light: 0xB23015, dark: 0xFF8A70)
+    static let dangerSoft = dynamic(light: 0xFCE9E5, dark: 0x3A1A14)
+
+    private static func fixed(_ hex: UInt32) -> Color {
+        Color(uiColor: UIColor(hex: hex))
+    }
+
+    private static func dynamic(light: UInt32, dark: UInt32) -> Color {
+        let light = UIColor(hex: light)
+        let dark = UIColor(hex: dark)
+        return Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? dark : light })
     }
 }
 

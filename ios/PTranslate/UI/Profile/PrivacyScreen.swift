@@ -5,11 +5,11 @@ struct PrivacyScreen: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                Text("What we keep, and why").font(.pearlScreenTitle).accessibilityAddTraits(.isHeader)
+                Text("What we keep, and why").textRole(.name).accessibilityAddTraits(.isHeader)
                 ForEach(Self.sections, id: \.title) { section in
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(section.title).font(.pearlMessageStrong).foregroundStyle(Palette.fg)
-                        Text(section.text).font(.pearlMessage).foregroundStyle(Palette.fg2)
+                        Text(section.title).textRole(.bodyStrong).foregroundStyle(Palette.ink)
+                        Text(section.text).textRole(.body).foregroundStyle(Palette.ink2)
                     }
                 }
             }
@@ -17,8 +17,8 @@ struct PrivacyScreen: View {
             .padding(.horizontal, 28)
             .padding(.vertical, 16)
         }
-        .foregroundStyle(Palette.fg)
-        .background(Palette.bg)
+        .foregroundStyle(Palette.ink)
+        .background(Palette.ground)
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -31,7 +31,7 @@ struct PrivacyScreen: View {
             (String(localized: "Notifications"), String(localized: "When a message reaches you and its room is not open, our server tells your iPhone through Apple: the sender's name, and for a voice note how long it is, never its words or its sound. Turn them off in Settings, under \(Brand.name).")),
             (String(localized: "Your subscription"), String(localized: "If you subscribe, Apple tells our server what you bought: the plan, when it started and ends, whether it renews, and Apple's ID for the purchase, so we know you may send. We never see your card or bank details: Apple keeps those.")),
             (String(localized: "Reports and blocking"), String(localized: "When you report a message, we keep it with your report, as you saw it: its words, their translation and the recording, until we have looked into it, even if the person who sent it deletes their account. Then that copy is deleted. The person you report or block is not told.")),
-            (String(localized: "Deleting"), String(localized: "Delete your voice in Profile, under Your voice: your messages then use the phone's voice. Delete your account, and your profile, your voice and everything you said in your rooms are deleted with it, except a message someone reported, which stays with the report until we have looked into it.")),
+            (String(localized: "Deleting"), String(localized: "Delete your voice in the You tab, under Your voice: your messages then use the phone's voice. Delete your account, and your profile, your voice and everything you said in your rooms are deleted with it, except a message someone reported, which stays with the report until we have looked into it.")),
         ]
     }
 }

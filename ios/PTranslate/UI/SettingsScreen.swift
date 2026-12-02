@@ -1,9 +1,10 @@
 import SwiftUI
 
+@MainActor
 private func sectionHeader(_ title: String) -> some View {
     Text(title)
-        .font(.pearlLabel)
-        .foregroundStyle(Palette.them)
+        .textRole(.captionStrong)
+        .foregroundStyle(Palette.ink2)
         .textCase(nil)
 }
 
@@ -19,30 +20,30 @@ struct AdvancedSettings: View {
             } else {
                 Section {
                     Text("On the server. This iPhone's processor is too old for the speech model, so every recording is sent to the server.")
-                        .font(.pearlMessage)
+                        .textRole(.body)
                 } header: {
                     sectionHeader("Turn speech into text")
                 }
-                .listRowBackground(Palette.bgRaised)
+                .listRowBackground(Palette.surface)
             }
 
             if viewModel.details != nil || viewModel.routing != nil {
                 Section {
                     if let details = viewModel.details {
-                        Text(details).font(.pearlSmall)
+                        Text(details).textRole(.caption)
                     }
                     if let routing = viewModel.routing {
-                        Text(routing).font(.pearlSmall)
+                        Text(routing).textRole(.caption)
                     }
                 } header: {
                     sectionHeader("Last result")
                 }
-                .listRowBackground(Palette.bgRaised)
+                .listRowBackground(Palette.surface)
             }
         }
-        .foregroundStyle(Palette.fg)
+        .foregroundStyle(Palette.ink)
         .scrollContentBackground(.hidden)
-        .background(Palette.bg)
+        .background(Palette.ground)
         .navigationTitle("Advanced")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -58,35 +59,35 @@ struct AdvancedSettings: View {
             }
             .pickerStyle(.inline)
             .labelsHidden()
-            .font(.pearlMessage)
+            .textRole(.body)
         } header: {
             sectionHeader("Turn speech into text")
         } footer: {
             Text(viewModel.route.description)
-                .font(.pearlSmall)
-                .foregroundStyle(Palette.fg2)
+                .textRole(.caption)
+                .foregroundStyle(Palette.ink2)
         }
-        .listRowBackground(Palette.bgRaised)
+        .listRowBackground(Palette.surface)
 
         Section {
             ModelStatus(model: viewModel.model, onDownload: viewModel.downloadModelTapped)
         } header: {
             sectionHeader("Speech model on this phone")
         }
-        .listRowBackground(Palette.bgRaised)
+        .listRowBackground(Palette.surface)
 
         if case .ready = viewModel.model {
             Section {
                 Text(speedDescription)
-                    .font(.pearlMessage)
+                    .textRole(.body)
                 if !viewModel.measuringSpeed {
                     Button("Measure again", action: viewModel.measureSpeedTapped)
-                        .font(.pearlMessage)
+                        .textRole(.body)
                 }
             } header: {
                 sectionHeader("This phone's speed")
             }
-            .listRowBackground(Palette.bgRaised)
+            .listRowBackground(Palette.surface)
         }
     }
 
@@ -107,27 +108,27 @@ private struct ModelStatus: View {
         switch model {
         case .missing:
             Text("Not on this phone yet. It is 57 MB; Wi-Fi is best.")
-                .font(.pearlMessage)
+                .textRole(.body)
             Button("Download speech model", action: onDownload)
                 .buttonStyle(PrimaryButtonStyle())
         case .downloading(let bytes, let total):
             Text("Downloading: \(bytes / 1_048_576) of \(total / 1_048_576) MB")
-                .font(.pearlMessage)
+                .textRole(.body)
             ProgressView(value: total > 0 ? Double(bytes) / Double(total) : 0)
-                .tint(Palette.them)
+                .tint(Palette.glaze)
         case .verifying:
             Text("Checking the download")
-                .font(.pearlMessage)
+                .textRole(.body)
             ProgressView()
         case .failed(let reason):
             Text(reason)
-                .font(.pearlMessage)
+                .textRole(.body)
             // The partial download is kept, so this continues, not restarts.
             Button("Try again", action: onDownload)
                 .buttonStyle(PrimaryButtonStyle())
         case .ready:
             Text("Ready. Speech can be turned into text on this phone, offline.")
-                .font(.pearlMessage)
+                .textRole(.body)
         }
     }
 }

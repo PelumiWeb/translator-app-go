@@ -1,7 +1,7 @@
 import SwiftUI
 
-// Text messages, in the voice notes' colours: the user's in warm white, the other person's in raised petrol with mint.
-// The words come first; the voice is a tap away, made the first time anyone asks for it.
+// Text messages, in the voice notes' colours: the user's on their own blue, the other person's on a surface. The words
+// come first; the voice is a tap away, made the first time anyone asks for it.
 
 /// Where hearing a text message stands, for the listen control.
 private enum Listening {
@@ -18,7 +18,7 @@ private enum Listening {
     }
 }
 
-/// The user's text message, from the moment the server has it.
+/// The user's text message, from the moment the server has it. What became of it is under the bubble.
 struct MyTextCard: View {
     let message: Message
     let playing: Bool
@@ -29,43 +29,40 @@ struct MyTextCard: View {
     var body: some View {
         let delivery = message.delivery
         let listener = delivery.map { Language($0.lang).localName } ?? ""
-        VStack(alignment: .leading, spacing: 12) {
-            Text(message.transcript).font(.pearlMessage).foregroundStyle(Palette.onYou)
-            switch delivery?.status {
-            case nil:
-                status("Sent")
-            case .translating?:
-                status("Translating into \(listener)")
-            case .failed?:
-                Divider().overlay(Palette.onYou.opacity(0.15))
-                HStack(spacing: 10) {
-                    Image(systemName: "exclamationmark.circle")
-                    Text("Couldn't translate this. Your words are kept.").font(.pearlSmall)
-                    Spacer(minLength: 4)
-                    Button("Retry", action: onRetry).font(.pearlSmall.weight(.medium)).underline()
+        VStack(alignment: .trailing, spacing: 5) {
+            VStack(alignment: .leading, spacing: 10) {
+                Text(message.transcript).textRole(.body).foregroundStyle(Palette.onGlaze)
+                if delivery?.status == .failed {
+                    FailedRow(text: "Couldn't translate this. Your words are kept.", onRetry: onRetry)
                 }
-                .foregroundStyle(Palette.onYou)
-            default:
-                HStack(spacing: 6) {
-                    Image(systemName: "checkmark")
-                    Text("Delivered · \(message.createdAt.formatted(date: .omitted, time: .shortened)) ·")
-                    switch Listening(delivery, playing: playing, waiting: waiting) {
-                    case .playing: Button("Stop", action: onListen).underline()
-                    case .preparing: Text("Preparing your voice…")
-                    case .idle: Button("Hear it in \(listener)", action: onListen).underline()
-                    }
-                }
-                .font(.pearlMeta).foregroundStyle(Palette.onYou.opacity(0.7))
             }
+            .padding(.horizontal, 15).padding(.vertical, 11)
+            .frame(maxWidth: 300, alignment: .leading)
+            .background(Palette.bubbleMine, in: .message(mine: true))
+            Group {
+                switch delivery?.status {
+                case nil:
+                    Text("Sent")
+                case .translating?:
+                    Text("Translating into \(listener)")
+                case .failed?:
+                    EmptyView()
+                default:
+                    HStack(spacing: 4) {
+                        Text("Delivered · \(message.createdAt.formatted(date: .omitted, time: .shortened)) ·")
+                        switch Listening(delivery, playing: playing, waiting: waiting) {
+                        case .playing: Button("Stop", action: onListen).foregroundStyle(Palette.link).fontWeight(.semibold)
+                        case .preparing: Text("Preparing your voice…")
+                        case .idle: Button("Hear it in \(listener)", action: onListen).foregroundStyle(Palette.link).fontWeight(.semibold)
+                        }
+                    }
+                    .frame(minHeight: 32)
+                }
+            }
+            .textRole(.micro)
+            .foregroundStyle(Palette.ink2)
+            .buttonStyle(.plain)
         }
-        .buttonStyle(.plain)
-        .padding(16)
-        .frame(maxWidth: 270, alignment: .leading)
-        .background(Palette.you, in: RoundedRectangle(cornerRadius: 12))
-    }
-
-    private func status(_ text: LocalizedStringKey) -> some View {
-        Text(text).font(.custom("IBMPlexSans-Medm", size: 13, relativeTo: .footnote)).foregroundStyle(Palette.onYou)
     }
 }
 
@@ -85,41 +82,42 @@ struct TheirTextCard: View {
         let words = message.words(for: myLanguage)
         let original = Language(message.lang).ownName
         let translated = rendition.map { $0.lang != message.lang } ?? false
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 8) {
             if let words {
-                SpokenText(text: words, playing: playing, length: playingLength)
+                LitTranscript(text: words, playing: playing, length: playingLength, role: .body)
             } else if rendition == nil || rendition?.status == .failed {
-                Text(message.transcript).font(.pearlMessage).foregroundStyle(Palette.fg)
+                Text(message.transcript).textRole(.body).foregroundStyle(Palette.ink)
             } else {
-                Text("Translating from \(original)…").font(.pearlMessage).foregroundStyle(Palette.fg2)
+                Text("Translating from \(original)…").textRole(.body).foregroundStyle(Palette.ink2)
             }
             if showOriginal, words != nil, translated {
-                Divider().overlay(Palette.fg.opacity(0.08))
-                Text("Original · \(original)").font(.pearlLabel).foregroundStyle(Palette.them)
-                Text(message.transcript).font(.custom("IBMPlexSans", size: 15, relativeTo: .body)).foregroundStyle(Palette.fg.opacity(0.72))
+                Text(message.transcript)
+                    .textRole(.original).foregroundStyle(Palette.ink2)
+                    .environment(\.locale, Locale(identifier: message.lang))
+                    .accessibilityLabel(Text("Original · \(original)"))
+                    .accessibilityValue(message.transcript)
             }
             if rendition?.status == .failed {
-                Text("Couldn't be translated · Original · \(original)").font(.pearlMeta).foregroundStyle(Palette.fg2)
+                Text("Couldn't be translated · Original · \(original)").textRole(.caption).foregroundStyle(Palette.ink2)
             } else if words != nil {
                 let state = Listening(rendition, playing: playing, waiting: waiting)
                 let phoneVoice = rendition?.voice == .phone
                 HStack(spacing: 10) {
                     ListenButton(state: state, action: onListen)
                     Text(label(state, phoneVoice: phoneVoice))
-                        .foregroundStyle(state == .playing ? Palette.them : Palette.fg2)
+                        .textRole(.caption)
+                        .foregroundStyle(Palette.ink2)
                     Spacer(minLength: 0)
                     if translated {
-                        Button(showOriginal ? "Hide original" : "Show original", action: onToggleOriginal)
-                            .underline().foregroundStyle(Palette.them)
+                        TextButton(showOriginal ? "Hide original" : "Show original", role: .captionStrong, action: onToggleOriginal)
+                            .padding(.trailing, -8)
                     }
                 }
-                .font(.pearlMeta)
-                .buttonStyle(.plain)
             }
         }
-        .padding(16)
-        .frame(maxWidth: 290, alignment: .leading)
-        .background(Palette.bgRaised, in: RoundedRectangle(cornerRadius: 12))
+        .padding(.horizontal, 15).padding(.top, 11).padding(.bottom, 8)
+        .frame(maxWidth: 334, alignment: .leading)
+        .background(Palette.surface, in: .message(mine: false))
     }
 
     private func label(_ state: Listening, phoneVoice: Bool) -> String {
@@ -131,7 +129,7 @@ struct TheirTextCard: View {
     }
 }
 
-/// The mint outline button that plays a text message in its sender's voice, breathing while the voice is made.
+/// The small play brick that speaks a text message in its sender's voice, laying bricks while the voice is made.
 private struct ListenButton: View {
     let state: Listening
     let action: () -> Void
@@ -140,14 +138,14 @@ private struct ListenButton: View {
         Button(action: action) {
             Group {
                 switch state {
-                case .playing: Image(systemName: "pause.fill").font(.system(size: 13)).foregroundStyle(Palette.onThem)
-                case .preparing: BreathingRing(color: Palette.them)
-                case .idle: Image(systemName: "speaker.wave.2").font(.system(size: 15)).foregroundStyle(Palette.them)
+                case .playing: Image(systemName: "pause.fill").font(.system(size: 15))
+                case .preparing: ProgressView().tint(Palette.onPlayBrick).controlSize(.small)
+                case .idle: Image(systemName: "speaker.wave.2.fill").font(.system(size: 15))
                 }
             }
-            .frame(width: 36, height: 36)
-            .background(state == .playing ? Palette.them : .clear, in: Circle())
-            .overlay(Circle().stroke(Palette.them, lineWidth: 1.5))
+            .foregroundStyle(Palette.onPlayBrick)
+            .frame(width: 44, height: 44)
+            .background(Palette.playBrick, in: RoundedRectangle(cornerRadius: 11))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(state == .playing ? "Stop" : state == .preparing ? "Preparing their voice" : "Listen")

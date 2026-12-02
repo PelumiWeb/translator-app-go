@@ -11,6 +11,8 @@ final class FakeRecorder: AudioRecorder {
     /// What the next recording returns when stopped.
     var audio: PCMAudio
     var failure: RecorderError?
+    /// What its recordings report as the microphone's level.
+    var level: Float = 0
     private(set) var starts = 0
     var cancelled = 0
     /// What its recordings were asked to do, in order, after starting.
@@ -57,6 +59,8 @@ final class FakeRecording: Recording {
         recorder.cancelled += 1
         recorder.asked.append("cancel")
     }
+
+    var level: Float { recorder.level }
 }
 
 final class FakePlayer: AudioPlayer {

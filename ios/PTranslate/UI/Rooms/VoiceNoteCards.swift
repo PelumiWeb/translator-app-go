@@ -1,13 +1,7 @@
 import SwiftUI
 
-// The voice note cards, in every state of the design's board: the user's in warm white whatever happens to them, the
-// other person's in raised petrol with mint.
-
-/// Dots for a note whose own waveform is not known: steady, varied, the same each time for the same note.
-func dots(for id: String) -> [Float] {
-    let seed = id.unicodeScalars.reduce(0) { ($0 &* 31 &+ Int($1.value)) % 9973 }
-    return (0..<22).map { Float(0.25 + 0.75 * abs(sin(Double(seed % 97) + Double($0) * 1.7))) }
-}
+// The voice note tiles, in every state: the user's on their own blue, whatever happens to them; the other person's on
+// a surface, their words lighting up as they are heard.
 
 /// The user's note, from the moment the server has it.
 struct MyNoteCard: View {
@@ -21,60 +15,65 @@ struct MyNoteCard: View {
     var body: some View {
         let delivery = message.delivery
         let listener = delivery.map { Language($0.lang).localName } ?? ""
-        VStack(alignment: .leading, spacing: 12) {
-            if let delivery, delivery.status == .ready, delivery.voice != .phone {
-                PlayRow(
-                    playing: playing, length: playing ? playingLength ?? message.duration : message.duration,
-                    dots: dots(for: message.id), fill: Palette.onYou, icon: Palette.you, dotColor: Palette.onYou,
-                    durationColor: Palette.onYou, label: "Play what they hear", onPlay: onPlay
-                )
+        VStack(alignment: .trailing, spacing: 5) {
+            VStack(alignment: .leading, spacing: 10) {
+                if let delivery, delivery.status == .ready, delivery.voice != .phone {
+                    NotePlayRow(
+                        id: message.id, playing: playing, duration: message.duration, playingLength: playingLength,
+                        onBubble: true, label: "Play what they hear", onPlay: onPlay
+                    )
+                }
+                Text(message.transcript).textRole(.body).foregroundStyle(Palette.onGlaze)
+                switch delivery?.status {
+                case .translating?:
+                    progress(done: 2, "Translating into \(listener)")
+                case .speaking?:
+                    progress(done: 3, "Preparing your voice in \(listener)")
+                case .failed?:
+                    FailedRow(text: "Couldn't translate this. Your words are kept.", onRetry: onRetry)
+                default:
+                    EmptyView()
+                }
             }
-            Text(message.transcript).font(.pearlMessage).foregroundStyle(Palette.onYou)
-            switch (delivery?.status, delivery?.voice) {
-            case (nil, _):
-                status("Sent")
-            case (.translating?, _):
-                StepsBar(done: 1)
-                status("Translating into \(listener)")
-            case (.speaking?, _):
-                HStack(spacing: 10) {
-                    BreathingRing()
-                    status("Preparing your voice in \(listener)")
-                }
-            case (.failed?, _):
-                Divider().overlay(Palette.onYou.opacity(0.15))
-                HStack(spacing: 10) {
-                    Image(systemName: "exclamationmark.circle")
-                    Text("Couldn't translate this. Your words are kept.").font(.pearlSmall)
-                    Spacer(minLength: 4)
-                    Button("Retry", action: onRetry).font(.pearlSmall.weight(.medium)).underline()
-                }
-                .foregroundStyle(Palette.onYou)
-            case (.ready?, .phone?):
-                HStack(spacing: 6) {
-                    Image(systemName: "iphone")
-                    Text("Delivered in the phone's voice ·")
-                    Button("Record yours", action: onRecordVoice).underline()
-                }
-                .font(.pearlMeta).foregroundStyle(Palette.onYou.opacity(0.7))
-            case (.ready?, let voice):
-                Label {
-                    let time = message.createdAt.formatted(date: .omitted, time: .shortened)
-                    voice == .original ? Text("Delivered · \(time)") : Text("Delivered in your voice · \(time)")
-                } icon: {
-                    Image(systemName: "checkmark")
-                }
-                .font(.pearlMeta).foregroundStyle(Palette.onYou.opacity(0.7))
-            }
+            .padding(.horizontal, 15).padding(.vertical, 12)
+            .frame(maxWidth: 300, alignment: .leading)
+            .background(Palette.bubbleMine, in: .message(mine: true))
+            meta(delivery)
         }
-        .buttonStyle(.plain)
-        .padding(16)
-        .frame(maxWidth: 270, alignment: .leading)
-        .background(Palette.you, in: RoundedRectangle(cornerRadius: 12))
     }
 
-    private func status(_ text: LocalizedStringKey) -> some View {
-        Text(text).font(.custom("IBMPlexSans-Medm", size: 13, relativeTo: .footnote)).foregroundStyle(Palette.onYou)
+    @ViewBuilder
+    private func meta(_ delivery: Rendition?) -> some View {
+        let time = message.createdAt.formatted(date: .omitted, time: .shortened)
+        Group {
+            switch (delivery?.status, delivery?.voice) {
+            case (nil, _):
+                Text("Sent")
+            case (.ready?, .phone?):
+                HStack(spacing: 4) {
+                    Text("Delivered in the phone's voice ·")
+                    Button("Record yours", action: onRecordVoice).foregroundStyle(Palette.link).fontWeight(.semibold)
+                        .frame(minHeight: 32)
+                }
+            case (.ready?, .original?):
+                Text("Delivered · \(time)")
+            case (.ready?, _):
+                Text("Delivered in your voice · \(time)")
+            default:
+                EmptyView()
+            }
+        }
+        .textRole(.micro)
+        .foregroundStyle(Palette.ink2)
+        .buttonStyle(.plain)
+    }
+
+    private func progress(done: Int, _ text: LocalizedStringKey) -> some View {
+        HStack(spacing: 10) {
+            BrickProgress(done: done)
+            Text(text).textRole(.caption).foregroundStyle(Palette.onGlaze2)
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -84,52 +83,73 @@ struct PendingNoteCard: View {
     let onRetry: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 10) {
             switch note.stage {
             case .writing:
                 // Words arrive one by one; the last few are still being decided, so they are fainter.
                 let words = note.text.split(separator: " ").map(String.init)
                 let settled = max(words.count - 2, 0)
                 let firm = words.prefix(settled).joined(separator: " ") + (settled > 0 ? " " : "")
-                let faint = Text(words.dropFirst(settled).joined(separator: " ")).foregroundStyle(Palette.onYou.opacity(0.44))
+                let faint = Text(words.dropFirst(settled).joined(separator: " ")).foregroundStyle(Palette.onGlaze2.opacity(0.6))
                 Text("\(firm)\(faint)▍")
-                    .font(.pearlMessage).foregroundStyle(Palette.onYou)
-                status("Writing down what you said…")
+                    .textRole(.body).foregroundStyle(Palette.onGlaze)
+                progress(done: 0, "Writing down what you said…")
             case .sending:
-                Text(note.text).font(.pearlMessage).foregroundStyle(Palette.onYou)
-                StepsBar(done: 0)
-                status("Sending")
+                Text(note.text).textRole(.body).foregroundStyle(Palette.onGlaze)
+                progress(done: 1, "Sending")
             case .failed:
-                Text(note.text).font(.pearlMessage).foregroundStyle(Palette.onYou)
-                Divider().overlay(Palette.onYou.opacity(0.15))
-                HStack(spacing: 10) {
-                    Image(systemName: "exclamationmark.circle")
-                    Text("Couldn't send this. Your words are kept.").font(.pearlSmall)
-                    Spacer(minLength: 4)
-                    Button("Retry", action: onRetry).font(.pearlSmall.weight(.medium)).underline()
-                }
-                .foregroundStyle(Palette.onYou)
-                .buttonStyle(.plain)
+                Text(note.text).textRole(.body).foregroundStyle(Palette.onGlaze)
+                FailedRow(text: "Couldn't send this. Your words are kept.", onRetry: onRetry)
             }
         }
-        .padding(16)
-        .frame(maxWidth: 270, alignment: .leading)
-        .background(Palette.you, in: RoundedRectangle(cornerRadius: 12))
+        .padding(.horizontal, 15).padding(.vertical, 12)
+        .frame(maxWidth: 300, alignment: .leading)
+        .background(Palette.bubbleMine, in: .message(mine: true))
     }
 
-    private func status(_ text: LocalizedStringKey) -> some View {
-        Text(text).font(.custom("IBMPlexSans-Medm", size: 13, relativeTo: .footnote)).foregroundStyle(Palette.onYou)
+    private func progress(done: Int, _ text: LocalizedStringKey) -> some View {
+        HStack(spacing: 10) {
+            BrickProgress(done: done)
+            Text(text).textRole(.caption).foregroundStyle(Palette.onGlaze2)
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 
-/// The other person's note, as the user hears it: in their language, in the sender's voice.
+/// Something of the user's that did not go through, on their blue: what happened, and Retry.
+struct FailedRow: View {
+    let text: LocalizedStringKey
+    let onRetry: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Rectangle().fill(Palette.onGlaze.opacity(0.2)).frame(height: 1)
+            HStack(spacing: 10) {
+                Image(systemName: "exclamationmark.circle")
+                Text(text).textRole(.caption)
+                Spacer(minLength: 4)
+                Button("Retry", action: onRetry)
+                    .textRole(.captionStrong)
+                    .padding(.horizontal, 12)
+                    .frame(minHeight: 36)
+                    .background(Palette.onGlaze.opacity(0.16), in: RoundedRectangle(cornerRadius: 10))
+                    .buttonStyle(.plain)
+            }
+            .foregroundStyle(Palette.onGlaze)
+        }
+    }
+}
+
+/// The other person's note, as the user hears it: in their language, in the sender's voice, the words lighting up as
+/// they play.
 struct TheirNoteCard: View {
     let message: Message
+    /// The sender's name, for "In Rosa's own voice".
+    let name: String
     let myLanguage: String?
     let playing: Bool
     let playingLength: Duration?
     let fresh: Bool
-    let played: Bool
     let showOriginal: Bool
     let onPlay: () -> Void
     let onToggleOriginal: () -> Void
@@ -137,168 +157,123 @@ struct TheirNoteCard: View {
     var body: some View {
         let rendition = message.rendition(for: myLanguage)
         let ready = rendition?.status == .ready
-        let phoneVoice = ready && rendition?.voice == .phone
         let text = ready ? rendition?.text.nilIfEmpty : nil
         let original = Language(message.lang).ownName
         VStack(alignment: .leading, spacing: 12) {
             if ready {
                 HStack(spacing: 10) {
-                    PlayRow(
-                        playing: playing, length: playing ? playingLength ?? message.duration : message.duration,
-                        dots: dots(for: message.id),
-                        fill: phoneVoice ? .clear : Palette.them, icon: phoneVoice ? Palette.them : Palette.onThem,
-                        dotColor: phoneVoice ? Palette.fg.opacity(0.4) : Palette.them.opacity(fresh && !playing ? 0.45 : 1),
-                        durationColor: Palette.fg2, outline: phoneVoice, showsLength: !fresh, label: "Play", onPlay: onPlay
+                    NotePlayRow(
+                        id: message.id, playing: playing, duration: message.duration, playingLength: playingLength,
+                        onBubble: false, label: "Play", onPlay: onPlay
                     )
                     if fresh && !playing {
-                        Circle().fill(Palette.them).frame(width: 10, height: 10).accessibilityLabel("New")
+                        BrickDot().accessibilityLabel("New")
                     }
                 }
             }
             if let text {
-                SpokenText(text: text, playing: playing, length: playingLength)
+                LitTranscript(text: text, playing: playing, length: playingLength)
             } else if rendition == nil || rendition?.status == .failed {
-                Text(message.transcript).font(.pearlMessage).foregroundStyle(Palette.fg)
+                Text(message.transcript).textRole(.transcript).foregroundStyle(Palette.ink)
             } else {
                 Text(rendition?.status == .speaking ? "Preparing their voice…" : "Translating from \(original)…")
-                    .font(.pearlMessage).foregroundStyle(Palette.fg2)
+                    .textRole(.body).foregroundStyle(Palette.ink2)
             }
             if showOriginal, text != nil {
-                Divider().overlay(Palette.fg.opacity(0.08))
-                Text("Original · \(original)").font(.pearlLabel).foregroundStyle(Palette.them)
-                Text(message.transcript).font(.custom("IBMPlexSans", size: 15, relativeTo: .body)).foregroundStyle(Palette.fg.opacity(0.72))
+                Text(message.transcript)
+                    .textRole(.original).foregroundStyle(Palette.ink2)
+                    .environment(\.locale, Locale(identifier: message.lang))
+                    .accessibilityLabel(Text("Original · \(original)"))
+                    .accessibilityValue(message.transcript)
             }
-            meta(rendition: rendition, ready: ready, phoneVoice: phoneVoice, original: original)
+            footer(rendition: rendition, ready: ready, original: original)
         }
-        .padding(16)
-        .frame(maxWidth: 290, alignment: .leading)
-        .background(Palette.bgRaised, in: RoundedRectangle(cornerRadius: 12))
+        .padding(.horizontal, 16).padding(.top, 14).padding(.bottom, 4)
+        .frame(maxWidth: 334, alignment: .leading)
+        .background(Palette.surface, in: .message(mine: false))
     }
 
-    /// The meta line: what state the note is in, and the original a tap away.
+    /// Whose voice it is in, and the original a tap away.
     @ViewBuilder
-    private func meta(rendition: Rendition?, ready: Bool, phoneVoice: Bool, original: String) -> some View {
+    private func footer(rendition: Rendition?, ready: Bool, original: String) -> some View {
         if rendition?.status == .failed {
-            Text("Couldn't be translated · Original · \(original)").font(.pearlMeta).foregroundStyle(Palette.fg2)
+            Text("Couldn't be translated · Original · \(original)").textRole(.caption).foregroundStyle(Palette.ink2)
+                .padding(.bottom, 10)
         } else if ready {
-            if phoneVoice {
-                Label("Spoken by your phone's voice", systemImage: "iphone").font(.pearlMeta).foregroundStyle(Palette.fg2)
-            } else if playing {
-                Text("Playing in their voice").font(.pearlMeta).foregroundStyle(Palette.them)
-            } else {
-                HStack(spacing: 0) {
-                    Text(fresh ? "New · \(clock(message.duration)) · in their voice · " : played ? "Played · " : "In their voice · ")
-                        .foregroundStyle(Palette.fg2)
-                    if rendition?.voice != .original {
-                        Button(showOriginal ? "Hide original" : "Show original", action: onToggleOriginal)
-                            .underline().foregroundStyle(Palette.them)
-                    }
+            HStack(spacing: 12) {
+                if rendition?.voice == .phone {
+                    Label("Spoken by your phone's voice", systemImage: "iphone")
+                } else {
+                    Label("In \(name)'s own voice", systemImage: "waveform")
                 }
-                .font(.pearlMeta)
-                .buttonStyle(.plain)
+                Spacer(minLength: 0)
+                if rendition?.voice != .original {
+                    TextButton(showOriginal ? "Hide original" : "Show original", role: .captionStrong, action: onToggleOriginal)
+                        .padding(.trailing, -8)
+                }
             }
+            .textRole(.caption)
+            .foregroundStyle(Palette.ink2)
+            .labelStyle(SmallIconLabel())
+            .frame(minHeight: 44)
+        } else {
+            Spacer().frame(height: 10)
         }
     }
 }
 
-/// The translation, lighting up word by word as it plays.
-struct SpokenText: View {
-    let text: String
-    let playing: Bool
-    let length: Duration?
-
-    @State private var started: Date?
-
-    var body: some View {
-        TimelineView(.animation(paused: !playing || length == nil)) { context in
-            let words = text.split(separator: " ").map(String.init)
-            let total = length.map { max($0 / .seconds(1), 0.1) } ?? 1
-            let progress = playing ? started.map { min(context.date.timeIntervalSince($0) / total, 1) } ?? 0 : 1
-            let lit = max(Int(Double(words.count) * progress), playing ? 1 : words.count)
-            let heard = words.prefix(lit).joined(separator: " ")
-            let coming = Text(lit < words.count ? " " + words.dropFirst(lit).joined(separator: " ") : "").foregroundStyle(Palette.fg.opacity(0.45))
-            Text("\(heard)\(coming)")
-                .font(.pearlMessage).foregroundStyle(Palette.fg)
+/// A label with its icon small, as in a tile's footer.
+struct SmallIconLabel: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 6) {
+            configuration.icon.font(.system(size: 12, weight: .semibold))
+            configuration.title
         }
-        .onChange(of: length) { _, length in started = length == nil ? nil : .now }
-        .onChange(of: playing) { _, playing in if !playing { started = nil } }
     }
 }
 
-private struct PlayRow: View {
+/// The play brick, the note's bricks lighting as it plays, and the time: "0:09 / 0:14" while playing.
+private struct NotePlayRow: View {
+    let id: String
     let playing: Bool
-    let length: Duration
-    let dots: [Float]
-    let fill: Color
-    let icon: Color
-    let dotColor: Color
-    let durationColor: Color
-    var outline = false
-    var showsLength = true
+    let duration: Duration
+    let playingLength: Duration?
+    /// On the user's own blue rather than a surface.
+    let onBubble: Bool
     let label: LocalizedStringKey
     let onPlay: () -> Void
 
     @State private var started: Date?
 
     var body: some View {
+        let length = playing ? playingLength ?? duration : duration
         HStack(spacing: 12) {
             Button(action: onPlay) {
                 Image(systemName: playing ? "pause.fill" : "play.fill")
-                    .font(.system(size: 15))
-                    .foregroundStyle(icon)
+                    .font(.system(size: 17))
+                    .foregroundStyle(onBubble ? Palette.onGold : Palette.onPlayBrick)
                     .frame(width: 44, height: 44)
-                    .background(fill, in: Circle())
-                    .overlay { if outline { Circle().stroke(Palette.them, lineWidth: 1.5) } }
+                    .background(onBubble ? Palette.gold : Palette.playBrick, in: RoundedRectangle(cornerRadius: 11))
             }
             .buttonStyle(.plain)
             .accessibilityLabel(playing ? "Stop" : label)
-            TimelineView(.animation(paused: !playing)) { context in
+            TimelineView(.animation(minimumInterval: 0.1, paused: !playing || started == nil)) { context in
                 let total = max(length / .seconds(1), 0.1)
-                let progress = playing ? started.map { min(context.date.timeIntervalSince($0) / total, 1) } ?? 0 : 1
-                DotWaveform(levels: dots, color: dotColor, played: progress)
-            }
-            if showsLength {
-                Text(clock(length)).font(.pearlMeta).monospacedDigit().foregroundStyle(durationColor)
-            }
-        }
-        .onChange(of: playing, initial: true) { _, playing in started = playing ? .now : nil }
-    }
-}
-
-/// The design's progress bar of a note on its way: sent, translating, voice, delivered.
-private struct StepsBar: View {
-    let done: Int
-
-    var body: some View {
-        HStack(spacing: 6) {
-            ForEach(0..<4, id: \.self) { index in
-                Capsule().fill(Palette.onYou.opacity(index <= done ? 1 : 0.18)).frame(height: 3)
+                let elapsed = started.map { min(context.date.timeIntervalSince($0), total) } ?? 0
+                HStack(spacing: 12) {
+                    BrickWaveform(
+                        levels: brickLevels(for: id), played: playing ? elapsed / total : 0,
+                        idle: onBubble ? Palette.onGlaze.opacity(0.3) : Palette.brickIdle
+                    )
+                    Text(verbatim: playing ? "\(clock(.seconds(elapsed))) / \(clock(length))" : clock(length))
+                        .textRole(.caption).monospacedDigit()
+                        .foregroundStyle(onBubble ? Palette.onGlaze2 : Palette.ink2)
+                        .fixedSize()
+                }
             }
         }
-        .accessibilityHidden(true)
-    }
-}
-
-/// A dot in a ring, breathing slowly while the voice is made, so the card never looks frozen.
-struct BreathingRing: View {
-    var color = Palette.onYou
-
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var breathing = false
-
-    var body: some View {
-        Circle()
-            .stroke(color.opacity(0.5), lineWidth: 1.5)
-            .frame(width: 28, height: 28)
-            .overlay {
-                Circle().fill(color).frame(width: 14, height: 14)
-                    .scaleEffect(breathing ? 1.1 : 0.85)
-            }
-            .onAppear {
-                guard !reduceMotion else { return }
-                withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) { breathing = true }
-            }
-            .accessibilityHidden(true)
+        .onChange(of: playingLength) { _, length in started = playing && length != nil ? .now : nil }
+        .onChange(of: playing) { _, playing in if !playing { started = nil } }
     }
 }
 

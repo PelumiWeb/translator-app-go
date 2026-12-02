@@ -1,6 +1,7 @@
 # ADR 0019: The Pearl design in both apps
 
-Status: accepted, 2026-10-31
+Status: accepted, 2026-10-31. Replaced on the iPhone by ADR 0036 (Glaze), 2026-12-02; Android keeps it
+until milestone 22.
 
 ## Context
 

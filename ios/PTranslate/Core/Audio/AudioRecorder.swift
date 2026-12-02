@@ -21,6 +21,13 @@ protocol Recording: AnyObject {
 
     /// Stops capturing and throws the audio away.
     func cancel()
+
+    /// How loud the microphone is now, 0 (silence) to 1, for a level meter. Read as often as a screen redraws.
+    var level: Float { get }
+}
+
+extension Recording {
+    var level: Float { 0 }
 }
 
 struct RecorderError: LocalizedError {

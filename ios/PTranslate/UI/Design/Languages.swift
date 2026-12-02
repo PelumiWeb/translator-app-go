@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The two languages of the interpreter: the speaker's in the colour that means "you", the listener's in the colour
-/// that means "them", with a swap between.
+/// The two languages face to face, in the pill on the seam between the halves: the listener's on soft gold, a swap
+/// between, the speaker's on a surface. Each opens the list of languages.
 struct LanguageChips: View {
     let source: Language
     let target: Language
@@ -12,35 +12,48 @@ struct LanguageChips: View {
     let onSwapTapped: () -> Void
 
     var body: some View {
-        HStack(spacing: 8) {
-            chip(source.ownName, fill: Palette.you, text: Palette.onYou, action: onSourceTapped)
-                .accessibilityLabel("You speak \(source.localName)")
-                .accessibilityHint("Changes the language you speak")
-            Button(action: onSwapTapped) {
-                Image(systemName: "arrow.left.arrow.right")
-                    .font(.system(size: 17))
-                    .foregroundStyle(Palette.fg)
-                    .frame(width: 44, height: 44)
-            }
-            .buttonStyle(.plain)
-            .disabled(!enabled || !swapEnabled)
-            .opacity(enabled && swapEnabled ? 1 : 0.4)
-            .accessibilityLabel("Swap the languages")
-            chip(target.ownName, fill: Palette.bgRaised, text: Palette.them, action: onTargetTapped)
-                .accessibilityLabel("They hear \(target.localName)")
-                .accessibilityHint("Changes the language they hear")
+        // In a row, or one under the other when large text leaves no room.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 4) { chips }
+            VStack(spacing: 4) { chips }
         }
+        .padding(6)
+        .background(Palette.field, in: RoundedRectangle(cornerRadius: 18))
+        .shadow(color: Palette.onGold.opacity(0.35), radius: 12, y: 8)
         .disabled(!enabled)
+    }
+
+    @ViewBuilder
+    private var chips: some View {
+        chip(target.ownName, fill: Palette.goldSoft, text: Palette.ink, action: onTargetTapped)
+            .environment(\.locale, Locale(identifier: target.tag))
+            .accessibilityLabel("They hear \(target.localName)")
+            .accessibilityHint("Changes the language they hear")
+        Button(action: onSwapTapped) {
+            Image(systemName: "arrow.left.arrow.right")
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(Palette.ink)
+                .frame(width: 44, height: 44)
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled || !swapEnabled)
+        .opacity(enabled && swapEnabled ? 1 : 0.4)
+        .accessibilityLabel("Swap the languages")
+        chip(source.ownName, fill: Palette.surface, text: Palette.link, action: onSourceTapped)
+            .accessibilityLabel("You speak \(source.localName)")
+            .accessibilityHint("Changes the language you speak")
     }
 
     private func chip(_ title: String, fill: Color, text: Color, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(title)
-                .font(.pearlChip)
+            Text(verbatim: title)
+                .textRole(.previewStrong)
                 .foregroundStyle(text)
-                .padding(.vertical, 8)
-                .padding(.horizontal, 14)
-                .background(fill, in: Capsule())
+                .lineLimit(1)
+                .fixedSize()
+                .padding(.horizontal, 12)
+                .frame(minHeight: 44)
+                .background(fill, in: RoundedRectangle(cornerRadius: 10))
         }
         .buttonStyle(.plain)
     }
@@ -72,27 +85,27 @@ struct LanguagePicker: View {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(language.ownName)
-                                .font(.pearlMessage)
-                                .foregroundStyle(Palette.fg)
+                                .textRole(.body)
+                                .foregroundStyle(Palette.ink)
                             if language.localName != language.ownName {
                                 Text(language.localName)
-                                    .font(.pearlSmall)
-                                    .foregroundStyle(Palette.fg2)
+                                    .textRole(.caption)
+                                    .foregroundStyle(Palette.ink2)
                             }
                         }
                         Spacer()
                         if language == selected {
                             Image(systemName: "checkmark")
-                                .foregroundStyle(Palette.them)
+                                .foregroundStyle(Palette.link)
                                 .accessibilityLabel("Selected")
                         }
                     }
                     .contentShape(Rectangle())
                 }
-                .listRowBackground(Palette.bgRaised)
+                .listRowBackground(Palette.surface)
             }
             .scrollContentBackground(.hidden)
-            .background(Palette.bg)
+            .background(Palette.ground)
             .searchable(text: $query)
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)

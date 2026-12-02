@@ -92,10 +92,11 @@ struct KeptVoice: Decodable, Equatable, Sendable {
 enum Handles {
     static let min = 3
     static let max = 20
+    /// The characters an ID may have.
+    static let allowed = Set("abcdefghijklmnopqrstuvwxyz0123456789._")
 
     /// What breaks the rules, in words for the person, or nil if `handle` follows them.
     static func problem(with handle: String) -> String? {
-        let allowed = Set("abcdefghijklmnopqrstuvwxyz0123456789._")
         if handle.contains(where: { !allowed.contains($0) }) {
             return String(localized: "Only letters, numbers, dots and underscores.")
         }

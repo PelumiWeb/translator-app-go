@@ -1,5 +1,6 @@
 // Draws the app icon and the launch screen's mark into the asset catalog, from the logo's geometry in
-// docs/design/pearl/README.md ("Logo and splash"). Run it again if the logo changes:
+// docs/design/pearl/README.md ("Logo and splash"). The launch mark is in Glaze's colours, by day and at night
+// (docs/design/glaze); the icon is still Pearl's, until a Glaze icon is chosen. Run it again if the logo changes:
 //
 //     swift ios/scripts/render-brand.swift
 //
@@ -22,29 +23,38 @@ func color(_ hex: UInt32, alpha: CGFloat = 1) -> CGColor {
     )
 }
 
-let petrol = color(0x0E2426)
-let mint = color(0x7FD1C1)
-let warmWhite = color(0xF3EEE4)
-let lens = color(0xB9E0D3)
+/// The mark's colours: the horizon, the two voices (theirs on the left, yours on the right), and their overlap.
+struct MarkColours {
+    let line: CGColor
+    let left: CGColor
+    let right: CGColor
+    let lens: CGColor
+}
 
-/// The mark on petrol, in the logo's own units: circles of radius 22 at (46, 40) and (74, 40), their overlap in its
-/// own colour, and a horizon line at y = 62. The context is already scaled and moved to those units.
-func drawMark(_ ctx: CGContext) {
-    ctx.setStrokeColor(color(0xF3EEE4, alpha: 0.5))
+let petrol = color(0x0E2426)
+let pearl = MarkColours(line: color(0xF3EEE4, alpha: 0.5), left: color(0x7FD1C1), right: color(0xF3EEE4), lens: color(0xB9E0D3))
+// Palette.swift's ink2, gold, bubbleMine and onGlaze2, as ShinarMark draws them.
+let glazeDay = MarkColours(line: color(0x4A5878), left: color(0xF2B23A), right: color(0x1A4BB0), lens: color(0xDCE5F6))
+let glazeNight = MarkColours(line: color(0xA9B7D6), left: color(0xF2B23A), right: color(0x2A5FD0), lens: color(0xDCE5F6))
+
+/// The mark in the logo's own units: circles of radius 22 at (46, 40) and (74, 40), their overlap in its own colour,
+/// and a horizon line at y = 62. The context is already scaled and moved to those units.
+func drawMark(_ ctx: CGContext, _ colours: MarkColours) {
+    ctx.setStrokeColor(colours.line)
     ctx.setLineWidth(2.5)
     ctx.setLineCap(.round)
     ctx.strokeLineSegments(between: [CGPoint(x: 8, y: 62), CGPoint(x: 112, y: 62)])
 
     let left = CGRect(x: 46 - 22, y: 40 - 22, width: 44, height: 44)
     let right = CGRect(x: 74 - 22, y: 40 - 22, width: 44, height: 44)
-    ctx.setFillColor(mint)
+    ctx.setFillColor(colours.left)
     ctx.fillEllipse(in: left)
-    ctx.setFillColor(warmWhite)
+    ctx.setFillColor(colours.right)
     ctx.fillEllipse(in: right)
     ctx.saveGState()
     ctx.addEllipse(in: left)
     ctx.clip()
-    ctx.setFillColor(lens)
+    ctx.setFillColor(colours.lens)
     ctx.fillEllipse(in: right)
     ctx.restoreGState()
 }
@@ -77,17 +87,19 @@ try render(width: 1024, height: 1024, opaque: true, to: "AppIcon.appiconset/AppI
     ctx.translateBy(x: 512, y: 512)
     ctx.scaleBy(x: 5.9, y: 5.9)
     ctx.translateBy(x: -60, y: -41)
-    drawMark(ctx)
+    drawMark(ctx, pearl)
 }
 
-// The launch screen's mark: 135 points wide (the logo's 108 units), centred by iOS on the petrol background. The
-// canvas is 63 points tall so it is whole pixels at 2x and 3x.
-for scale in [2, 3] {
-    try render(width: 135 * scale, height: 63 * scale, opaque: false, to: "LaunchMark.imageset/LaunchMark@\(scale)x.png") { ctx in
-        let unit = 135.0 / 108.0 * CGFloat(scale)
-        ctx.translateBy(x: 0, y: 0.25 * CGFloat(scale))
-        ctx.scaleBy(x: unit, y: unit)
-        ctx.translateBy(x: -6, y: -16)
-        drawMark(ctx)
+// The launch screen's mark: 135 points wide (the logo's 108 units), centred by iOS on the launch background, one
+// for the day and one for the night. The canvas is 63 points tall so it is whole pixels at 2x and 3x.
+for (suffix, colours) in [("", glazeDay), ("-dark", glazeNight)] {
+    for scale in [2, 3] {
+        try render(width: 135 * scale, height: 63 * scale, opaque: false, to: "LaunchMark.imageset/LaunchMark\(suffix)@\(scale)x.png") { ctx in
+            let unit = 135.0 / 108.0 * CGFloat(scale)
+            ctx.translateBy(x: 0, y: 0.25 * CGFloat(scale))
+            ctx.scaleBy(x: unit, y: unit)
+            ctx.translateBy(x: -6, y: -16)
+            drawMark(ctx, colours)
+        }
     }
 }

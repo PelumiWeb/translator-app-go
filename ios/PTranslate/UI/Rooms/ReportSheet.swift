@@ -26,10 +26,10 @@ struct ReportSheet: View {
                     ForEach(ReportReason.allCases) { choice in
                         Button { reason = choice } label: {
                             HStack {
-                                Text(choice.words).foregroundStyle(Palette.fg)
+                                Text(choice.words).foregroundStyle(Palette.ink)
                                 Spacer()
                                 if reason == choice {
-                                    Image(systemName: "checkmark").foregroundStyle(Palette.you)
+                                    Image(systemName: "checkmark").foregroundStyle(Palette.glaze)
                                 }
                             }
                             .contentShape(Rectangle())
@@ -39,26 +39,26 @@ struct ReportSheet: View {
                 } header: {
                     sectionHeader("What's wrong?")
                 }
-                .listRowBackground(Palette.bgRaised)
+                .listRowBackground(Palette.surface)
 
                 Section {
                     TextField("Anything else we should know (optional)", text: $note, axis: .vertical)
                         .lineLimit(2...5)
                         .onChange(of: note) { if note.count > Self.maxNote { note = String(note.prefix(Self.maxNote)) } }
-                    Toggle("Also block \(name)", isOn: $alsoBlock).tint(Palette.you)
+                    Toggle("Also block \(name)", isOn: $alsoBlock).tint(Palette.glaze)
                 } footer: {
-                    Text(footer).font(.pearlMeta).foregroundStyle(Palette.fg2)
+                    Text(footer).textRole(.micro).foregroundStyle(Palette.ink2)
                 }
-                .listRowBackground(Palette.bgRaised)
+                .listRowBackground(Palette.surface)
 
                 if let problem {
                     Notice(text: problem).listRowBackground(Color.clear)
                 }
             }
-            .font(.pearlLead)
-            .foregroundStyle(Palette.fg)
+            .textRole(.body)
+            .foregroundStyle(Palette.ink)
             .scrollContentBackground(.hidden)
-            .background(Palette.bg)
+            .background(Palette.ground)
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -75,7 +75,7 @@ struct ReportSheet: View {
             }
             .disabled(sending)
         }
-        .presentationBackground(Palette.bg)
+        .presentationBackground(Palette.ground)
     }
 
     private var title: String {
@@ -106,7 +106,7 @@ struct ReportSheet: View {
     }
 
     private func sectionHeader(_ text: LocalizedStringKey) -> some View {
-        Text(text).font(.pearlMeta).foregroundStyle(Palette.fg2).textCase(nil)
+        Text(text).textRole(.micro).foregroundStyle(Palette.ink2).textCase(nil)
     }
 }
 

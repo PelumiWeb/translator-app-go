@@ -63,6 +63,9 @@ milestone 21, and the rest of milestone 18.
 A checkpoint with phone work is done on Android, then on iOS; from
 2026-11-21 until milestone 22, on iOS only.
 
+On 2026-12-02 the owner chose a new design, Glaze, built on the iPhone
+first (checkpoint 18.18, ADR 0036).
+
 ---
 
 ## [x] Milestone 0: Agree on the design
@@ -1619,9 +1622,11 @@ interpreter** (built 2026-11-27, at the owner's request)
   translation once it was spoken in the user's voice, and in a room, a
   message the user sent once its voice is ready (what the listener hears, or
   their own recording in a same-language room). An M4A file (AAC, made on
-  the phone), made first and then handed to the share sheet: WhatsApp
-  refused a file the sheet only promised to make when asked ("This item
-  can't be shared", found by the owner on 2026-11-27). WhatsApp shows it as
+  the phone, 48 kHz at 64 kbps, as Voice Memos writes), made first and then
+  handed to the share sheet. WhatsApp said "This item can't be shared" (found
+  by the owner on 2026-11-27) both to a file the sheet only promised to make
+  when asked and to a finished one at the 16 kHz and 16 kbps the speech
+  arrives as; the file was what the two had in common. WhatsApp shows it as
   an audio file, not as one of its voice notes (the owner is fine with
   that). Only the user's own voice: other people's never leaves the app,
   as the voice step promises
@@ -1636,6 +1641,46 @@ interpreter** (built 2026-11-27, at the owner's request)
 - Verify: `make ios-test`; on the iPhone, interpret a sentence in your
   voice and Share it to WhatsApp; in a room, press and hold a note you sent;
   start a recording in the interpreter and tap Start over
+
+**Checkpoint 18.18: Glaze, the new design** (built 2026-12-02, at the
+owner's request; iPhone only)
+- The owner designed Glaze on their canvas (seven screens, light and dark)
+  and wrote its rules: `docs/design/glaze/README.md`. ADR 0036, replacing
+  ADR 0019 on the iPhone
+- Tokens in `Palette`, light and dark, following the phone (no longer dark
+  only); Funnel Display and Funnel Sans in place of IBM Plex, through
+  `TextRole`; the glaze slab, language pair, avatar tiles, message shapes,
+  grouped cards and buttons; sound as bricks; the record and send bricks
+- Chats, a conversation with its composer and recording sheet, Face to face,
+  Add someone and You (with the voice on the slab) built to the designs;
+  every other screen moved onto the same tokens and type
+- Words light as a message plays, each its share of the clip by length, the
+  current one underlined in gold (`LitTranscript`); the microphone's level
+  raises 24 columns of bricks (`Recording.level`, the one change under
+  `Core/`)
+- Tabs renamed Chats, Face to face and You; 23 new sentences and three
+  changed ones (pointing to the You tab) in all 21 languages
+- Where the designs show what the app does not do, the screens show what it
+  does: IDs, not 8-character codes; a one-way interpreter in two halves, not
+  two speakers; no live transcript while recording, and pause and stop
+  kept; no "Speak my texts in my voice" setting. ADR 0036 lists them
+- The launch screen in Glaze, by day and at night (`render-brand.swift`);
+  the app icon is still Pearl's, until the owner chooses a Glaze one
+- Tests: the word lit at each point of a clip, the recorder's level only
+  while recording. iOS 242 tests, 241 pass; `thePlanIsAMonthWithAFreeWeek`
+  fails, as the sandbox's product has no free week, untouched here
+- Checked on the simulator through the real screens with stub data, in
+  light, dark and the largest text size: `docs/glaze/`. Not yet on an iPhone,
+  nor with a message playing
+- Also, found while testing on the iPhone: Add someone said nothing when
+  what was typed could not be an ID, such as an email address. It now says
+  why ("Only letters, numbers, dots and underscores."), and stays quiet only
+  while an ID is still too short to look up
+- Not yet: Glaze on Android (milestone 22) and on the website; a Glaze app
+  icon
+- Verify: `make ios-test`; `make ios-device`, then walk Chats, a
+  conversation (play a note, record one), Face to face, Add someone and You,
+  with the iPhone in light and in dark, and once at the largest text size
 
 **Checkpoint 18.12: paid engines, within a monthly budget**
 - Paying people cannot be cut off by a free allowance that everyone shares.
@@ -1981,7 +2026,9 @@ the voice passage in the person's language with its words sent as
 `transcript` and the interpreter speaking in the kept voice (18.15), the
 app's words in 20 languages (18.16: Android's `strings.xml` per language),
 copy, sharing in your own voice and the interpreter's cancel and start over
-(18.17), and the paywall
+(18.17), the Glaze design with light and dark, the microphone's level and
+the lit words (18.18, ADR 0036, with Tabler icons), Add someone saying why
+what was typed cannot be an ID (18.18), and the paywall
 and subscriptions through Google Play Billing (a dependency to approve), with
 the server checking purchases with Google (the Play Developer API, and
 notifications through Cloud Pub/Sub). Then Google Play itself: a developer

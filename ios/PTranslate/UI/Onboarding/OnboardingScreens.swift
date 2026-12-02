@@ -12,20 +12,20 @@ struct WelcomeScreen: View {
         VStack(alignment: .leading, spacing: 0) {
             Lockup()
             Spacer()
-            TwoVoices().frame(maxWidth: .infinity)
+            ShinarMark().frame(width: 200).frame(maxWidth: .infinity)
             Spacer()
             // The promise of the app, the website and the marketing alike (ADR 0033).
             Text("Break the language barrier. Be heard in your own voice.")
-                .font(.pearlHero).foregroundStyle(Palette.fg)
+                .textRole(.title).foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
             Text("Talk to anyone. You speak your language. They hear theirs, in your voice.")
-                .font(.pearlLead).foregroundStyle(Palette.fg2)
+                .textRole(.body).foregroundStyle(Palette.ink2)
                 .padding(.top, 12).padding(.bottom, 28)
             Button("Get started", action: onGetStarted).buttonStyle(PrimaryButtonStyle())
         }
         .padding(.horizontal, 28).padding(.vertical, 24)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .background(Palette.bg)
+        .background(Palette.ground)
     }
 }
 
@@ -40,19 +40,20 @@ struct SignInScreen: View {
     @State private var testAccount = false
     @State private var testEmail = ""
     @State private var testCode = ""
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Button(action: onBack) {
-                Image(systemName: "chevron.left").font(.system(size: 22)).foregroundStyle(Palette.fg).frame(width: 44, height: 44)
+                Image(systemName: "chevron.left").font(.system(size: 22)).foregroundStyle(Palette.ink).frame(width: 44, height: 44)
             }
             .accessibilityLabel("Back")
             Text("Sign in to keep your conversations.")
-                .font(.pearlScreenTitle).foregroundStyle(Palette.fg)
+                .textRole(.name).foregroundStyle(Palette.ink)
                 .padding(.top, 24)
                 .accessibilityAddTraits(.isHeader)
             Text("This is only to find your account on any phone. We never post anything.")
-                .font(.pearlLead).foregroundStyle(Palette.fg2).padding(.top, 12)
+                .textRole(.body).foregroundStyle(Palette.ink2).padding(.top, 12)
             Spacer()
             if let problem = viewModel.signInProblem {
                 Notice(text: problem).padding(.bottom, 16)
@@ -64,22 +65,23 @@ struct SignInScreen: View {
             } onCompletion: { result in
                 completed(result)
             }
-            .signInWithAppleButtonStyle(.white)
+            // Apple's own colours: black on the white ground by day, white at night.
+            .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
             .frame(height: 52)
-            .clipShape(Capsule())
+            .clipShape(RoundedRectangle(cornerRadius: 14))
             .disabled(viewModel.signingIn)
-            .overlay { if viewModel.signingIn { ProgressView().tint(.black) } }
+            .overlay { if viewModel.signingIn { ProgressView().tint(colorScheme == .dark ? .black : .white) } }
             Text("Email sign-in is coming soon.")
-                .font(.pearlBody).foregroundStyle(Palette.fg3)
+                .textRole(.preview).foregroundStyle(Palette.inkMuted)
                 .frame(maxWidth: .infinity).padding(.top, 18)
                 .onLongPressGesture { testAccount = true }
             Text("By continuing you agree to the Terms and Privacy Policy.")
-                .font(.pearlSmall).foregroundStyle(Palette.fg2)
+                .textRole(.caption).foregroundStyle(Palette.ink2)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity).padding(.top, 20)
         }
         .padding(.horizontal, 28).padding(.vertical, 16)
-        .background(Palette.bg)
+        .background(Palette.ground)
         .alert("Test account", isPresented: $testAccount) {
             TextField("Email", text: $testEmail)
                 .textContentType(.username).keyboardType(.emailAddress)
@@ -138,15 +140,15 @@ private struct StepFrame<Content: View>: View {
                 OnboardingHeader(step: step, total: onboardingSteps, onBack: onBack)
             } else {
                 Button(action: onBack) {
-                    Image(systemName: "chevron.left").font(.system(size: 22)).foregroundStyle(Palette.fg).frame(width: 44, height: 44)
+                    Image(systemName: "chevron.left").font(.system(size: 22)).foregroundStyle(Palette.ink).frame(width: 44, height: 44)
                 }
                 .accessibilityLabel("Back")
             }
-            Text(title).font(.pearlScreenTitle).foregroundStyle(Palette.fg)
+            Text(title).textRole(.name).foregroundStyle(Palette.ink)
                 .padding(.top, 8)
                 .accessibilityAddTraits(.isHeader)
             if let subtitle {
-                Text(subtitle).font(.pearlLead).foregroundStyle(Palette.fg2).padding(.top, 8)
+                Text(subtitle).textRole(.body).foregroundStyle(Palette.ink2).padding(.top, 8)
             }
             content.padding(.top, 20)
             if let problem {
@@ -162,7 +164,7 @@ private struct StepFrame<Content: View>: View {
                 .disabled(!buttonEnabled || saving)
                 .padding(.horizontal, 16).padding(.bottom, 8)
         }
-        .background(Palette.bg)
+        .background(Palette.ground)
     }
 }
 
@@ -178,12 +180,12 @@ struct NameScreen: View {
             buttonEnabled: !viewModel.name.trimmingCharacters(in: .whitespaces).isEmpty,
             saving: viewModel.saving, problem: viewModel.problem, onBack: onBack, onContinue: viewModel.nameContinue
         ) {
-            PearlTextField(label: "Your name", text: $viewModel.name)
+            GlazeTextField(label: "Your name", text: $viewModel.name)
                 .textContentType(.name)
                 .textInputAutocapitalization(.words)
                 .submitLabel(.done)
                 .onSubmit(viewModel.nameContinue)
-            Text("Shown to the people you talk to.").font(.pearlBody).foregroundStyle(Palette.fg2).padding(.top, 14)
+            Text("Shown to the people you talk to.").textRole(.preview).foregroundStyle(Palette.ink2).padding(.top, 14)
         }
     }
 }
@@ -200,10 +202,10 @@ struct HandleScreen: View {
             buttonEnabled: viewModel.handleState == .available,
             saving: viewModel.saving, problem: viewModel.problem, onBack: onBack, onContinue: viewModel.handleContinue
         ) {
-            PearlTextField(label: "Your ID", text: Binding(get: { viewModel.handle }, set: { viewModel.handleChanged($0) }), prefix: "@") {
+            GlazeTextField(label: "Your ID", text: Binding(get: { viewModel.handle }, set: { viewModel.handleChanged($0) }), prefix: "@") {
                 switch viewModel.handleState {
-                case .checking: ProgressView().tint(Palette.fg2)
-                case .available: Image(systemName: "checkmark").foregroundStyle(Palette.fg)
+                case .checking: ProgressView().tint(Palette.ink2)
+                case .available: Image(systemName: "checkmark").foregroundStyle(Palette.ink)
                 default: EmptyView()
                 }
             }
@@ -216,12 +218,12 @@ struct HandleScreen: View {
             Group {
                 switch viewModel.handleState {
                 case .available:
-                    Text("Available").font(.pearlBody.weight(.medium)).foregroundStyle(Palette.fg)
+                    Label("Available", systemImage: "checkmark.circle.fill").textRole(.previewStrong).foregroundStyle(Palette.success)
                 case .invalid(let rule), .unchecked(let rule):
-                    Text(rule).font(.pearlBody).foregroundStyle(Palette.fg)
+                    Text(rule).textRole(.preview).foregroundStyle(Palette.ink)
                 case .taken(let suggestions):
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("@\(viewModel.handle) is taken. These are free:").font(.pearlBody).foregroundStyle(Palette.fg2)
+                        Text("@\(viewModel.handle) is taken. These are free:").textRole(.preview).foregroundStyle(Palette.ink2)
                         HStack(spacing: 8) {
                             ForEach(suggestions, id: \.self) { suggestion in
                                 SuggestionChip(text: "@\(suggestion)") { viewModel.handleChanged(suggestion) }
@@ -233,7 +235,7 @@ struct HandleScreen: View {
                 }
             }
             .padding(.top, 12)
-            Text("Letters, numbers, dots and underscores.").font(.pearlBody).foregroundStyle(Palette.fg2).padding(.top, 24)
+            Text("Letters, numbers, dots and underscores.").textRole(.preview).foregroundStyle(Palette.ink2).padding(.top, 24)
         }
     }
 }
@@ -256,7 +258,7 @@ struct LanguageScreen: View {
             buttonEnabled: viewModel.language != nil,
             saving: viewModel.saving, problem: viewModel.problem, onBack: onBack, onContinue: viewModel.languageContinue
         ) {
-            PearlTextField(label: "Search languages", text: $query, placeholder: "Search \(all.count) languages", compact: true, systemImage: "magnifyingglass")
+            GlazeTextField(label: "Search languages", text: $query, placeholder: "Search \(all.count) languages", compact: true, systemImage: "magnifyingglass")
             List {
                 if let phoneLanguage, query.isEmpty {
                     Section("From your phone") {
@@ -286,19 +288,19 @@ struct LanguageScreen: View {
         } label: {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(language.ownName).font(.pearlMessage.leading(.loose)).foregroundStyle(Palette.fg)
-                    if let detail { Text(detail).font(.pearlSmall).foregroundStyle(Palette.fg2) }
+                    Text(language.ownName).textRole(.body).foregroundStyle(Palette.ink)
+                    if let detail { Text(detail).textRole(.caption).foregroundStyle(Palette.ink2) }
                 }
                 Spacer()
                 if viewModel.language == language {
-                    Image(systemName: "checkmark").foregroundStyle(Palette.fg).accessibilityLabel("Selected")
+                    Image(systemName: "checkmark").foregroundStyle(Palette.ink).accessibilityLabel("Selected")
                 } else if detail == nil, language.localName != language.ownName {
-                    Text(language.localName).font(.pearlSmall).foregroundStyle(Palette.fg2)
+                    Text(language.localName).textRole(.caption).foregroundStyle(Palette.ink2)
                 }
             }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .listRowBackground(Palette.bgRaised)
+        .listRowBackground(Palette.surface)
     }
 }

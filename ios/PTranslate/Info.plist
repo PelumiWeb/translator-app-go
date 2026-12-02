@@ -34,12 +34,14 @@
 		<key>UIImageRespectsSafeAreaInsets</key>
 		<false/>
 	</dict>
-	<key>UIUserInterfaceStyle</key>
-	<string>Dark</string>
 	<key>UIAppFonts</key>
 	<array>
-		<string>IBMPlexSans-Regular.ttf</string>
-		<string>IBMPlexSans-Medium.ttf</string>
+		<string>FunnelDisplay-Medium.ttf</string>
+		<string>FunnelDisplay-Bold.ttf</string>
+		<string>FunnelSans-Regular.ttf</string>
+		<string>FunnelSans-Medium.ttf</string>
+		<string>FunnelSans-SemiBold.ttf</string>
+		<string>FunnelSans-Italic.ttf</string>
 	</array>
 	<key>NSAppTransportSecurity</key>
 	<dict>

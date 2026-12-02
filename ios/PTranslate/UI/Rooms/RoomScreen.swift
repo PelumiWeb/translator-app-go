@@ -1,7 +1,8 @@
 import AVFoundation
 import SwiftUI
 
-/// A conversation: the messages, newest at the bottom, and the composer: type, or record a voice note.
+/// A conversation: who it is with under the glaze slab, the messages, newest at the bottom, and the composer: type, or
+/// record a voice note in the glaze sheet.
 struct RoomScreen: View {
     @Bindable var viewModel: RoomViewModel
     let subscriptions: Subscriptions
@@ -15,9 +16,10 @@ struct RoomScreen: View {
     var body: some View {
         let other = viewModel.room?.other
         VStack(spacing: 0) {
+            slab(other).fixedSize(horizontal: false, vertical: true)
             ScrollViewReader { scroller in
                 ScrollView {
-                    LazyVStack(spacing: 14) {
+                    LazyVStack(spacing: 10) {
                         ForEach(Array(viewModel.messages.enumerated()), id: \.element.id) { index, message in
                             if startsDay(viewModel.messages, at: index) {
                                 DayHeading(date: message.createdAt)
@@ -26,7 +28,7 @@ struct RoomScreen: View {
                                 if message.mine {
                                     Spacer(minLength: 40)
                                     // Press and hold one of the user's own to copy it, or share it in their voice.
-                                    card(message).contextMenu {
+                                    card(message, other: other).contextMenu {
                                         copyButton(message)
                                         if viewModel.canShareVoice(message) {
                                             Button { viewModel.shareVoiceTapped(message, present: VoiceSharing.present) } label: {
@@ -36,13 +38,13 @@ struct RoomScreen: View {
                                     }
                                 } else {
                                     // Press and hold one of theirs to copy it, or report it.
-                                    card(message).contextMenu {
+                                    card(message, other: other).contextMenu {
                                         copyButton(message)
                                         Button { viewModel.reportTapped(message) } label: {
                                             Label(message.isText ? String(localized: "Report this message") : String(localized: "Report this voice note"), systemImage: "flag")
                                         }
                                     }
-                                    Spacer(minLength: 40)
+                                    Spacer(minLength: 24)
                                 }
                             }
                             .id(message.id)
@@ -59,14 +61,15 @@ struct RoomScreen: View {
                             .id(note.id)
                         }
                     }
-                    .padding(.horizontal, 12)
+                    .padding(.horizontal, 16)
                     .padding(.vertical, 16)
                 }
                 .scrollDismissesKeyboard(.interactively)
+                .defaultScrollAnchor(.bottom)
                 .overlay {
                     if !viewModel.loading && viewModel.messages.isEmpty && viewModel.pending.isEmpty {
                         Text(emptyText(other))
-                            .font(.pearlMessage).foregroundStyle(Palette.fg2)
+                            .textRole(.body).foregroundStyle(Palette.ink2)
                             .multilineTextAlignment(.center).padding(.horizontal, 40)
                     }
                 }
@@ -74,25 +77,21 @@ struct RoomScreen: View {
                     let last = viewModel.pending.last?.id ?? viewModel.messages.last?.id
                     if let last { withAnimation { scroller.scrollTo(last, anchor: .bottom) } }
                 }
-            }
-            composer(other: other)
-        }
-        .background(Palette.bg)
-        .overlay(alignment: .top) {
-            if !viewModel.connected {
-                Toast(text: "Connection lost. Reconnecting…").padding(.top, 8)
-            }
-        }
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                VStack(spacing: 0) {
-                    Text(other?.shownName ?? (viewModel.room == nil ? "" : String(localized: "Deleted account"))).font(.pearlTitle).foregroundStyle(Palette.fg)
-                    if let language = other?.lang {
-                        Text("hears \(language.ownName)").font(.pearlMeta).foregroundStyle(Palette.them)
+                .overlay(alignment: .top) {
+                    if !viewModel.connected {
+                        Toast(text: "Connection lost. Reconnecting…").padding(.top, 8)
                     }
                 }
-                .accessibilityElement(children: .combine)
             }
+            // Before the messages, which can scroll in what is left: large text makes the recording sheet tall.
+            composer(other: other).layoutPriority(1)
+        }
+        .background(Palette.ground)
+        // The slab begins under the navigation bar, in the same glaze, so the two read as one.
+        .toolbarBackground(Palette.glaze, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
+        .toolbarColorScheme(.dark, for: .navigationBar)
+        .toolbar {
             if let other {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
@@ -109,7 +108,7 @@ struct RoomScreen: View {
                             }
                         }
                     } label: {
-                        Image(systemName: "ellipsis.circle").foregroundStyle(Palette.fg)
+                        Image(systemName: "ellipsis").foregroundStyle(Palette.onGlaze)
                     }
                     .accessibilityLabel("More")
                 }
@@ -155,8 +154,28 @@ struct RoomScreen: View {
         }
     }
 
+    /// Who the conversation is with: their tile, their name, and the two languages.
+    private func slab(_ other: Profile?) -> some View {
+        HeaderSlab(bottom: 18) {
+            HStack(spacing: 14) {
+                if let other {
+                    AvatarTile(name: other.shownName, size: 56, style: .onSlab)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(verbatim: other.shownName).textRole(.name).lineLimit(2).minimumScaleFactor(0.7)
+                            .accessibilityAddTraits(.isHeader)
+                        if let theirs = other.lang, let mine = viewModel.myLanguage.map(Language.init) {
+                            LanguagePair(theirs: theirs, yours: mine)
+                        }
+                    }
+                } else if viewModel.room != nil {
+                    Text("Deleted account").textRole(.name).accessibilityAddTraits(.isHeader)
+                }
+            }
+        }
+    }
+
     @ViewBuilder
-    private func card(_ message: Message) -> some View {
+    private func card(_ message: Message, other: Profile?) -> some View {
         if message.isText && message.mine {
             MyTextCard(
                 message: message, playing: viewModel.playing == message.id, waiting: viewModel.waitingToHear.contains(message.id),
@@ -176,9 +195,9 @@ struct RoomScreen: View {
             )
         } else {
             TheirNoteCard(
-                message: message, myLanguage: viewModel.myLanguage, playing: viewModel.playing == message.id,
-                playingLength: viewModel.playingLength, fresh: viewModel.fresh.contains(message.id),
-                played: viewModel.played.contains(message.id), showOriginal: viewModel.originals.contains(message.id),
+                message: message, name: other?.shownName ?? String(localized: "Someone"), myLanguage: viewModel.myLanguage,
+                playing: viewModel.playing == message.id, playingLength: viewModel.playingLength,
+                fresh: viewModel.fresh.contains(message.id), showOriginal: viewModel.originals.contains(message.id),
                 onPlay: { viewModel.playTapped(message) }, onToggleOriginal: { viewModel.originalToggled(message) }
             )
         }
@@ -205,17 +224,20 @@ struct RoomScreen: View {
 
     @ViewBuilder
     private func composer(other: Profile?) -> some View {
-        VStack(spacing: 12) {
+        let notices = VStack(spacing: 12) {
             if let problem = viewModel.problem {
-                Notice(text: problem)
+                Notice(text: problem).frame(maxWidth: .infinity, alignment: .leading)
             }
             if let hint = viewModel.hint {
                 Hint(text: hint.words, systemImage: hint == .silent ? "ear" : "arrow.counterclockwise")
             }
-            switch viewModel.notes.phase {
-            case _ where other == nil && viewModel.room != nil:
-                EmptyView()
-            case _ where subscriptions.locked:
+        }
+        switch viewModel.notes.phase {
+        case _ where other == nil && viewModel.room != nil:
+            notices.padding(.horizontal, 16).padding(.bottom, 10)
+        case _ where subscriptions.locked:
+            VStack(spacing: 12) {
+                notices
                 // Before recording, not after: nothing is recorded that could not be sent.
                 Banner(
                     systemImage: "waveform",
@@ -224,7 +246,11 @@ struct RoomScreen: View {
                     action: "See the plan",
                     onAction: { paywall = true }
                 )
-            case _ where viewModel.youBlocked:
+            }
+            .padding(.horizontal, 16).padding(.vertical, 10)
+        case _ where viewModel.youBlocked:
+            VStack(spacing: 12) {
+                notices
                 Banner(
                     systemImage: "hand.raised",
                     title: "You blocked \(other?.shownName ?? String(localized: "Someone"))",
@@ -232,17 +258,22 @@ struct RoomScreen: View {
                     action: "Unblock",
                     onAction: viewModel.unblockTapped
                 )
-            case .recording, .paused:
-                RecordingComposer(
-                    notes: viewModel.notes, onPause: viewModel.pauseTapped, onResume: viewModel.resumeTapped,
-                    onStop: viewModel.stopTapped, onSend: viewModel.sendNoteTapped, onCancel: viewModel.cancelTapped
-                )
-            case .stopped:
-                ReviewComposer(
-                    audio: viewModel.notes.audio, playing: viewModel.reviewing, onPlay: viewModel.reviewPlayTapped,
-                    onDelete: viewModel.cancelTapped, onSend: viewModel.sendNoteTapped
-                )
-            case .idle:
+            }
+            .padding(.horizontal, 16).padding(.vertical, 10)
+        case .recording, .paused:
+            RecordingSheet(
+                notes: viewModel.notes, listener: other, onPause: viewModel.pauseTapped, onResume: viewModel.resumeTapped,
+                onStop: viewModel.stopTapped, onSend: viewModel.sendNoteTapped, onCancel: viewModel.cancelTapped,
+                onStartOver: startOver
+            )
+        case .stopped:
+            ReviewSheet(
+                audio: viewModel.notes.audio, playing: viewModel.reviewing, onPlay: viewModel.reviewPlayTapped,
+                onDelete: viewModel.cancelTapped, onSend: viewModel.sendNoteTapped, onStartOver: startOver
+            )
+        case .idle:
+            VStack(spacing: 12) {
+                notices
                 // Without the microphone the user can still write; the banner says how to record.
                 if viewModel.micDenied {
                     Banner(
@@ -255,14 +286,18 @@ struct RoomScreen: View {
                     }
                 }
                 TextComposer(
-                    draft: $viewModel.draft, showsMic: !viewModel.micDenied,
-                    onSend: viewModel.sendTextTapped, onMic: viewModel.micTapped
+                    draft: $viewModel.draft, other: other, myLanguage: viewModel.myLanguage.map(Language.init),
+                    showsMic: !viewModel.micDenied, onSend: viewModel.sendTextTapped, onMic: viewModel.micTapped
                 )
             }
+            .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 10)
         }
-        .padding(.horizontal, 16)
-        .padding(.bottom, 10)
-        .padding(.top, 6)
+    }
+
+    /// Throws the note away and records a new one at once.
+    private func startOver() {
+        viewModel.cancelTapped()
+        viewModel.micTapped()
     }
 }
 
@@ -272,9 +307,7 @@ private struct DayHeading: View {
 
     var body: some View {
         Text(dayHeading(date))
-            .font(.pearlMeta).foregroundStyle(Palette.fg2)
-            .padding(.horizontal, 12).padding(.vertical, 4)
-            .background(Palette.bgRaised, in: Capsule())
+            .textRole(.caption).foregroundStyle(Palette.ink2)
             .frame(maxWidth: .infinity)
             .padding(.top, 6)
             .accessibilityAddTraits(.isHeader)
@@ -293,34 +326,45 @@ private extension RoomViewModel.Hint {
     }
 }
 
-/// Typing a message, with the mic beside it; once there are words, the mic becomes send.
+/// Typing a message, with the record brick beside it; once there are words, the brick sends them.
 private struct TextComposer: View {
     @Binding var draft: String
+    let other: Profile?
+    let myLanguage: Language?
     let showsMic: Bool
     let onSend: () -> Void
     let onMic: () -> Void
 
     var body: some View {
         let canSend = !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        HStack(alignment: .bottom, spacing: 10) {
-            TextField("Message", text: $draft, axis: .vertical)
-                .font(.pearlMessage).foregroundStyle(Palette.fg)
+        HStack(alignment: .bottom, spacing: 12) {
+            TextField("Message", text: $draft, prompt: prompt.foregroundStyle(Palette.inkMuted), axis: .vertical)
+                .textRole(.body).foregroundStyle(Palette.ink)
+                .tint(Palette.glaze)
                 .lineLimit(1...6)
                 .textInputAutocapitalization(.sentences)
-                .padding(.horizontal, 18).padding(.vertical, 14)
+                .padding(.horizontal, 16).padding(.vertical, 14)
                 .frame(minHeight: 52)
-                .background(Palette.bgRaised, in: RoundedRectangle(cornerRadius: 26))
+                .background(Palette.field, in: RoundedRectangle(cornerRadius: 14))
+                .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Palette.line, lineWidth: 1.5))
             if canSend {
-                YouButton(systemImage: "arrow.up", label: "Send", action: onSend)
+                ComposerBrick(systemImage: "arrow.up", label: "Send", action: onSend)
             } else if showsMic {
-                YouButton(systemImage: "mic", label: "Record a voice note", action: onMic)
+                ComposerBrick(systemImage: "mic.fill", label: "Record a voice note", action: onMic)
             }
         }
     }
+
+    /// "Message Rosa in English": who reads it, and the language to write in.
+    private var prompt: Text {
+        guard let other, !other.displayName.isEmpty, let myLanguage else { return Text("Message") }
+        let first = other.displayName.split(separator: " ").first.map(String.init) ?? other.displayName
+        return Text("Message \(first) in \(myLanguage.localName)")
+    }
 }
 
-/// A round button in the colour that means "you".
-private struct YouButton: View {
+/// The composer's brick: glaze, with a gold glyph.
+private struct ComposerBrick: View {
     let systemImage: String
     let label: LocalizedStringKey
     let action: () -> Void
@@ -328,140 +372,219 @@ private struct YouButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: systemImage)
-                .font(.system(size: 20, weight: .medium))
-                .foregroundStyle(Palette.onYou)
-                .frame(width: 52, height: 52)
-                .background(Palette.you, in: Circle())
+                .font(.system(size: 24, weight: .semibold))
+                .foregroundStyle(Palette.gold)
+                .frame(width: 58, height: 58)
+                .background(Palette.glaze, in: RoundedRectangle(cornerRadius: 16))
+                .shadow(color: Palette.onGold.opacity(0.35), radius: 8, y: 6)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)
     }
 }
 
-/// Recording, or paused: the live dots and the time, with the 30-second limit; then cancel, pause or resume, stop (to
-/// listen before sending), and send.
-private struct RecordingComposer: View {
+/// The glaze sheet a note is recorded in: listening, the time against the 30 seconds, a brick for each second, the
+/// microphone's level, pause and stop; then cancel, send, and start over.
+private struct RecordingSheet: View {
     let notes: NoteRecorder
+    let listener: Profile?
     let onPause: () -> Void
     let onResume: () -> Void
     let onStop: () -> Void
     let onSend: () -> Void
     let onCancel: () -> Void
+    let onStartOver: () -> Void
 
     var body: some View {
         let paused = notes.phase == .paused
-        VStack(spacing: 14) {
-            TimelineView(.animation(minimumInterval: 0.1, paused: paused)) { context in
+        GlazeSheet {
+            if let listener, let language = listener.lang {
+                Text("\(listener.shownName) will hear it in \(language.localName), in your voice.")
+                    .textRole(.caption).foregroundStyle(Palette.onGlaze2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            TimelineView(.animation(minimumInterval: 0.05, paused: paused)) { _ in
                 let elapsed = notes.elapsed
                 let left = max(RoomViewModel.maxNote - elapsed, .zero)
-                let time = elapsed >= RoomViewModel.countdownFrom ? String(localized: "\(Int((left / .seconds(1)).rounded(.up))) s left") : clock(elapsed)
-                // The dots move while recording and rest while paused. They do not yet follow the microphone's level.
-                let phase = context.date.timeIntervalSinceReferenceDate * 4.5
-                HStack(spacing: 12) {
-                    DotWaveform(
-                        levels: (0..<16).map { paused ? 0.3 : Float(0.3 + 0.7 * (sin(phase + Double($0) * 0.9) + 1) / 2) },
-                        color: Palette.fg.opacity(paused ? 0.4 : 1)
-                    )
-                    (paused ? Text("Paused · \(time)") : Text(verbatim: time)).font(.pearlMeta).monospacedDigit().foregroundStyle(Palette.fg)
+                let time = VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 8) {
+                        LiveDot(live: !paused)
+                        (paused ? Text("Paused") : Text("Listening")).textRole(.previewStrong).fixedSize()
+                    }
+                    Text(verbatim: clock(elapsed)).textRole(.timer).fixedSize()
                 }
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel(paused ? Text("Paused, \(time)") : Text("Recording, \(time)"))
-            }
-            HStack(alignment: .bottom) {
-                ComposerControl(systemImage: "xmark", label: "Cancel", action: onCancel)
-                Spacer()
-                if paused {
-                    ComposerControl(systemImage: "mic", label: "Resume", action: onResume)
-                } else {
-                    ComposerControl(systemImage: "pause.fill", label: "Pause", action: onPause)
+                .accessibilityLabel(paused ? Text("Paused, \(clock(elapsed))") : Text("Recording, \(clock(elapsed))"))
+                let controls = VStack(alignment: .trailing, spacing: 10) {
+                    HStack(spacing: 8) {
+                        if paused {
+                            SlabButton(systemImage: "mic.fill", label: "Resume", action: onResume)
+                        } else {
+                            SlabButton(systemImage: "pause.fill", label: "Pause", action: onPause)
+                        }
+                        SlabButton(systemImage: "stop.fill", label: "Stop", action: onStop)
+                    }
+                    (elapsed >= RoomViewModel.countdownFrom
+                        ? Text("\(Int((left / .seconds(1)).rounded(.up))) s left")
+                        : Text("\(Int(RoomViewModel.maxNote / .seconds(1))) seconds max"))
+                        .textRole(.preview).foregroundStyle(Palette.onGlaze2).fixedSize()
                 }
-                Spacer()
-                ComposerControl(systemImage: "stop.fill", label: "Stop", action: onStop)
-                Spacer()
-                SendControl(action: onSend)
+                VStack(alignment: .leading, spacing: 18) {
+                    // Side by side, or the controls under the time when large text leaves no room.
+                    ViewThatFits(in: .horizontal) {
+                        HStack(alignment: .bottom, spacing: 12) {
+                            time
+                            Spacer(minLength: 0)
+                            controls
+                        }
+                        VStack(alignment: .leading, spacing: 12) {
+                            time
+                            controls
+                        }
+                    }
+                    SecondBricks(elapsed: elapsed, limit: Int(RoomViewModel.maxNote / .seconds(1)))
+                    LevelBricks(level: paused ? 0 : notes.level)
+                }
             }
+            SheetActions(leading: "Cancel", onLeading: onCancel, onSend: onSend, onStartOver: onStartOver)
         }
     }
 }
 
-/// A stopped note, to listen to before sending: play, its dots and length; then delete or send.
-private struct ReviewComposer: View {
+/// A stopped note, to listen to before sending: play, its bricks and length; then delete, send, or start over.
+private struct ReviewSheet: View {
     let audio: PCMAudio?
     let playing: Bool
     let onPlay: () -> Void
     let onDelete: () -> Void
     let onSend: () -> Void
+    let onStartOver: () -> Void
+
+    @State private var started: Date?
 
     var body: some View {
-        VStack(spacing: 14) {
+        let length = audio?.duration ?? .zero
+        GlazeSheet {
             HStack(spacing: 12) {
                 Button(action: onPlay) {
                     Image(systemName: playing ? "pause.fill" : "play.fill")
-                        .font(.system(size: 15)).foregroundStyle(Palette.onYou)
+                        .font(.system(size: 17)).foregroundStyle(Palette.onGold)
                         .frame(width: 44, height: 44)
-                        .background(Palette.you, in: Circle())
+                        .background(Palette.gold, in: RoundedRectangle(cornerRadius: 11))
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(playing ? Text("Stop") : Text("Listen to your note"))
-                DotWaveform(levels: audio?.levels(22) ?? Array(repeating: 0.3, count: 22), color: Palette.you)
-                Text(clock(audio?.duration ?? .zero)).font(.pearlMeta).monospacedDigit().foregroundStyle(Palette.fg2)
+                TimelineView(.animation(minimumInterval: 0.1, paused: !playing)) { context in
+                    let total = max(length / .seconds(1), 0.1)
+                    let played = started.map { min(context.date.timeIntervalSince($0) / total, 1) } ?? 0
+                    BrickWaveform(levels: audio?.levels(30) ?? [], played: played, idle: Palette.onGlaze.opacity(0.3))
+                }
+                Text(verbatim: clock(length)).textRole(.caption).monospacedDigit().foregroundStyle(Palette.onGlaze2)
             }
-            .padding(.horizontal, 12).padding(.vertical, 10)
-            .background(Palette.bgRaised, in: RoundedRectangle(cornerRadius: 12))
-            HStack(alignment: .bottom) {
-                ComposerControl(systemImage: "trash", label: "Delete", action: onDelete)
-                Spacer()
-                SendControl(action: onSend)
-            }
+            SheetActions(leading: "Delete", onLeading: onDelete, onSend: onSend, onStartOver: onStartOver)
+        }
+        .onChange(of: playing) { _, playing in started = playing ? .now : nil }
+    }
+}
+
+/// The glaze sheet at the bottom of a conversation, its top corners rounded, running under the home indicator.
+private struct GlazeSheet<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        let stack = VStack(alignment: .leading, spacing: 20) {
+            content
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 24)
+        .padding(.bottom, 8)
+        // Whole when it fits; with large text, scrolled within the screen.
+        ViewThatFits(in: .vertical) {
+            stack
+            ScrollView { stack }
+        }
+        .foregroundStyle(Palette.onGlaze)
+        .background {
+            UnevenRoundedRectangle(topLeadingRadius: 30, topTrailingRadius: 30)
+                .fill(Palette.glaze)
+                .ignoresSafeArea(edges: .bottom)
         }
     }
 }
 
-/// An outlined round control with its name under it.
-private struct ComposerControl: View {
-    let systemImage: String
-    let label: LocalizedStringKey
-    let action: () -> Void
+/// The sheet's last row: a way out on the left, the gold send brick in the middle, start over on the right.
+private struct SheetActions: View {
+    let leading: LocalizedStringKey
+    let onLeading: () -> Void
+    let onSend: () -> Void
+    let onStartOver: () -> Void
 
     var body: some View {
-        Button(action: action) {
-            VStack(spacing: 6) {
-                Image(systemName: systemImage)
-                    .font(.system(size: 18)).foregroundStyle(Palette.fg)
-                    .frame(width: 52, height: 52)
-                    .overlay(Circle().stroke(Palette.fg.opacity(0.28)))
-                Text(label).font(.pearlMeta).foregroundStyle(Palette.fg2)
+        // In a row as the design has it; with large text, send above the two words, or above each of them.
+        ViewThatFits(in: .horizontal) {
+            HStack {
+                way.frame(minWidth: 96, alignment: .leading)
+                Spacer(minLength: 8)
+                send
+                Spacer(minLength: 8)
+                startOver.frame(minWidth: 96, alignment: .trailing)
             }
-            .padding(4)
-            .contentShape(Rectangle())
+            VStack(spacing: 12) {
+                send
+                HStack {
+                    way
+                    Spacer(minLength: 16)
+                    startOver
+                }
+            }
+            VStack(spacing: 8) {
+                send
+                startOver
+                way
+            }
         }
+        .textRole(.bodyMedium)
+        .foregroundStyle(Palette.onGlaze)
         .buttonStyle(.plain)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(label)
-        .accessibilityAddTraits(.isButton)
     }
-}
 
-/// Send, the composer's main action: the circle that means "you", in its halo.
-private struct SendControl: View {
-    let action: () -> Void
+    private var way: some View {
+        Button(leading, action: onLeading).fixedSize().frame(minHeight: 44)
+    }
 
-    var body: some View {
-        Button(action: action) {
-            VStack(spacing: 6) {
-                Image(systemName: "arrow.up")
-                    .font(.system(size: 22, weight: .medium)).foregroundStyle(Palette.onYou)
-                    .frame(width: 56, height: 56)
-                    .background(Palette.you, in: Circle())
-                    .padding(8)
-                    .background(Palette.youHalo, in: Circle())
-                Text("Send").font(.pearlMeta).foregroundStyle(Palette.fg)
-            }
-            .padding(4)
+    private var startOver: some View {
+        Button("Start over", action: onStartOver).fixedSize().frame(minHeight: 44)
+    }
+
+    private var send: some View {
+        Button(action: onSend) {
+            Image(systemName: "arrow.up")
+                .font(.system(size: 32, weight: .semibold))
+                .foregroundStyle(Palette.onGold)
+                .frame(width: 84, height: 84)
+                .background(Palette.gold, in: RoundedRectangle(cornerRadius: 24))
+                .shadow(color: Palette.onGold.opacity(0.5), radius: 10, y: 8)
         }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .ignore)
         .accessibilityLabel("Send")
-        .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// The gold dot beside "Listening", pulsing while the microphone is on; still with Reduce Motion, or when paused.
+private struct LiveDot: View {
+    let live: Bool
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var dim = false
+
+    var body: some View {
+        Circle()
+            .fill(Palette.gold)
+            .frame(width: 10, height: 10)
+            .opacity(live ? (dim ? 0.35 : 1) : 0.5)
+            .onAppear {
+                guard !reduceMotion else { return }
+                withAnimation(.easeInOut(duration: 0.6).repeatForever(autoreverses: true)) { dim = true }
+            }
+            .accessibilityHidden(true)
     }
 }

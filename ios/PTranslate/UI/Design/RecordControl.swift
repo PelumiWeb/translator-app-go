@@ -1,26 +1,26 @@
 import SwiftUI
 
-/// What the big circle is doing. Each look comes from the design handoff.
+/// What the record brick is doing.
 enum RecordControlState: Equatable {
-    /// Waiting: a microphone, in a still halo.
+    /// Waiting: a microphone.
     case idle
 
-    /// Listening: a stop square, with rings spreading out.
+    /// Listening: a stop square.
     case recording
 
-    /// Writing down or translating: calm rings, a spinner in the circle.
+    /// Writing down or translating: a spinner.
     case working
 
-    /// Making the voice, 2 to 5 seconds: calm rings around a speaker.
+    /// Making the voice, 2 to 5 seconds: a speaker.
     case preparingVoice
 
-    /// The translation can be heard: a speaker, in a still halo. The sound is the feedback.
+    /// The translation can be heard: a speaker. The sound is the feedback.
     case speaking
 }
 
-/// The large record control of the design: a circle in the colour that means "you", inside an area where rings show
-/// that something is happening. The rings are a fixed loop for now; the design asks for them to follow the
-/// microphone's level later.
+/// The record brick: a rounded square that records, stops, and stops speech. On the ground it is glaze with a gold
+/// glyph; on a glaze surface, `gold` makes it gold with a dark glyph. It does not loop: what moves while recording is
+/// the level meter beside it, where there is one.
 struct RecordControl: View {
     let state: RecordControlState
     /// What a tap does now, for VoiceOver ("Start recording").
@@ -28,107 +28,45 @@ struct RecordControl: View {
     /// The state in words, for VoiceOver ("0:12").
     var value: String?
     var enabled = true
-    var area: CGFloat = 200
-    var circle: CGFloat = 96
+    var size: CGFloat = 84
+    var gold = false
     let action: () -> Void
 
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    private var animated: Bool {
-        !reduceMotion && state != .idle && state != .speaking
-    }
-
     var body: some View {
-        ZStack {
-            if animated {
-                Rings(period: state == .recording ? 2.4 : 3.2)
-            } else {
-                Halo(diameter: circle + (area - circle) * 0.45, breathing: reduceMotion && state != .idle)
-            }
-            Button(action: action) {
-                ZStack {
-                    Circle().fill(Palette.you)
-                    glyph
-                }
-                .frame(width: circle, height: circle)
-                .contentShape(Circle())
-            }
-            .buttonStyle(.plain)
-            .disabled(!enabled)
+        Button(action: action) {
+            glyph
+                .frame(width: size, height: size)
+                .background(gold ? Palette.gold : Palette.glaze, in: RoundedRectangle(cornerRadius: size * 0.28))
+                .shadow(color: Palette.onGold.opacity(gold ? 0 : 0.35), radius: 8, y: 6)
+                .contentShape(RoundedRectangle(cornerRadius: size * 0.28))
         }
-        .frame(width: area, height: area)
-        .accessibilityElement(children: .combine)
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+        .opacity(enabled ? 1 : 0.5)
         .accessibilityLabel(Text(label))
         .accessibilityValue(value ?? "")
-        .accessibilityAddTraits(.isButton)
     }
+
+    private var tint: Color { gold ? Palette.onGold : Palette.gold }
 
     @ViewBuilder
     private var glyph: some View {
         switch state {
         case .idle:
-            Image(systemName: "mic")
-                .font(.system(size: 28, weight: .regular))
-                .foregroundStyle(Palette.onYou)
+            Image(systemName: "mic.fill")
+                .font(.system(size: size * 0.36, weight: .medium))
+                .foregroundStyle(tint)
         case .recording:
             RoundedRectangle(cornerRadius: 4)
-                .fill(Palette.onYou)
-                .frame(width: 22, height: 22)
+                .fill(tint)
+                .frame(width: size * 0.27, height: size * 0.27)
         case .working:
             ProgressView()
-                .tint(Palette.onYou)
+                .tint(tint)
         case .preparingVoice, .speaking:
-            Image(systemName: "speaker.wave.2")
-                .font(.system(size: 26, weight: .regular))
-                .foregroundStyle(Palette.onYou)
-        }
-    }
-}
-
-/// Three filled rings that grow and fade, one after another, eased as the design specifies.
-private struct Rings: View {
-    let period: Double
-
-    private let curve = UnitCurve.bezier(
-        startControlPoint: UnitPoint(x: 0.22, y: 0.61),
-        endControlPoint: UnitPoint(x: 0.36, y: 1)
-    )
-
-    var body: some View {
-        TimelineView(.animation) { context in
-            Canvas { canvas, size in
-                let time = context.date.timeIntervalSinceReferenceDate
-                for ring in 0..<3 {
-                    let phase = (time / period + Double(ring) / 3).truncatingRemainder(dividingBy: 1)
-                    let progress = curve.value(at: phase)
-                    let diameter = size.width * (0.48 + 0.52 * progress)
-                    var layer = canvas
-                    layer.opacity = 0.9 * (1 - progress)
-                    layer.fill(
-                        Path(ellipseIn: CGRect(
-                            x: (size.width - diameter) / 2, y: (size.height - diameter) / 2,
-                            width: diameter, height: diameter
-                        )),
-                        with: .color(Palette.youRing)
-                    )
-                }
-            }
-        }
-    }
-}
-
-/// A still halo; with Reduce Motion on, it fades slowly in and out in place of the rings.
-private struct Halo: View {
-    let diameter: CGFloat
-    let breathing: Bool
-
-    var body: some View {
-        TimelineView(.animation(paused: !breathing)) { context in
-            let wave = breathing ? (sin(context.date.timeIntervalSinceReferenceDate * 2 * .pi / 3.2) + 1) / 2 : 1
-            Circle()
-                .fill(Palette.youHalo)
-                .opacity(0.5 + 0.5 * wave)
-                .frame(width: diameter, height: diameter)
+            Image(systemName: "speaker.wave.2.fill")
+                .font(.system(size: size * 0.32, weight: .medium))
+                .foregroundStyle(tint)
         }
     }
 }

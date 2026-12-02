@@ -295,7 +295,9 @@ milestone 22, which shows the English passage to everyone.
 
 The app has three screens, the interpreter, settings and recording the voice,
 and no navigation library: `AppRoot` shows one of them from a state value. They
-follow the Pearl design (`docs/design/pearl`, ADR 0019).
+follow the Pearl design (`docs/design/pearl`, ADR 0019). The iPhone moved to
+Glaze on 2026-12-02 (`docs/design/glaze`, ADR 0036); Android follows in
+milestone 22.
 
 ## 3. iOS
 
@@ -456,8 +458,8 @@ the user's own voice: the interpreter's last translation spoken in it
 (`SpokenClip`, handed over by `RemoteSpeechSynthesizer`) and the voice of
 messages they sent (`Message.ownVoice`). The view model makes an M4A file
 (AAC, `PCMAudio.m4aFile`) first, and `VoiceSharing` hands the finished file
-to the share sheet: WhatsApp refuses an item the sheet only promises to make
-later. Other
+to the share sheet. The file is resampled to 48 kHz at 64 kbps, as Voice
+Memos writes: WhatsApp refused the 16 kHz the speech arrives as. Other
 people's voices are never offered: the voice step promises each person's
 voice is used only to speak their own words.
 
@@ -1035,6 +1037,7 @@ Written in the milestone where the decision is implemented.
 | 0033 | The language barrier as the theme (written) | 18 |
 | 0034 | Paid from the start: subscriptions with a free trial, checked by our server (written) | 21 |
 | 0035 | Block, report, and acting on reports (written) | 16 |
+| 0036 | The Glaze design on the iPhone (written) | 18 |
 
 ## 8. Known limits
 

@@ -53,32 +53,32 @@ struct BlockedScreen: View {
                 ForEach(viewModel.people) { person in
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(person.profile.shownName).font(.pearlMessageStrong).foregroundStyle(Palette.fg)
+                            Text(person.profile.shownName).textRole(.bodyStrong).foregroundStyle(Palette.ink)
                             if !person.profile.handle.isEmpty {
-                                Text("@\(person.profile.handle)").font(.pearlMeta).foregroundStyle(Palette.fg2)
+                                Text("@\(person.profile.handle)").textRole(.micro).foregroundStyle(Palette.ink2)
                             }
                         }
                         Spacer()
                         Button("Unblock") { Task { await viewModel.unblock(person) } }
                             .buttonStyle(.bordered)
-                            .tint(Palette.you)
+                            .tint(Palette.glaze)
                     }
                 }
             } footer: {
                 Text("Neither of you can send messages to the other until you unblock them. They aren't told.")
-                    .font(.pearlMeta).foregroundStyle(Palette.fg2)
+                    .textRole(.micro).foregroundStyle(Palette.ink2)
             }
-            .listRowBackground(Palette.bgRaised)
+            .listRowBackground(Palette.surface)
         }
         .overlay {
             if !viewModel.loading && viewModel.people.isEmpty && viewModel.problem == nil {
-                Text("You haven't blocked anyone.").font(.pearlMessage).foregroundStyle(Palette.fg2)
+                Text("You haven't blocked anyone.").textRole(.body).foregroundStyle(Palette.ink2)
             }
         }
-        .font(.pearlLead)
-        .foregroundStyle(Palette.fg)
+        .textRole(.body)
+        .foregroundStyle(Palette.ink)
         .scrollContentBackground(.hidden)
-        .background(Palette.bg)
+        .background(Palette.ground)
         .navigationTitle("Blocked people")
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.load() }

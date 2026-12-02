@@ -76,8 +76,10 @@ final class RoomsViewModel {
         let handle = Handles.normalise(input)
         lookupTask?.cancel()
         lookupHandle = handle
-        guard Handles.problem(with: handle) == nil else {
-            lookup = .idle
+        if let problem = Handles.problem(with: handle) {
+            // An ID still too short is being typed. Anything else that cannot be an ID, such as an email address,
+            // says why at once, rather than finding no one in silence.
+            lookup = handle.count < Handles.min && handle.allSatisfy(Handles.allowed.contains) ? .idle : .notFound(problem)
             return
         }
         lookup = .searching
