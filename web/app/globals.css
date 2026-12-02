@@ -1,39 +1,34 @@
-/* Pearl, dark: the tokens of docs/design/pearl/README.md. Light is only
-   proposed there, so the site is dark whatever the visitor's setting. */
+/* Glaze (docs/design/glaze/README.md, "The website"): cobalt glaze, gold
+   and white, after the glazed brick of the plain of Shinar. The site is
+   light only: the iPhone's light tokens, plus the few the site adds.
+   Components use these, never a hex. lib/glaze.ts has the same values for
+   the link preview picture; change both. */
 :root {
-  --bg: #0e2426;
-  --bg-raised: #173539;
-  --bg-deep: #071416;
-  --fg: #f3eee4;
-  --fg2: rgba(243, 238, 228, 0.64);
-  --fg3: rgba(243, 238, 228, 0.44);
-  --fg4: rgba(243, 238, 228, 0.32);
-  --you: #f3eee4;
-  --on-you: #0e2426;
-  --you-halo: rgba(243, 238, 228, 0.12);
-  --you-ring: rgba(243, 238, 228, 0.28);
-  --them: #7fd1c1;
-  --on-them: #0e2426;
-  --them-ring: rgba(127, 209, 193, 0.28);
-  --line: rgba(243, 238, 228, 0.08);
-  --outline: rgba(243, 238, 228, 0.28);
+  --glaze: #1a4bb0;
+  --ink: #0d2a6b;
+  --ink2: #4a5878;
+  --ink-muted: #5a6989;
+  --ground: #ffffff;
+  --surface: #eef2fa;
+  --surface-strong: #dce5f6;
+  --line: #ccd6ea;
+  --line-soft: #dce3f0;
+  --gold: #f2b23a;
+  --gold-text: #3e2f05;
+  --gold-label: #5c4508;
+  --brick-idle: #c3cfe6;
+  --lens: #fce7b5;
+  --danger: #b23015;
+  /* The colour of shadows: a deep glaze. */
+  --shade: #05143c;
+
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-
-  --gutter: 20px;
-  --max: 1120px;
-  --header: 68px;
-  color-scheme: dark;
-}
-
-/* Links to a section land below the header, which stays at the top. */
-html {
-  scroll-padding-top: calc(var(--header) + 8px);
-}
-
-@media (min-width: 900px) {
-  :root {
-    --gutter: 32px;
-  }
+  --max: 1280px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --section-y: clamp(80px, 10vw, 140px);
+  /* The focus ring: ink on white and gold, white on glaze. */
+  --focus: var(--ink);
+  color-scheme: light;
 }
 
 *,
@@ -49,10 +44,11 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-plex), system-ui, sans-serif;
-  font-size: 16px;
+  min-width: 320px;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 18px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -64,7 +60,8 @@ h3,
 p,
 ol,
 ul,
-figure {
+figure,
+fieldset {
   margin: 0;
 }
 
@@ -84,27 +81,37 @@ h3 {
 button {
   font: inherit;
   color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
 }
 
 :focus-visible {
-  outline: 2px solid var(--fg);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
-/* Section titles and the paragraph under them. */
-.title-2 {
-  font-size: clamp(28px, 4vw, 44px);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+/* Every section's content sits between the same two edges. */
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
-.lede {
-  max-width: 36em;
-  margin-top: 16px;
-  font-size: 17px;
-  line-height: 1.55;
-  color: var(--fg2);
+/* Type: Funnel Display for titles and spoken lines, Funnel Sans for the rest. */
+.display {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+}
+
+.title-2 {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: clamp(38px, 4.6vw, 66px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 
 .visually-hidden {
@@ -119,17 +126,18 @@ button {
   border: 0;
 }
 
-/* The scroll reveal (components/Reveals.tsx): the wordmark's entrance, rising
-   8 as it fades in. Only once Reveals has run, and never under Reduce Motion,
-   since Reveals does not run then. */
-.reveals [data-reveal] {
-  transition:
-    opacity 0.6s var(--ease),
-    transform 0.6s var(--ease);
-  transition-delay: calc(var(--i, 0) * 90ms);
+/* A loop that ends waits until it is in view (components/SeenGate.tsx). */
+[data-gate]:not([data-seen]) * {
+  animation-play-state: paused;
 }
 
-.reveals [data-reveal]:not([data-shown]) {
-  opacity: 0;
-  transform: translateY(8px);
+/* Reduce Motion: nothing moves. The hero shows its finished card and the
+   walkthrough rests on its last step (their components see to that). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

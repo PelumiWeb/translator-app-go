@@ -19,10 +19,10 @@ export default function Terms() {
 
       <h2>Who can use it</h2>
       <p>
-        You must be {MINIMUM_AGE} or over. Your account is yours alone: don&apos;t share it, or use someone else&apos;s.
+        You must be {MINIMUM_AGE} or over. Your account is yours alone: don&rsquo;t share it, or use someone else&rsquo;s.
       </p>
 
-      <h2>It&apos;s a test</h2>
+      <h2>It&rsquo;s a test</h2>
       <p>
         {APP_NAME} is being tested, and is free while we test. Things will change, break or stop working, and messages
         can be lost. Each person can send 10 minutes of voice notes and 100 text messages in any 24 hours, and
@@ -34,27 +34,27 @@ export default function Terms() {
       <p>
         On the App Store, sending voice notes and messages, and using the interpreter, needs a subscription, after a
         free week. The free week includes 10 minutes of voice notes and 50 messages. Reading and hearing what
-        you&apos;re sent is always free.
+        you&rsquo;re sent is always free.
       </p>
       <p>
-        The subscription is bought from Apple, at the price the app shows before you start, in your country&apos;s
+        The subscription is bought from Apple, at the price the app shows before you start, in your country&rsquo;s
         currency. It renews every month, and Apple charges your Apple account, until you cancel it in your
-        iPhone&apos;s settings, under your name, then Subscriptions. Cancel at least 24 hours before it renews to stop
-        the next charge; you keep what you&apos;ve paid for until then. Cancel during the free week and you pay
-        nothing. Refunds are asked for from Apple. Deleting your {APP_NAME} account doesn&apos;t cancel the
+        iPhone&rsquo;s settings, under your name, then Subscriptions. Cancel at least 24 hours before it renews to stop
+        the next charge; you keep what you&rsquo;ve paid for until then. Cancel during the free week and you pay
+        nothing. Refunds are asked for from Apple. Deleting your {APP_NAME} account doesn&rsquo;t cancel the
         subscription.
       </p>
 
       <h2>Only your own voice</h2>
       <p>
         Record only your own voice, reading the passage the app gives you. Never record someone else or play a recording
-        of them, and never use {APP_NAME} to make anyone believe someone said something they didn&apos;t. Each
-        person&apos;s voice is made only from the recording they gave, with their agreement, and only to speak their own
+        of them, and never use {APP_NAME} to make anyone believe someone said something they didn&rsquo;t. Each
+        person&rsquo;s voice is made only from the recording they gave, with their agreement, and only to speak their own
         words.
       </p>
 
       <h2>How to treat people</h2>
-      <p>We have no tolerance for abuse or objectionable content. Don&apos;t use {APP_NAME} to:</p>
+      <p>We have no tolerance for abuse or objectionable content. Don&rsquo;t use {APP_NAME} to:</p>
       <ul>
         <li>harass, threaten, bully or frighten anyone</li>
         <li>send hateful, violent or sexual content</li>
@@ -74,14 +74,14 @@ export default function Terms() {
       <h2>What you say</h2>
       <p>
         What you say and write stays yours. You let us keep it, write it down, translate it and speak it in your voice,
-        only to carry it to the people in your rooms, as the privacy page describes. You&apos;re responsible for what you
+        only to carry it to the people in your rooms, as the privacy page describes. You&rsquo;re responsible for what you
         send.
       </p>
 
       <h2>Translations can be wrong</h2>
       <p>
-        {APP_NAME}&apos;s translations and voices are made by machines. They can be wrong, miss words, or change what you
-        meant. Don&apos;t rely on {APP_NAME} where a mistake could hurt someone: for medical, legal or safety matters, or
+        {APP_NAME}&rsquo;s translations and voices are made by machines. They can be wrong, miss words, or change what you
+        meant. Don&rsquo;t rely on {APP_NAME} where a mistake could hurt someone: for medical, legal or safety matters, or
         in an emergency.
       </p>
 
@@ -100,7 +100,7 @@ export default function Terms() {
 
       <h2>Apple and Google</h2>
       <p>
-        On iPhone, Apple&apos;s standard licence agreement for apps, and Apple&apos;s terms for TestFlight, also apply.
+        On iPhone, Apple&rsquo;s standard licence agreement for apps, and Apple&rsquo;s terms for TestFlight, also apply.
         Apple and Google are not responsible for {APP_NAME}, or for supporting it.
       </p>
 
@@ -111,8 +111,8 @@ export default function Terms() {
 
       <h2>Changes</h2>
       <p>
-        When these terms change, the date at the top changes too. If a change matters, we&apos;ll say so here and in a
-        new version&apos;s notes before it takes effect. Using {APP_NAME} after that means you agree to the new terms.
+        When these terms change, the date at the top changes too. If a change matters, we&rsquo;ll say so here and in a
+        new version&rsquo;s notes before it takes effect. Using {APP_NAME} after that means you agree to the new terms.
       </p>
     </TextPage>
   );

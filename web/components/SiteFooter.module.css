@@ -1,35 +1,54 @@
 .footer {
+  --focus: var(--ground);
+  background: var(--ink);
+  color: var(--surface-strong);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 48px;
+  padding-bottom: 56px;
+}
+
+.about {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  max-width: var(--max);
-  margin-inline: auto;
-  padding: 32px var(--gutter) 48px;
-  border-top: 1px solid var(--line);
+  gap: 14px;
+  max-width: 52ch;
+}
+
+.lockup {
+  color: var(--ground);
+}
+
+.story {
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  gap: 4px 24px;
 }
 
-/* Links at 44 points tall, so a thumb finds them. */
-.links a {
-  display: inline-flex;
+.link {
+  display: flex;
   align-items: center;
   min-height: 44px;
   font-size: 15px;
-  color: var(--fg2);
+  font-weight: 500;
   text-decoration: none;
 }
 
-.links a:hover {
-  color: var(--fg);
-  text-decoration: underline;
-}
-
-.story {
-  font-size: 13px;
-  color: var(--fg2);
+@media (hover: hover) {
+  .link:hover {
+    color: var(--ground);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
 }

@@ -1,76 +1,42 @@
-/* Hero: the promise at the welcome screen's 34/500 on a phone, larger on a
-   wide screen; the loop below it, or beside it. */
-
+/* The hero: the bottom of the header's glaze slab, rounded 48. The text
+   beside the crossing, or above it once they no longer fit. */
 .hero {
+  --focus: var(--ground);
+  border-radius: 0 0 48px 48px;
+  background: var(--glaze);
+  color: var(--ground);
+}
+
+.heroInner {
   display: flex;
-  flex-direction: column;
-  gap: 48px;
-  max-width: var(--max);
-  margin-inline: auto;
-  padding: 32px var(--gutter) 64px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px;
+  padding-top: clamp(32px, 5vw, 72px);
+  padding-bottom: clamp(56px, 8vw, 112px);
 }
 
 .heroText {
   display: flex;
+  flex: 1 1 520px;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
+  gap: 28px;
+  min-width: 0;
 }
 
 .promise {
-  max-width: 14em;
-  font-size: clamp(34px, 5.4vw, 64px);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(46px, 5.4vw, 78px);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
 }
 
-.promiseLine {
-  max-width: 28em;
-  font-size: 17px;
-  line-height: 1.5;
-  color: var(--fg2);
-}
-
-/* The promise is written down as the page opens, word by word, the way the
-   app writes down what someone says: each word arrives dim, then firms up
-   (Pearl's "words arriving"). The rest of the hero follows, each part rising
-   8 as it fades in: the wordmark's entrance. */
-.word {
-  animation: arrive 0.8s var(--ease) both;
-  animation-delay: calc(var(--w) * 60ms);
-}
-
-@keyframes arrive {
-  0% {
-    opacity: 0;
-  }
-  25%,
-  60% {
-    opacity: 0.44;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-.heroText > :not(:first-child) {
-  animation: rise 0.7s var(--ease) both;
-}
-
-.heroText > :nth-child(2) {
-  animation-delay: 0.35s;
-}
-
-.heroText > :nth-child(n + 3) {
-  animation-delay: 0.45s;
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
+.lead {
+  max-width: 32ch;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.45;
+  color: var(--surface-strong);
 }
 
 .actions {
@@ -79,252 +45,186 @@
   gap: 12px;
 }
 
-.heroNote {
-  font-size: 14px;
-  color: var(--fg2);
+.note {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--surface-strong);
 }
 
-.heroVisual {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  padding-block: 24px;
+.enter {
+  animation: rise 0.9s var(--ease) var(--delay, 0ms) both;
 }
 
-/* Behind the loop, larger than on the Welcome screen, and quieter. */
-.halo {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) scale(1.5);
-  opacity: 0.7;
-  pointer-events: none;
-}
-
-.heroVisual > :last-child {
-  position: relative;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .word,
-  .heroText > * {
-    animation: none;
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
   }
 }
 
-@media (min-width: 900px) {
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 64px;
-    min-height: min(78vh, 720px);
-    padding-block: 48px 96px;
-  }
-
-  .promiseLine {
-    font-size: 20px;
-  }
-
-  .halo {
-    transform: translate(-50%, -50%) scale(2.1);
-  }
-}
-
-/* Your voice: three plain blocks, as on the consent screen. */
-
+/* Your voice stays yours: a gold slab, inset from the window, its text on
+   the same edges as every other section. */
 .voice {
-  max-width: var(--max);
-  margin-inline: auto;
-  padding: 64px var(--gutter);
+  --inset: clamp(8px, 1.5vw, 20px);
+  padding-inline: var(--inset);
+}
+
+.voiceSlab {
+  padding-block: clamp(72px, 9vw, 128px);
+  border-radius: 48px;
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.voiceInner {
+  max-width: calc(var(--max) - 2 * var(--inset));
+  padding-inline: calc(var(--gutter) - var(--inset));
+}
+
+.statement {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(44px, 7vw, 104px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.voiceLead {
+  max-width: 52ch;
+  margin: 28px 0 56px;
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.5;
+  color: var(--gold-text);
 }
 
 .blocks {
   display: grid;
-  gap: 24px;
-  margin-top: 32px;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 36px;
 }
 
 .block {
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.blockBrick {
+  width: 44px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--ink);
 }
 
 .blockTitle {
-  font-size: 16px;
-  font-weight: 500;
+  font-family: var(--font-display), sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .blockText {
-  margin-top: 4px;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.5;
-  color: var(--fg2);
+  color: var(--gold-text);
 }
 
 .noVoice {
-  max-width: 40em;
-  margin-top: 32px;
-  font-size: 16px;
-  color: var(--fg2);
+  max-width: 60ch;
+  margin-top: 56px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
-@media (min-width: 900px) {
-  .voice {
-    padding-block: 96px;
-  }
-
-  .blocks {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px;
-  }
-}
-
-/* Questions: the title, then the list, beside it on a wide screen. */
-
+/* Questions: the title beside the list, or above it. */
 .faq {
-  max-width: var(--max);
-  margin-inline: auto;
-  padding: 64px var(--gutter);
+  padding-block: var(--section-y);
 }
 
-@media (min-width: 900px) {
-  .faq {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    align-items: start;
-    gap: 64px;
-    padding-block: 96px;
-  }
-
-  .faq > :global(.title-2) {
-    position: sticky;
-    top: calc(var(--header) + 32px);
-  }
-
-  .faq > ul {
-    margin-top: 0;
-  }
-}
-
-/* Closing: the two voices, how joining goes, and the form, on the deepest
-   layer so the page ends somewhere. */
-
-.closing {
+.faqInner {
   display: flex;
+  flex-wrap: wrap;
+  gap: 32px 64px;
+}
+
+.faqTitle {
+  flex: 1 1 280px;
+}
+
+.faqList {
+  flex: 2 1 560px;
+  min-width: 0;
+}
+
+/* Try it first: a glaze slab, its top rounded 48, down to the footer. */
+.join {
+  --focus: var(--ground);
+  padding-block: clamp(80px, 10vw, 128px);
+  border-radius: 48px 48px 0 0;
+  background: var(--glaze);
+  color: var(--ground);
+}
+
+.joinInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 48px 72px;
+}
+
+.joinText {
+  display: flex;
+  flex: 1 1 480px;
   flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  padding: 64px var(--gutter) 96px;
-  background: var(--bg-deep);
-  text-align: center;
+  gap: 28px;
+  min-width: 0;
+}
+
+.joinTitle {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(44px, 6vw, 88px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.joinLine {
+  max-width: 46ch;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--surface-strong);
 }
 
 .steps {
-  display: grid;
-  gap: 12px;
-  width: min(100%, 480px);
-  margin-top: 8px;
-  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .stepItem {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   gap: 14px;
-  font-size: 16px;
-  line-height: 1.5;
 }
 
-/* Each step's number in a small raised circle, tabular like every number
-   in Pearl. */
 .stepNumber {
+  display: flex;
   flex: none;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--bg-raised);
-  font-size: 13px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  transform: translateY(-1px);
-}
-
-@media (min-width: 900px) {
-  .closing {
-    padding-block: 96px 120px;
-  }
-
-  .steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-    width: min(100%, 880px);
-  }
-
-  .stepItem {
-    flex-direction: column;
-    gap: 12px;
-  }
-}
-
-.closingTitle {
-  max-width: 14em;
-}
-
-.closingLine {
-  margin-top: 0;
-}
-
-/* The way down to the waitlist: Pearl's primary button. */
-.cta {
-  display: inline-flex;
   align-items: center;
-  height: 52px;
-  padding-inline: 28px;
-  border-radius: 999px;
-  background: var(--you);
-  color: var(--on-you);
-  font-size: 16px;
-  font-weight: 500;
-  text-decoration: none;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--font-display), sans-serif;
+  font-size: 17px;
+  font-weight: 700;
 }
 
-/* Pearl's secondary button: the same size, a 1 px outline. */
-.secondary {
-  display: inline-flex;
-  align-items: center;
-  height: 52px;
-  padding-inline: 24px;
-  border: 1px solid var(--outline);
-  border-radius: 999px;
-  color: var(--fg);
-  font-size: 16px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: border-color 0.2s var(--ease);
+.stepText {
+  padding-top: 6px;
+  font-size: 18px;
+  line-height: 1.45;
 }
-
-.secondary:hover {
-  border-color: var(--fg2);
-}
-
-/* A press gives a little, as a finger expects. */
-@media (prefers-reduced-motion: no-preference) {
-  .cta {
-    transition: transform 0.15s var(--ease);
-  }
-
-  .secondary {
-    transition:
-      border-color 0.2s var(--ease),
-      transform 0.15s var(--ease);
-  }
-
-  .cta:active,
-  .secondary:active {
-    transform: scale(0.97);
-  }
-}
-

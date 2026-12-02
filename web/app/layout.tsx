@@ -1,16 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans } from "next/font/google";
+import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/MotionProvider";
+import { GLAZE } from "@/lib/glaze";
 import { APP_NAME, PROMISE, PROMISE_LINE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-// Downloaded at build time and served from the site itself, so visitors'
-// browsers never contact Google. latin-ext covers Yorùbá's and Hausa's letters.
-const plex = IBM_Plex_Sans({
-  weight: ["400", "500"],
+// Glaze's two families, as in the iPhone app. Downloaded at build time and
+// served from the site itself, so visitors' browsers never contact Google.
+// Each is one variable file per subset, covering every weight the site uses
+// (Display 500 and 700, Sans 400 to 600). latin-ext covers Hausa's letters;
+// Yorùbá's dotted ones fall back to the system font, as in the app.
+const display = Funnel_Display({
   subsets: ["latin", "latin-ext"],
   display: "swap",
-  variable: "--font-plex",
+  variable: "--font-display",
+});
+
+const sans = Funnel_Sans({
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  variable: "--font-sans",
 });
 
 // Drawn by app/og.png/route.tsx.
@@ -18,7 +27,7 @@ const OG_IMAGE = {
   url: "/og.png",
   width: 1200,
   height: 630,
-  alt: `${APP_NAME}: ${PROMISE} Rosa's voice note, said in Spanish, arrives in English, in her voice.`,
+  alt: `${APP_NAME}: ${PROMISE} Rosa’s voice note, said in Spanish, arrives in English, in her voice.`,
 };
 
 export const metadata: Metadata = {
@@ -39,13 +48,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0E2426",
-  colorScheme: "dark",
+  themeColor: GLAZE.glaze,
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={plex.variable}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body>
         <MotionProvider>{children}</MotionProvider>
       </body>

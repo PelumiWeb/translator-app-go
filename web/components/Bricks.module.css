@@ -1,0 +1,129 @@
+/* Columns that don't fit wrap to a second line, out of view, so a narrow
+   card never shows half a column. */
+.waveform {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: flex-end;
+  gap: 2px;
+  min-width: 0;
+  height: 34px;
+  overflow: hidden;
+}
+
+.column {
+  display: flex;
+  flex: none;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+
+.brick {
+  display: block;
+  width: 7px;
+  height: 5px;
+  border-radius: 1.5px;
+  background-color: var(--brick-idle);
+  transition: background-color 0.2s;
+}
+
+.brick[data-played="true"] {
+  background-color: var(--gold);
+}
+
+.small {
+  height: 28px;
+}
+
+.small .brick {
+  width: 6px;
+  height: 4px;
+  border-radius: 1px;
+}
+
+.wave .brick {
+  animation: wave 2.8s ease-in-out var(--d) 4;
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    background-color: var(--brick-idle);
+  }
+  50% {
+    background-color: var(--gold);
+  }
+}
+
+.progress {
+  display: flex;
+  flex: none;
+  gap: 3px;
+}
+
+.step {
+  width: 12px;
+  height: 7px;
+  border-radius: 2px;
+  background-color: var(--surface-strong);
+  transition: background-color 0.3s;
+}
+
+.onGlaze .step {
+  width: 11px;
+  height: 6px;
+  background-color: color-mix(in srgb, var(--ground) 30%, transparent);
+}
+
+.step[data-lit="true"] {
+  background-color: var(--gold);
+}
+
+.seconds {
+  display: flex;
+  gap: 2px;
+}
+
+.second {
+  flex: 1;
+  height: 8px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ground) 20%, transparent);
+}
+
+.second[data-lit="true"] {
+  background: var(--gold);
+}
+
+.levels {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  height: 42px;
+}
+
+.level {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  animation: level var(--pace) ease-in-out var(--start) infinite alternate;
+}
+
+.levelBrick {
+  display: block;
+  width: 8px;
+  height: 5px;
+  border-radius: 1.5px;
+  background: var(--gold);
+}
+
+@keyframes level {
+  from {
+    clip-path: inset(72% 0 0 0);
+  }
+  to {
+    clip-path: inset(4% 0 0 0);
+  }
+}

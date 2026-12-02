@@ -1,7 +1,5 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { APP_NAME } from "@/lib/site";
+import { ButtonLink } from "./Glaze";
 import { Lockup } from "./Lockup";
 import s from "./SiteHeader.module.css";
 
@@ -10,36 +8,28 @@ const LINKS = [
   { href: "/#faq", label: "Questions" },
 ];
 
-// The same header on every page, kept at the top, so the waitlist is one tap
-// away wherever someone is. A hairline appears under it once the page has
-// scrolled. `intro` plays the mark's intro, on the home page only.
-export function SiteHeader({ intro = false }: { intro?: boolean }) {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 8);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
-
+// The same header on every page, on glaze: the top of the slab that the
+// page's first part continues. Under 760 only the logo and Try it first.
+export function SiteHeader() {
   return (
-    <header className={s.header} data-scrolled={scrolled}>
-      <div className={s.inner}>
+    <header className={s.header}>
+      <div className={`container ${s.inner}`}>
         <a href="/" className={s.home} aria-label={`${APP_NAME}, home`}>
-          <Lockup intro={intro} />
+          <Lockup />
         </a>
         <nav aria-label="On this site" className={s.nav}>
           <ul className={s.links}>
             {LINKS.map((link) => (
               <li key={link.href}>
-                <a href={link.href}>{link.label}</a>
+                <a href={link.href} className={s.link}>
+                  {link.label}
+                </a>
               </li>
             ))}
           </ul>
-          <a className={s.cta} href="/#join">
+          <ButtonLink href="/#join" size="nav">
             Try it first
-          </a>
+          </ButtonLink>
         </nav>
       </div>
     </header>

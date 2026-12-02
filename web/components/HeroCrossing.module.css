@@ -1,0 +1,220 @@
+/* 560 square on a wide screen; under 760 the stage is drawn at 0.6 (0.5 on
+   the narrowest phones), from its top left, and the button stays 44. */
+.crossing {
+  --z: 1;
+  position: relative;
+  flex: none;
+  width: calc(560px * var(--z));
+  height: calc(560px * var(--z));
+}
+
+.stage {
+  position: relative;
+  width: 560px;
+  height: 560px;
+  zoom: var(--z);
+}
+
+@media (max-width: 760px) {
+  .crossing {
+    --z: 0.6;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .crossing {
+    --z: 0.5;
+  }
+}
+
+.her,
+.his {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border-radius: 28px;
+  color: var(--ink);
+}
+
+.her {
+  top: 0;
+  left: 0;
+  width: 400px;
+  gap: 16px;
+  padding: 24px 26px 28px;
+  background: var(--gold);
+  box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--shade) 60%, transparent);
+}
+
+.his {
+  top: 228px;
+  left: 140px;
+  width: 420px;
+  gap: 14px;
+  padding: 20px 22px 18px;
+  background: var(--ground);
+  box-shadow: 0 40px 80px -36px color-mix(in srgb, var(--shade) 75%, transparent);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.name {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.where {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink2);
+}
+
+.end {
+  margin-left: auto;
+}
+
+.line {
+  min-height: 80px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 40px;
+  letter-spacing: -0.3px;
+}
+
+/* Her words: each arrives, rising 10, then becomes a brick its own size. */
+.es,
+.en {
+  display: inline-block;
+  border-radius: 6px;
+  line-height: 34px;
+}
+
+.es {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.6s var(--ease),
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.es[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+.es[data-brick="true"] {
+  color: transparent;
+  background-color: var(--ink);
+}
+
+/* The bricks crossing from her card to his, 70 ms apart. */
+.flight {
+  position: absolute;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--ink);
+  opacity: 0;
+  transition:
+    transform 0.8s var(--ease) var(--delay),
+    opacity 0.3s ease var(--delay);
+}
+
+.flight[data-flying="true"] {
+  opacity: 1;
+}
+
+.flight[data-left="true"] {
+  transform: translate(var(--x), 284px);
+}
+
+/* His words: pale bricks until each is said, underlined in gold while it is. */
+.en {
+  opacity: 0;
+  color: transparent;
+  background-color: var(--surface-strong);
+  transition:
+    opacity 0.4s,
+    color 0.3s,
+    background-color 0.3s;
+}
+
+.en[data-shown="true"] {
+  opacity: 1;
+}
+
+.en[data-spoken="true"] {
+  color: var(--ink);
+  background-color: transparent;
+}
+
+.en[data-current="true"] {
+  box-shadow: inset 0 -4px 0 var(--gold);
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.time {
+  flex: none;
+  font-size: 14px;
+  color: var(--ink2);
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+  font-size: 14px;
+  color: var(--ink2);
+}
+
+.pause {
+  position: absolute;
+  top: calc(512px * var(--z));
+  left: calc(140px * var(--z));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ground) 16%, transparent);
+  color: var(--ground);
+  transition: transform 0.2s var(--ease);
+}
+
+.pause:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+@media (hover: hover) {
+  .pause:hover {
+    transform: translateY(-2px);
+  }
+
+  .pause:hover:active {
+    transform: translateY(1px) scale(0.98);
+  }
+}

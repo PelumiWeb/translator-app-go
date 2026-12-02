@@ -23,11 +23,11 @@ export default function Support() {
         </li>
         <li>When your turn comes, an email arrives from TestFlight. Open it on your iPhone.</li>
         <li>
-          Install TestFlight from the App Store if you don&apos;t have it, then accept the invitation and install{" "}
+          Install TestFlight from the App Store if you don&rsquo;t have it, then accept the invitation and install{" "}
           {APP_NAME}. It needs iOS 18 or later: the iPhone XS and XR and everything newer.
         </li>
         <li>Open {APP_NAME}, sign in with Apple, and choose your name, ID and language.</li>
-        <li>Record your voice (about 20 seconds), or use the phone&apos;s voice instead.</li>
+        <li>Record your voice (about 20 seconds), or use the phone&rsquo;s voice instead.</li>
         <li>Add the person you want to talk to by their ID, or scan their code, and send your first voice note.</li>
       </ol>
 
@@ -42,30 +42,30 @@ export default function Support() {
         In a room, press and hold one of their messages and choose Report, or open the menu at the top of the room and
         report them. Reporting blocks them too, unless you choose not to. You can also write to <Contact /> with their
         ID and what happened. We look into every report within 24 hours. The <a href="/terms">terms</a> say what
-        isn&apos;t allowed.
+        isn&rsquo;t allowed.
       </p>
       <p>
         To block someone without reporting them, choose Block in the same menu. Neither of you can then send messages in
-        that room until you unblock them, in the room or in Profile, under Blocked people. They aren&apos;t told.
+        that room until you unblock them, in the room or in Profile, under Blocked people. They aren&rsquo;t told.
       </p>
 
       <h2>Deleting your voice</h2>
       <p>
         In Profile, under Your voice, choose Delete my voice. It is deleted from our server and your phone, and your
-        messages use the phone&apos;s voice instead. You can record again at any time.
+        messages use the phone&rsquo;s voice instead. You can record again at any time.
       </p>
 
       <h2>Deleting your account</h2>
       <p>
         In Profile, choose Delete account. Your profile, your voice and everything you said in your rooms are deleted,
-        and this can&apos;t be undone. A message someone reported stays with their report until we&apos;ve looked into
-        it. If you can&apos;t open the app, write to <Contact /> with your ID, and we&apos;ll
+        and this can&rsquo;t be undone. A message someone reported stays with their report until we&rsquo;ve looked into
+        it. If you can&rsquo;t open the app, write to <Contact /> with your ID, and we&rsquo;ll
         delete it for you.
       </p>
 
       <h2>Leaving the test</h2>
       <p>
-        Choose Stop Testing on {APP_NAME}&apos;s page in TestFlight. To delete what we keep about you as well, delete your
+        Choose Stop Testing on {APP_NAME}&rsquo;s page in TestFlight. To delete what we keep about you as well, delete your
         account first.
       </p>
 

@@ -1,0 +1,573 @@
+/* The ground and its colours, by step (the design's TH): gold for steps 1
+   and 2, pale for 3 to 5, glaze for 6 and 7, crossfading over 0.7 s. */
+.how {
+  padding-block: var(--section-y);
+  background-color: var(--bg);
+  color: var(--fg);
+  transition:
+    background-color 0.7s var(--ease),
+    color 0.7s var(--ease);
+}
+
+.how[data-ground="gold"] {
+  --bg: var(--gold);
+  --fg: var(--ink);
+  --fg2: var(--gold-label);
+  --row: color-mix(in srgb, var(--ground) 50%, transparent);
+  --done-bg: var(--ink);
+  --done-fg: var(--ground);
+  --on-bg: var(--ground);
+  --on-fg: var(--ink);
+  --todo-bg: color-mix(in srgb, var(--ink) 14%, transparent);
+  --todo-fg: var(--ink);
+  --chip-bg: var(--ink);
+  --chip-fg: var(--ground);
+  --focus: var(--ink);
+}
+
+.how[data-ground="pale"] {
+  --bg: var(--surface);
+  --fg: var(--ink);
+  --fg2: var(--ink2);
+  --row: var(--ground);
+  --done-bg: var(--glaze);
+  --done-fg: var(--ground);
+  --on-bg: var(--gold);
+  --on-fg: var(--ink);
+  --todo-bg: var(--surface-strong);
+  --todo-fg: var(--ink);
+  --chip-bg: var(--glaze);
+  --chip-fg: var(--ground);
+  --focus: var(--ink);
+}
+
+.how[data-ground="glaze"] {
+  --bg: var(--glaze);
+  --fg: var(--ground);
+  --fg2: var(--surface-strong);
+  --row: color-mix(in srgb, var(--ground) 12%, transparent);
+  --done-bg: var(--ground);
+  --done-fg: var(--glaze);
+  --on-bg: var(--gold);
+  --on-fg: var(--ink);
+  --todo-bg: color-mix(in srgb, var(--ground) 18%, transparent);
+  --todo-fg: var(--ground);
+  --chip-bg: var(--gold);
+  --chip-fg: var(--ink);
+  --focus: var(--ground);
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 64px;
+  margin-bottom: 56px;
+}
+
+.intro h2 {
+  max-width: 16ch;
+}
+
+.line {
+  max-width: 46ch;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--fg2);
+  transition: color 0.7s var(--ease);
+}
+
+/* The steps beside the phone; under it once they no longer fit, the phone
+   centred. */
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 48px 64px;
+}
+
+.steps {
+  display: grid;
+  flex: 1 1 480px;
+  min-width: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 1;
+  gap: 8px;
+}
+
+.ghost {
+  visibility: hidden;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  width: 100%;
+  min-height: 44px;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 20px;
+  background-color: transparent;
+  color: inherit;
+  text-align: left;
+  transition: background-color 0.4s;
+}
+
+.step[aria-current="step"] {
+  background-color: var(--row);
+}
+
+@media (hover: hover) {
+  button.step:hover {
+    background-color: var(--row);
+  }
+}
+
+.number {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background-color: var(--todo-bg);
+  color: var(--todo-fg);
+  font-family: var(--font-display), sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  transition:
+    background-color 0.4s,
+    color 0.4s;
+}
+
+.step[data-state="done"] .number {
+  background-color: var(--done-bg);
+  color: var(--done-fg);
+}
+
+.step[data-state="on"] .number {
+  background-color: var(--on-bg);
+  color: var(--on-fg);
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.title {
+  padding-top: 3px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--fg2);
+  transition: color 0.4s;
+}
+
+.step[aria-current="step"] .title {
+  color: var(--fg);
+}
+
+.body {
+  max-width: 52ch;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--fg2);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.time,
+.place {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.time {
+  background-color: var(--chip-bg);
+  color: var(--chip-fg);
+}
+
+.place {
+  color: var(--fg2);
+  box-shadow: inset 0 0 0 1.5px var(--fg2);
+}
+
+.phoneColumn {
+  display: flex;
+  flex: 0 0 340px;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* The phone: 340 by 680, an ink bezel of 10, a white screen. */
+.phone {
+  width: 340px;
+  height: 680px;
+  padding: 10px;
+  border-radius: 54px;
+  background: var(--ink);
+  box-shadow: 0 50px 90px -40px color-mix(in srgb, var(--shade) 55%, transparent);
+}
+
+@media (max-width: 760px) {
+  .phoneColumn {
+    flex-basis: auto;
+  }
+
+  .phone {
+    zoom: 0.88;
+  }
+}
+
+@media (max-width: 380px) {
+  .phone {
+    zoom: 0.8;
+  }
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 44px;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+/* A new screen, or a new part of one, fades in. */
+.scene,
+.part {
+  animation: appear 0.35s var(--ease) both;
+}
+
+.scene {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Paused, the recording's loops stop too. */
+.how[data-running="false"] [data-loop],
+.how[data-running="false"] [data-loop] * {
+  animation-play-state: paused;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 54px 18px 16px;
+  border-radius: 0 0 22px 22px;
+  background: var(--glaze);
+  color: var(--ground);
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+}
+
+.headerName {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.headerLine {
+  font-size: 12px;
+  color: var(--surface-strong);
+}
+
+/* 1: recording, on a glaze sheet at the bottom. */
+.sheetWrap {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 20px 28px;
+  border-radius: 28px 28px 0 0;
+  background: var(--glaze);
+  color: var(--ground);
+}
+
+.live {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.liveDot,
+.writingDot {
+  width: 9px;
+  height: 9px;
+  background: var(--gold);
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+.liveDot {
+  border-radius: 5px;
+}
+
+.writingDot {
+  border-radius: 2px;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.timer {
+  font-family: var(--font-display), sans-serif;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.mic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: var(--gold);
+  color: var(--ink);
+}
+
+/* 2: her words, written down. */
+.writing {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 22px;
+}
+
+.writingLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink2);
+}
+
+.transcript {
+  font-family: var(--font-display), sans-serif;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+}
+
+.caret {
+  display: inline-block;
+  width: 3px;
+  height: 24px;
+  margin-left: 3px;
+  vertical-align: -4px;
+  background: var(--gold);
+  animation: blink 1s steps(2) infinite;
+}
+
+/* 3 to 5: her note on its way, and 7: his. */
+.foot {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 14px 22px;
+}
+
+.mine {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-self: flex-end;
+  max-width: 262px;
+  padding: 12px 14px;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--glaze);
+  color: var(--ground);
+}
+
+.original,
+.translated {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.originalSmall {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--surface-strong);
+}
+
+.mineStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--surface-strong);
+}
+
+/* 6: his lock screen. */
+.lock {
+  gap: 10px;
+  padding: 96px 12px 0;
+  background: var(--glaze);
+}
+
+.notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--ground) 95%, transparent);
+}
+
+.appIcon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--glaze);
+}
+
+.notificationText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.notificationTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.now {
+  font-weight: 400;
+  color: var(--ink2);
+}
+
+.notificationBody {
+  font-size: 13px;
+  color: var(--ink2);
+}
+
+/* 7: her note on his phone, playing. */
+.theirs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: var(--surface);
+}
+
+.playRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.heard {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.saying {
+  box-shadow: inset 0 -3px 0 var(--gold);
+}
+
+.unsaid {
+  color: var(--ink-muted);
+}
+
+.meta {
+  font-size: 12px;
+  color: var(--ink2);
+}
+
+/* Under the phone: pause and play. */
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--row);
+  color: var(--fg);
+  font-size: 15px;
+  font-weight: 600;
+  transition:
+    transform 0.2s var(--ease),
+    background-color 0.7s var(--ease),
+    color 0.7s var(--ease);
+}
+
+.toggle:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    transform: translateY(-2px);
+  }
+
+  .toggle:hover:active {
+    transform: translateY(1px) scale(0.98);
+  }
+}

@@ -1,50 +1,81 @@
 .who {
-  max-width: var(--max);
-  margin-inline: auto;
-  padding: 64px var(--gutter);
+  padding-block: var(--section-y);
 }
 
-/* Each example a sentence in large type: who, in the text colour, then the
-   rest of the sentence quieter. */
-.examples {
-  display: grid;
-  gap: 28px;
-  margin-top: 32px;
+.title {
+  max-width: 14ch;
+  margin-bottom: clamp(40px, 5vw, 64px);
 }
 
-.example {
-  max-width: 34em;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-  font-size: 20px;
-  line-height: 1.45;
-  color: var(--fg2);
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.lead {
-  color: var(--fg);
-  font-weight: 500;
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 48px;
+  padding: 28px 32px;
+  border-radius: 28px;
+  background: var(--surface);
+  transition: transform 0.25s var(--ease);
+}
+
+@media (hover: hover) {
+  .row:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 760px) {
+  .row {
+    padding: 24px 20px;
+  }
+}
+
+.pair {
+  display: flex;
+  flex: 0 1 300px;
+  min-width: 0;
+}
+
+.text {
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rowTitle {
+  font-family: var(--font-display), sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.4px;
+}
+
+.rowText {
+  max-width: 58ch;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink2);
+}
+
+.find {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 36px;
 }
 
 .line {
-  max-width: 36em;
-  margin-top: 32px;
-  font-size: 16px;
-  color: var(--fg2);
-}
-
-@media (min-width: 900px) {
-  .who {
-    padding-block: 96px;
-  }
-
-  .examples {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px;
-    margin-top: 40px;
-  }
-
-  .example {
-    font-size: 22px;
-  }
+  max-width: 44ch;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink2);
 }

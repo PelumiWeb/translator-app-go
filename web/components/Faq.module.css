@@ -1,23 +1,22 @@
 .list {
-  margin-top: 32px;
-  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-soft);
 }
 
 .item {
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line-soft);
 }
 
-/* The question is the whole row; a plus on the right becomes a minus open. */
 .question {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  min-height: 56px;
-  padding-block: 16px;
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.35;
+  gap: 20px;
+  min-height: 76px;
+  padding: 16px 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
   list-style: none;
   cursor: pointer;
 }
@@ -26,14 +25,15 @@
   display: none;
 }
 
-/* The sign: two 14 bars. Open, the upright one turns flat, and the plus is
-   a minus; it turns back as soon as the answer starts closing. */
+/* Plus and minus in a surface square: the bar across always, the bar down
+   while it is closed (or still closing). */
 .sign {
   position: relative;
   flex: none;
-  width: 14px;
-  height: 14px;
-  margin-right: 5px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--surface);
 }
 
 .sign::before,
@@ -41,37 +41,32 @@
   content: "";
   position: absolute;
   top: 50%;
-  left: 0;
+  left: 50%;
   width: 14px;
-  height: 1.5px;
-  margin-top: -0.75px;
+  height: 2px;
+  margin: -1px 0 0 -7px;
   border-radius: 1px;
-  background: var(--fg2);
+  background: var(--ink);
+  transition: transform 0.3s var(--ease);
 }
 
 .sign::after {
   transform: rotate(90deg);
-  transition: transform 0.45s var(--ease);
 }
 
 .details[open]:not([data-closing]) .sign::after {
-  transform: rotate(0deg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sign::after {
-    transition: none;
-  }
+  transform: rotate(90deg) scaleX(0);
 }
 
 .answer {
-  max-width: 40em;
-  padding-bottom: 20px;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--fg2);
+  max-width: 62ch;
+  padding-bottom: 24px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink2);
 }
 
 .answer a {
-  color: var(--fg);
+  color: var(--glaze);
+  font-weight: 600;
 }

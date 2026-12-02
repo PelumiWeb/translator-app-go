@@ -1,49 +1,63 @@
-/* The waitlist form, from Pearl's parts: capsule choices, text inputs and the
-   primary button (docs/design/pearl/README.md, components). */
+/* The waitlist, in a white card on the sign-up's glaze. */
+.card {
+  --focus: var(--ink);
+  flex: 1 1 420px;
+  min-width: 0;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: 32px;
+  background: var(--ground);
+  color: var(--ink);
+}
+
 .form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  width: 100%;
-  max-width: 420px;
-  text-align: left;
+  gap: 20px;
 }
 
-/* Its own stack, so the names' z-index stays inside the form. */
 .phones {
-  display: flex;
-  gap: 8px;
-  margin: 0;
+  min-width: 0;
   padding: 0;
   border: 0;
+}
+
+.legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Two choices on a surface track. The chosen one's white tile (.chosen)
+   slides from one to the other; the names sit above it. Its own stack, so
+   the names' z-index stays inside it. */
+.track {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--surface);
   isolation: isolate;
 }
 
-/* Each choice a raised capsule. The chosen one's warm white is a separate
-   capsule (.chosen) that slides from one to the other; the names sit above
-   it, and the chosen name turns petrol as it arrives. */
 .phone {
   position: relative;
-  display: inline-flex;
+  display: flex;
+  flex: 1;
   align-items: center;
+  justify-content: center;
   height: 44px;
-  padding-inline: 20px;
-  border-radius: 999px;
-  background: var(--bg-raised);
-  color: var(--fg);
-  font-weight: 500;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
-  transition: color 0.35s var(--ease);
-}
-
-.phone[data-selected="true"] {
-  color: var(--on-you);
 }
 
 .chosen {
   position: absolute;
   inset: 0;
-  background: var(--you);
+  background: var(--ground);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 18%, transparent);
 }
 
 .phoneName {
@@ -52,7 +66,7 @@
 }
 
 .phone:has(input:focus-visible) {
-  outline: 2px solid var(--fg);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -65,7 +79,8 @@
 .note {
   padding-top: 12px;
   font-size: 15px;
-  color: var(--fg2);
+  line-height: 1.5;
+  color: var(--ink2);
 }
 
 .field {
@@ -75,27 +90,32 @@
 }
 
 .label {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--fg2);
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .input {
-  height: 56px;
+  height: 52px;
   padding-inline: 16px;
-  border: 1.5px solid transparent;
-  border-radius: 12px;
-  background: var(--bg-raised);
-  color: var(--fg);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--ground);
+  color: var(--ink);
   font: inherit;
-  font-size: 18px;
+  font-size: 17px;
 }
 
-.input:focus {
-  border-color: var(--fg);
-  outline: none;
+.input::placeholder {
+  color: var(--ink-muted);
 }
 
+.input:focus-visible {
+  border-color: var(--glaze);
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Hidden from people and from screen readers; still in the page for bots. */
 .trap {
   position: absolute;
   left: -10000px;
@@ -104,51 +124,37 @@
   overflow: hidden;
 }
 
-.button {
-  height: 52px;
-  margin-top: 8px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--you);
-  color: var(--on-you);
-  font-size: 16px;
-  font-weight: 500;
-  cursor: pointer;
+.submit {
+  width: 100%;
 }
 
-.button:disabled {
+.submit:disabled {
   opacity: 0.6;
   cursor: default;
-}
-
-/* A press gives a little, as a finger expects. */
-@media (prefers-reduced-motion: no-preference) {
-  .button {
-    transition: transform 0.15s var(--ease);
-  }
-
-  .button:not(:disabled):active {
-    transform: scale(0.97);
-  }
+  transform: none;
 }
 
 .failed {
   font-size: 15px;
-  color: var(--fg);
+  font-weight: 600;
+  color: var(--danger);
 }
 
 .privacy {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
-  color: var(--fg3);
+  color: var(--ink2);
 }
 
 .privacy a {
-  color: var(--fg2);
+  color: var(--glaze);
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .joined {
-  max-width: 420px;
-  font-size: 17px;
-  color: var(--fg);
+  font-family: var(--font-display), sans-serif;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.3;
 }

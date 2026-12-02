@@ -1,33 +1,34 @@
+/* On the hero's glaze: a pale tile with a gold play brick. */
 .card {
   display: flex;
   align-items: center;
   gap: 14px;
-  width: min(100%, 400px);
-  padding: 12px 16px 12px 12px;
-  border-radius: 12px;
-  background: var(--bg-raised);
+  align-self: flex-start;
+  padding: 10px 18px 10px 10px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--ground) 12%, transparent);
 }
 
 .play {
+  display: flex;
   flex: none;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: var(--them);
-  color: var(--on-them);
-  cursor: pointer;
+  border-radius: 11px;
+  background: var(--gold);
+  color: var(--ink);
 }
 
 .title {
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .line {
-  font-size: 13px;
-  color: var(--fg2);
+  font-size: 14px;
+  color: var(--surface-strong);
 }

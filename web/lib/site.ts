@@ -19,28 +19,40 @@ export const HERO_NOTE = "Free while we test. On iPhone, by invitation.";
 // full address.
 export const SITE_URL = "https://web-nine-phi-84.vercel.app";
 
-export type Example = { lead: string; rest: string };
+// A language as a chip shows it: its own name, and its code for `lang`.
+export type Language = { name: string; lang: string };
 
-// Who it's for: people a language apart who already know each other. Only
-// Rosa's pair names languages, since only Spanish and English have been heard
-// in her voice (design brief round 4, section 4).
+export const ENGLISH: Language = { name: "English", lang: "en" };
+export const SPANISH: Language = { name: "Español", lang: "es" };
+
+export type Example = { title: string; text: string; language: Language };
+
+// Who it's for: people a language apart who already know each other, each
+// pair beside its languages (the Glaze design names French and Portuguese
+// for the second and third).
 export const WHO = {
   title: "Made for people a language apart",
   examples: [
     {
-      lead: "A grandmother and her grandson.",
-      rest: "She speaks Spanish; he grew up speaking English. Her notes reach him in his language, in her voice.",
+      title: "A grandmother and her grandson",
+      text: "She speaks Spanish; he grew up speaking English. Her notes reach him in his language, in her voice.",
+      language: SPANISH,
     },
     {
-      lead: "Your partner's family.",
-      rest: "Say what you mean in your language. They hear it in theirs, in your voice.",
+      title: "Your partner’s family",
+      text: "Say what you mean in your language. They hear it in theirs, in your voice.",
+      language: { name: "Français", lang: "fr" },
     },
     {
-      lead: "The friend who moved home.",
-      rest: "Keep talking, each in your own language. A voice note waits until they're free.",
+      title: "The friend who moved home",
+      text: "Keep talking, each in your own language. A voice note waits until they’re free.",
+      language: { name: "Português", lang: "pt" },
     },
   ] satisfies Example[],
   line: "You add people by their ID or their code, and nobody can find you without one.",
+  // Drawn beside the line: an ID as Add someone shows it, and its QR code.
+  // The design drew an 8-character code, which the app does not have.
+  id: "@mateo",
 };
 
 export type Way = { title: string; text: string };
@@ -51,32 +63,52 @@ export const WAYS = {
   line: "In a room of two, wherever each of you is, or face to face.",
   voice: {
     title: "Voice notes",
-    text: "Speak for up to 30 seconds. They hear it in their language, in your voice, whenever they're free.",
+    text: "Speak for up to 30 seconds. They hear it in their language, in your voice, whenever they’re free.",
   },
   text: {
     title: "Text messages",
-    text: "When you'd rather type. They read it in their language, and can tap to hear it in your voice.",
+    text: "When you’d rather type. They read it in their language, and can tap to hear it in your voice.",
   },
   interpreter: {
     title: "The interpreter",
-    text: "Face to face, on one phone. Each of you speaks your own language, and the phone says it in the other's.",
+    text: "Face to face, on one phone. Each of you speaks your own language, and the phone says it in the other’s.",
   },
 } satisfies Record<string, Way | string>;
 
-// The words of the example, from the design (docs/design/pearl, conversation
-// and voice-note states): Rosa in Madrid, and her grandson in Lagos.
+// The words of the example, from the design: Rosa in Madrid, and her
+// grandson, Mateo, in Lagos.
 export const ROSA = {
+  name: "Rosa",
   spanish: "A tu abuelo le habría encantado esa foto. Ven en agosto, el jardín estará lleno.",
   englishPhrases: ["Your grandfather would have loved that photo.", "Come in August,", "the garden will be full."],
   spanishShort: "Ven en agosto, el jardín estará lleno.",
   englishShort: "Come in August, the garden will be full.",
   duration: "0:14",
+  grandson: "Mateo",
+};
+
+// The hero: Rosa's note crossing from her card to his, on a loop
+// (components/HeroCrossing.tsx).
+export const CROSSING = {
+  label: "Rosa’s voice note crossing from Spanish to English",
+  // For screen readers, in place of the animation.
+  description: `Rosa, in Madrid, says in Spanish: “${ROSA.spanishShort}” On her grandson’s phone, in Lagos, it arrives in English, in her voice: “${ROSA.englishShort}”`,
+  her: "Rosa, in Madrid",
+  him: "On her grandson’s phone, in Lagos",
+  recording: "Rosa is recording",
+  translating: "Translating into English",
+  preparing: "Preparing her voice in English",
+  playing: "In her voice",
+  play: "Play the animation",
+  pause: "Pause the animation",
 };
 
 export type Stage = {
   title: string;
   body: string;
   time: string;
+  // Where it happens: Rosa's phone, or her grandson's.
+  place: "Madrid" | "Lagos";
 };
 
 // A voice note's journey, as the app does it today (brief round 4, section 3).
@@ -85,45 +117,66 @@ export const STAGES: Stage[] = [
     title: "She speaks",
     body: "Rosa taps the microphone and talks, in Spanish, for up to 30 seconds.",
     time: "As long as she talks",
+    place: "Madrid",
   },
   {
     title: "Her words are written down",
-    body: `Her phone writes down what she said, word by word. When it can't, ${APP_NAME}'s server does it.`,
+    body: `Her phone writes down what she said, word by word. When it can’t, ${APP_NAME}’s server does it.`,
     time: "About a second",
+    place: "Madrid",
   },
   {
     title: "The note is sent",
-    body: `The recording, her words and her language go to ${APP_NAME}'s server.`,
+    body: `The recording, her words and her language go to ${APP_NAME}’s server.`,
     time: "Under a second",
+    place: "Madrid",
   },
   {
     title: "It is translated",
     body: "Her words are put into English, the language her grandson speaks.",
     time: "Under a second",
+    place: "Madrid",
   },
   {
     title: "Her voice says it in English",
-    body: "The English words are spoken in Rosa's own voice, made from the recording she gave when she joined and agreed to keep.",
+    body: "The English words are spoken in Rosa’s own voice, made from the recording she gave when she joined and agreed to keep.",
     time: "2 to 5 seconds, the longest wait",
+    place: "Madrid",
   },
   {
     title: "It reaches him",
     body: "His phone is told straight away. If he has their conversation open, the note appears; if not, he gets a notification.",
     time: "About a second",
+    place: "Lagos",
   },
   {
     title: "He hears her",
-    body: "He plays it: English, in his grandmother's voice. The words light up as she speaks, and her Spanish is a tap away.",
+    body: "He plays it: English, in his grandmother’s voice. The words light up as she speaks, and her Spanish is a tap away.",
     time: "As long as the note",
+    place: "Lagos",
   },
 ];
 
-// Whose screen each stage happens on, by stage index.
-export function stagePlace(stage: number): string {
-  if (stage <= 2) return "On Rosa's phone, in Madrid";
-  if (stage <= 4) return "On the way";
-  return "On her grandson's phone, in Lagos";
-}
+// The walkthrough's own words (components/Walkthrough.tsx): the two
+// conversation headers, Rosa's screens and his.
+export const WALKTHROUGH = {
+  title: "How a voice note crosses the language barrier",
+  line: "Rosa, in Madrid, speaks Spanish. Her grandson, in Lagos, speaks English. They don’t share a language. This is what happens between them, in a few seconds.",
+  // Rosa's phone shows her conversation with him; his shows hers.
+  him: { name: ROSA.grandson, line: "Hears English" },
+  her: { name: "Abuela Rosa", line: "Speaks Spanish" },
+  listening: "Listening",
+  recorded: "0:07",
+  writing: "Writing down what she said",
+  sending: "Sending",
+  translating: "Translating into English",
+  preparing: "Preparing her voice in English",
+  // The notification as the server words it (server/internal/rooms/push.go).
+  notification: { title: "Rosa", time: "now", body: `Sent a voice note · ${ROSA.duration}` },
+  playing: "In her voice",
+  play: "Play the walkthrough",
+  pause: "Pause the walkthrough",
+};
 
 // The sample in the hero plays these two files, one after the other, when both
 // are in web/public/sample/ (see web/README.md). Without them it is left out.
@@ -141,10 +194,10 @@ export const CONTACT_EMAIL = "Pelumiogundipe905@gmail.com";
 // Android sign-ups are kept for when there is an Android test.
 export const WAITLIST = {
   title: "Try it first",
-  line: `Join with someone you don't share a language with. ${APP_NAME} is being tested on iPhone. Leave your email, and we'll send you an invitation through TestFlight, Apple's app for trying apps before they're out.`,
-  android: "On Android? Leave your email too, and we'll write when it's ready for Android.",
-  joinedIPhone: "You're on the list. Your invitation will come from TestFlight, by email.",
-  joinedAndroid: `You're on the list. We'll write when ${APP_NAME} is ready for Android.`,
+  line: `Join with someone you don’t share a language with. ${APP_NAME} is being tested on iPhone. Leave your email, and we’ll send you an invitation through TestFlight, Apple’s app for trying apps before they’re out.`,
+  android: "On Android? Leave your email too, and we’ll write when it’s ready for Android.",
+  joinedIPhone: "You’re on the list. Your invitation will come from TestFlight, by email.",
+  joinedAndroid: `You’re on the list. We’ll write when ${APP_NAME} is ready for Android.`,
   // How joining goes, above the form: the pair comes first, since a room
   // needs both people.
   steps: [
@@ -152,7 +205,7 @@ export const WAITLIST = {
     `Your invitation comes by email, from TestFlight. Install ${APP_NAME} from it.`,
     "Record your voice, add them by their ID, and send your first note.",
   ],
-  privacy: `We use your email only to invite you to ${APP_NAME} and to tell you when it's out. To invite you on iPhone, we give it to Apple, whose TestFlight sends the invitation. We never give it to anyone else.`,
+  privacy: `We use your email only to invite you to ${APP_NAME} and to tell you when it’s out. To invite you on iPhone, we give it to Apple, whose TestFlight sends the invitation. We never give it to anyone else.`,
   // Posted to the name that served the page: Vercel passes it on to Shinar's
   // server (web/vercel.json), so the page never needs to know the server's
   // address.
@@ -178,11 +231,11 @@ export const FAQ: Question[] = [
   },
   {
     question: "Who can try it?",
-    answer: `${APP_NAME} is being tested on iPhone, with iOS 18 or later: the iPhone XS and XR and everything newer. It's for people ${MINIMUM_AGE} and over. On Android? Leave your email too, and we'll write when it's ready for Android.`,
+    answer: `${APP_NAME} is being tested on iPhone, with iOS 18 or later: the iPhone XS and XR and everything newer. It’s for people ${MINIMUM_AGE} and over. On Android? Leave your email too, and we’ll write when it’s ready for Android.`,
   },
   {
     question: "Does it cost anything?",
-    answer: "No. It's free while we test.",
+    answer: "No. It’s free while we test.",
   },
   {
     question: "Why does the other person need it too?",
@@ -194,26 +247,26 @@ export const FAQ: Question[] = [
   },
   {
     question: "Which languages work?",
-    answer: `${APP_NAME} understands speech in many languages, but some work better than others. Yorùbá and Hausa are weaker, and Igbo isn't in yet. On the interpreter, two languages that aren't English are translated through English, so the result is plainer.`,
+    answer: `${APP_NAME} understands speech in many languages, but some work better than others. Yorùbá and Hausa are weaker, and Igbo isn’t in yet. On the interpreter, two languages that aren’t English are translated through English, so the result is plainer.`,
   },
   {
     question: "What happens to my voice?",
-    answer: `Your recording is kept on ${APP_NAME}'s server with the date you agreed. It's used only to speak your own words when someone plays a message you sent, and it's never given to other people. Delete it any time in Profile, and your messages use the phone's voice. Deleting your account deletes your voice too.`,
+    answer: `Your recording is kept on ${APP_NAME}’s server with the date you agreed. It’s used only to speak your own words when someone plays a message you sent, and it’s never given to other people. Delete it any time in Profile, and your messages use the phone’s voice. Deleting your account deletes your voice too.`,
   },
   {
     question: `Can ${APP_NAME} read my messages?`,
-    answer: `Yes. Messages are not end-to-end encrypted: the server reads the words in order to translate them. They're kept so the people in the room can read and play them. TestFlight also shows us your name, email, install date, how often you open the app, and crash reports.`,
+    answer: `Yes. Messages are not end-to-end encrypted: the server reads the words in order to translate them. They’re kept so the people in the room can read and play them. TestFlight also shows us your name, email, install date, how often you open the app, and crash reports.`,
   },
   {
-    question: "Why did I hear the phone's voice?",
-    answer: "When the sender's voice can't be made, or they chose not to keep one, your phone reads the words aloud instead. The card says when this happens.",
+    question: "Why did I hear the phone’s voice?",
+    answer: "When the sender’s voice can’t be made, or they chose not to keep one, your phone reads the words aloud instead. The card says when this happens.",
   },
   {
     question: "I reached the limit",
-    answer: `Each person can send 10 minutes of voice notes and 100 text messages in any 24 hours. Past that, your note waits on its card, and you can send it later. During testing, translation also runs on a small monthly allowance shared by every tester. If it runs out, translation stops for everyone until the next month. It's a test, and we're watching it.`,
+    answer: `Each person can send 10 minutes of voice notes and 100 text messages in any 24 hours. Past that, your note waits on its card, and you can send it later. During testing, translation also runs on a small monthly allowance shared by every tester. If it runs out, translation stops for everyone until the next month. It’s a test, and we’re watching it.`,
   },
   {
     question: "How do I leave?",
-    answer: `To delete your account and everything in it, go to Profile in ${APP_NAME} and choose Delete account. To stop testing, choose Stop Testing on ${APP_NAME}'s page in TestFlight. To come off the waitlist, ${CONTACT_EMAIL ? `write to ${CONTACT_EMAIL}` : "reply to any email from us"}.`,
+    answer: `To delete your account and everything in it, go to Profile in ${APP_NAME} and choose Delete account. To stop testing, choose Stop Testing on ${APP_NAME}’s page in TestFlight. To come off the waitlist, ${CONTACT_EMAIL ? `write to ${CONTACT_EMAIL}` : "reply to any email from us"}.`,
   },
 ];

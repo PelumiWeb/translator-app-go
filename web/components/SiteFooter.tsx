@@ -9,22 +9,30 @@ const LINKS = [
   { href: "/terms", label: "Terms" },
 ];
 
-// The same footer on every page: where help, privacy and terms are, which
-// the app stores ask to be easy to find.
+// The same footer on every page, on ink: where help, privacy and terms are,
+// which the app stores ask to be easy to find.
 export function SiteFooter() {
   return (
     <footer className={s.footer}>
-      <Lockup size="small" />
-      <nav aria-label="About the app">
-        <ul className={s.links}>
-          {LINKS.map((link) => (
-            <li key={link.href}>
-              <a href={link.href}>{link.label}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <p className={s.story}>{NAME_STORY}</p>
+      <div className={`container ${s.inner}`}>
+        <div className={s.about}>
+          <span className={s.lockup}>
+            <Lockup size="small" />
+          </span>
+          <p className={s.story}>{NAME_STORY}</p>
+        </div>
+        <nav aria-label="About the app">
+          <ul className={s.links}>
+            {LINKS.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} className={s.link}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
     </footer>
   );
 }

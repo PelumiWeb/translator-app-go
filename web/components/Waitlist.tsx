@@ -3,6 +3,7 @@
 import { AnimatePresence, m } from "framer-motion";
 import { useState, type FormEvent } from "react";
 import { CONTACT_EMAIL, WAITLIST } from "@/lib/site";
+import { buttonClass } from "./Glaze";
 import s from "./Waitlist.module.css";
 
 type Phone = "iphone" | "android";
@@ -49,12 +50,19 @@ export function Waitlist() {
 
   const sending = state.kind === "sending";
   const form = (
-    <m.form key="form" className={s.form} onSubmit={join} exit={{ opacity: 0, y: -8, transition: { duration: 0.25 } }}>
+    <m.form
+      key="form"
+      className={s.form}
+      onSubmit={join}
+      aria-label="Join the list"
+      exit={{ opacity: 0, y: -8, transition: { duration: 0.25 } }}
+    >
       <div>
-        {/* The chosen phone's warm-white capsule slides across to the other
-            choice, under its name. */}
+        {/* The chosen phone's white tile slides across to the other choice,
+            under its name. */}
         <fieldset className={s.phones}>
-          <legend className="visually-hidden">Your phone</legend>
+          <legend className={s.legend}>Your phone</legend>
+          <div className={s.track}>
           {PHONES.map((option) => (
             <label key={option.value} className={s.phone} data-selected={phone === option.value}>
               <input
@@ -66,11 +74,12 @@ export function Waitlist() {
                 className="visually-hidden"
               />
               {phone === option.value && (
-                <m.span layoutId="waitlist-phone" className={s.chosen} style={{ borderRadius: 999 }} transition={{ duration: 0.35 }} />
+                <m.span layoutId="waitlist-phone" className={s.chosen} style={{ borderRadius: 10 }} transition={{ duration: 0.35 }} />
               )}
               <span className={s.phoneName}>{option.label}</span>
             </label>
           ))}
+          </div>
         </fieldset>
         <AnimatePresence initial={false}>
           {phone === "android" && (
@@ -89,7 +98,16 @@ export function Waitlist() {
 
       <label className={s.field}>
         <span className={s.label}>Your email</span>
-        <input className={s.input} type="email" name="email" required autoComplete="email" inputMode="email" maxLength={254} />
+        <input
+          className={s.input}
+          type="email"
+          name="email"
+          required
+          autoComplete="email"
+          inputMode="email"
+          maxLength={254}
+          placeholder="you@example.com"
+        />
       </label>
       <label className={s.field}>
         <span className={s.label}>Your first name (optional)</span>
@@ -106,7 +124,7 @@ export function Waitlist() {
         </label>
       </div>
 
-      <button className={s.button} type="submit" disabled={sending}>
+      <button className={`${buttonClass()} ${s.submit}`} type="submit" disabled={sending}>
         {sending ? "Joining…" : "Join the list"}
       </button>
       {state.kind === "failed" && (
@@ -127,17 +145,19 @@ export function Waitlist() {
     </m.form>
   );
 
-  // Once joined, the form gives way to the thanks: it fades and rises out,
-  // then the thanks rises in, the page's own entrance.
+  // Once joined, the form gives way to the thanks, in the same card: it
+  // fades and rises out, then the thanks rises in.
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      {state.kind === "joined" ? (
-        <m.p key="joined" className={s.joined} role="status" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
-          {state.phone === "iphone" ? WAITLIST.joinedIPhone : WAITLIST.joinedAndroid}
-        </m.p>
-      ) : (
-        form
-      )}
-    </AnimatePresence>
+    <div className={s.card}>
+      <AnimatePresence mode="wait" initial={false}>
+        {state.kind === "joined" ? (
+          <m.p key="joined" className={s.joined} role="status" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
+            {state.phone === "iphone" ? WAITLIST.joinedIPhone : WAITLIST.joinedAndroid}
+          </m.p>
+        ) : (
+          form
+        )}
+      </AnimatePresence>
+    </div>
   );
 }

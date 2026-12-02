@@ -1,72 +1,73 @@
-import type { CSSProperties, ReactNode } from "react";
-import { ROSA, WAYS, type Way } from "@/lib/site";
-import { SpeakerIcon, SwapIcon } from "./Icons";
-import { Dots, PlayButton } from "./NoteParts";
+import { ENGLISH, ROSA, SPANISH, WAYS } from "@/lib/site";
+import { BrickWaveform, TILE_SHAPE } from "./Bricks";
+import { PlayBrick } from "./Glaze";
+import { SeenGate } from "./SeenGate";
 import s from "./Ways.module.css";
 
-// The three ways to talk, each with a glimpse of its screen, drawn from the
-// app's own parts: their voice note, their text message, the interpreter's
-// two languages. Rosa's words, as everywhere on the page.
+// The three ways to talk, each with a glimpse of its screen: her voice note
+// (gold passes along its bricks four times once it is in view), her text
+// message, and the interpreter's two halves. Rosa's words, as everywhere on
+// the page. The glimpses are pictures: the buttons in them do nothing.
 export function Ways() {
   return (
     <section className={s.ways} aria-labelledby="ways-title">
-      <h2 id="ways-title" className="title-2" data-reveal>
-        {WAYS.title}
-      </h2>
-      <p className="lede" data-reveal>
-        {WAYS.line}
-      </p>
-      <ul className={s.cards}>
-        <Card way={WAYS.voice} index={0}>
-          <div className={s.note}>
-            <div className={s.player}>
-              <PlayButton />
-              <Dots tone="them" playedClassName={s.half} />
-              <span className={s.duration}>{ROSA.duration}</span>
+      <div className="container">
+        <div className={s.intro}>
+          <h2 id="ways-title" className="title-2">
+            {WAYS.title}
+          </h2>
+          <p className={s.line}>{WAYS.line}</p>
+        </div>
+        <ul className={s.tiles}>
+          <li className={`${s.tile} ${s.voice}`}>
+            <div className={s.words}>
+              <h3 className={s.title}>{WAYS.voice.title}</h3>
+              <p className={s.text}>{WAYS.voice.text}</p>
             </div>
-            <p className={s.words}>{ROSA.englishShort}</p>
-            <p className={s.meta}>
-              In her voice · <span className={s.link}>Show original</span>
-            </p>
-          </div>
-        </Card>
-        <Card way={WAYS.text} index={1}>
-          <div className={s.note}>
-            <p className={s.words}>{ROSA.englishPhrases[0]}</p>
-            <p className={s.listen}>
-              <span className={s.listenButton}>
-                <SpeakerIcon size={16} />
-              </span>
-              <span className={s.link}>Show original</span>
-            </p>
-          </div>
-        </Card>
-        <Card way={WAYS.interpreter} index={2}>
-          <div className={s.interpreter}>
-            <p className={s.chips}>
-              <span className={s.chipYou}>Español</span>
-              <SwapIcon />
-              <span className={s.chipThem}>English</span>
-            </p>
-            <p className={s.said} lang="es">
-              {ROSA.spanishShort}
-            </p>
-            <p className={s.heard}>{ROSA.englishShort}</p>
-          </div>
-        </Card>
-      </ul>
-    </section>
-  );
-}
+            <SeenGate className={s.note}>
+              <div className={s.player} aria-hidden="true">
+                <PlayBrick />
+                <BrickWaveform shape={TILE_SHAPE} wave />
+                <span className={s.duration}>{ROSA.duration}</span>
+              </div>
+              <p className={s.said}>{ROSA.englishShort}</p>
+              <p className={s.meta} aria-hidden="true">
+                <span>In her voice</span>
+                <span className={s.link}>Show original</span>
+              </p>
+            </SeenGate>
+          </li>
 
-function Card({ way, index, children }: { way: Way; index: number; children: ReactNode }) {
-  return (
-    <li className={s.card} data-reveal style={{ "--i": index } as CSSProperties}>
-      <div className={s.glimpse} aria-hidden="true">
-        {children}
+          <li className={`${s.tile} ${s.textTile}`}>
+            <div className={s.words}>
+              <h3 className={s.title}>{WAYS.text.title}</h3>
+              <p className={s.text}>{WAYS.text.text}</p>
+            </div>
+            <div className={s.message}>
+              <p className={s.messageText}>{ROSA.englishPhrases[0]}</p>
+              <p className={s.actions} aria-hidden="true">
+                <span>Hear it in her voice</span>
+                <span>Show original</span>
+              </p>
+            </div>
+          </li>
+
+          <li className={`${s.tile} ${s.interpreter}`}>
+            <div className={s.interpreterWords}>
+              <h3 className={s.title}>{WAYS.interpreter.title}</h3>
+              <p className={s.text}>{WAYS.interpreter.text}</p>
+            </div>
+            <div className={`${s.half} ${s.goldHalf}`} lang={SPANISH.lang}>
+              <span className={s.halfLabel}>{SPANISH.name}</span>
+              <p className={s.halfLine}>{ROSA.spanishShort}</p>
+            </div>
+            <div className={`${s.half} ${s.glazeHalf}`} lang={ENGLISH.lang}>
+              <span className={s.halfLabel}>{ENGLISH.name}</span>
+              <p className={s.halfLine}>{ROSA.englishShort}</p>
+            </div>
+          </li>
+        </ul>
       </div>
-      <h3 className={s.title}>{way.title}</h3>
-      <p className={s.text}>{way.text}</p>
-    </li>
+    </section>
   );
 }
