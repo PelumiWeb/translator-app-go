@@ -118,6 +118,11 @@ export default function Privacy() {
         and sees each visit as any host does: the address it comes from, and the browser. The waitlist form goes through
         Vercel to our server.
       </p>
+      <p>
+        An invitation you send from the app is a link to a page here, and the link carries your ID and the language you
+        chose for it. Anyone with the link can see your ID, as with any ID you share. The page reads it in the browser
+        and sends it nowhere; we learn nothing about who opens it.
+      </p>
 
       <h2>Where it&rsquo;s kept, and who helps</h2>
       <p>

@@ -19,6 +19,14 @@ export const HERO_NOTE = "Free while we test. On iPhone, by invitation.";
 // full address.
 export const SITE_URL = "https://web-nine-phi-84.vercel.app";
 
+// The app's Apple ID in App Store Connect (App Information, Apple ID), as
+// Apple's StoreKit sandbox names it too. The invitation page's download
+// button and Safari's banner use it; until the app is live on the App
+// Store, Apple's page for it says it is not available. Empty, the button
+// would lead to this site's home page.
+export const APP_STORE_ID = "6829580347";
+export const APP_STORE_URL = APP_STORE_ID ? `https://apps.apple.com/app/id${APP_STORE_ID}` : "/";
+
 // A language as a chip shows it: its own name, and its code for `lang`.
 export type Language = { name: string; lang: string };
 
@@ -213,7 +221,7 @@ export const WAITLIST = {
 };
 
 // The help and legal pages say when they last changed. Change it with them.
-export const PAGES_UPDATED = "19 November 2026";
+export const PAGES_UPDATED = "3 December 2026";
 
 // Whoever may use the app (ADR 0032).
 export const MINIMUM_AGE = 16;

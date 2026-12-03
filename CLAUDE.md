@@ -239,6 +239,11 @@ migrations/          plain SQL, embedded in the binary
 - Its one form, the waitlist, posts to `/v1/waitlist` on the name that served
   the page (ADR 0030); Vercel passes it on to the server (`web/vercel.json`,
   ADR 0031). No CORS, no server address in the page.
+- The invitation pages (`/i/<language>/<ID>`, ADR 0038) are the one part in
+  the 21 languages of the iPhone app, their words in `web/lib/invite.ts`;
+  where they repeat the app's words, change both. The site's address is
+  `SITE_URL` there and the `SITE_HOST` build setting on the iPhone, which
+  Universal Links depend on; change them together.
 
 ### API
 

@@ -5,6 +5,14 @@
     {
       "source": "/v1/waitlist",
       "destination": "https://shinar-api.southafricanorth.cloudapp.azure.com/v1/waitlist"
+    },
+    { "source": "/i/:lang/:id", "destination": "/i/:lang" },
+    { "source": "/add/:id", "destination": "/add" }
+  ],
+  "headers": [
+    {
+      "source": "/.well-known/apple-app-site-association",
+      "headers": [{ "key": "Content-Type", "value": "application/json" }]
     }
   ]
 }

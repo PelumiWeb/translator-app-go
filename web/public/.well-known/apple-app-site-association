@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["4USZRKF452.com.pelumi.shinar"],
+        "components": [
+          { "/": "/i/*/*", "comment": "An invitation in a language: /i/<language>/<ID> (ADR 0038)" },
+          { "/": "/add/*", "comment": "A QR code: /add/<ID>" }
+        ]
+      }
+    ]
+  }
+}

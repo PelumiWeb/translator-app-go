@@ -1,6 +1,6 @@
-"""Serves the built site (web/out) as the host does: the files, and /v1/ passed
-to Shinar's server, here the one on this Mac (web/vercel.json does the same on
-Vercel). `make web-preview` runs it.
+"""Serves the built site (web/out) as the host does: the files, an invitation's
+page for every ID, and /v1/ passed to Shinar's server, here the one on this Mac
+(web/vercel.json does the same on Vercel). `make web-preview` runs it.
 
     python3 -I web/scripts/preview.py <out dir> <port> <server URL>
 """
@@ -8,11 +8,16 @@ Vercel). `make web-preview` runs it.
 import functools
 import http.server
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
 
 OUT, PORT, SERVER = sys.argv[1], int(sys.argv[2]), sys.argv[3].rstrip("/")
+
+# vercel.json's rewrites: an invitation's page is built once per language, and
+# serves every ID.
+REWRITES = [(re.compile(r"^/i/([^/]+)/[^/]+/?$"), r"/i/\1"), (re.compile(r"^/add/[^/]+/?$"), "/add")]
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -22,9 +27,19 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return
         # /privacy is privacy.html, as Vercel's cleanUrls serves it.
         path, query = (self.path.split("?", 1) + [""])[:2]
+        for pattern, target in REWRITES:
+            if pattern.match(path):
+                path = pattern.sub(target, path)
+                break
         if "." not in os.path.basename(path) and os.path.isfile(os.path.join(OUT, path.strip("/") + ".html")):
             self.path = path + ".html" + ("?" + query if query else "")
         super().do_GET()
+
+    def guess_type(self, path):
+        # Apple reads this file only as JSON (vercel.json says the same to Vercel).
+        if path.endswith("apple-app-site-association"):
+            return "application/json"
+        return super().guess_type(path)
 
     def do_POST(self):
         if self.path.startswith("/v1/"):

@@ -8,7 +8,7 @@ struct PTranslateApp: App {
     private let container: AppContainer
     @State private var translate: TranslateViewModel
     @State private var voiceSetup: VoiceSetupViewModel
-    /// An ID from a shinar://add link that opened the app, waiting to be offered.
+    /// An ID from an invitation, a QR code or a shinar://add link that opened the app, waiting to be offered.
     @State private var addHandle: String?
     /// The launch screen's mark, still showing until the app is ready to be seen.
     @State private var covering = true

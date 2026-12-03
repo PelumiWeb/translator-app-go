@@ -175,12 +175,6 @@ struct RoomsTests {
         #expect(voiceComing.words(for: "en") == "hello")
     }
 
-    @Test func aScannedCodeGivesAnIDOnlyWhenItIsOurs() {
-        #expect(handle(fromCode: "shinar://add/Rosa.LM") == "rosa.lm")
-        #expect(handle(fromCode: "https://example.com/rosa") == nil)
-        #expect(handle(fromCode: "shinar://add/") == nil)
-    }
-
     // Block and report (ADR 0035).
 
     @Test func aRoomSaysWhetherTheUserBlockedTheOtherPerson() async throws {

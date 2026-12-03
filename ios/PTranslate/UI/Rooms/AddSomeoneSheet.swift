@@ -3,13 +3,16 @@ import SwiftUI
 import Vision
 import VisionKit
 
-/// Adding someone: the user's own ID to share or show as a QR code, then theirs, typed or scanned, and who it finds.
+/// Adding someone: an invitation in the other person's language, or the user's QR code, then their ID, typed or
+/// scanned, and who it finds.
 struct AddSomeoneSheet: View {
     let viewModel: RoomsViewModel
     let me: Profile
     let onClose: () -> Void
 
     @State private var showingCode = false
+    /// The language of the last invitation, kept for the next: people tend to invite their own circle.
+    @AppStorage("inviteLanguage") private var inviteTag = ""
     @State private var scanning = false
     @State private var scanProblem: String?
 
@@ -51,7 +54,7 @@ struct AddSomeoneSheet: View {
         }
     }
 
-    /// The user's ID, to share as a link or show as a code.
+    /// The user's ID, to send as an invitation or show as a code.
     private var yours: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Your ID").textRole(.previewStrong).foregroundStyle(Palette.ink2).accessibilityAddTraits(.isHeader)
@@ -86,15 +89,73 @@ struct AddSomeoneSheet: View {
 
     @ViewBuilder
     private var shareButtons: some View {
-        ShareLink(item: addLink(me.handle), message: Text(shareMessage(me.handle))) {
-            Label("Share my code", systemImage: "square.and.arrow.up")
+        theirLanguage
+        let language = inviteLanguage
+        ShareLink(
+            item: inviteLink(me.handle, in: language),
+            message: Text(verbatim: inviteMessage(from: firstName, handle: me.handle, in: language))
+        ) {
+            Label("Send an invite", systemImage: "square.and.arrow.up")
         }
         .buttonStyle(PrimaryButtonStyle())
+        Text("The invite is in \(language.ownName). If they don't have \(Brand.name) yet, the link shows them how to get it.")
+            .textRole(.caption).foregroundStyle(Palette.ink2)
+            .frame(maxWidth: .infinity, alignment: .leading)
         Button { showingCode.toggle() } label: {
             Label("QR code", systemImage: "qrcode")
         }
         .buttonStyle(SecondaryButtonStyle())
         .accessibilityValue(showingCode ? Text("Shown") : Text("Hidden"))
+    }
+
+    /// The language the invitation is written in: theirs, as the user says. The last one chosen, else the user's own.
+    private var theirLanguage: some View {
+        Menu {
+            Picker("They speak", selection: Binding(get: { inviteLanguage }, set: { inviteTag = $0.tag })) {
+                ForEach(Language.withAppWords, id: \.self) { language in
+                    Text(verbatim: language.ownName).tag(language)
+                }
+            }
+        } label: {
+            // Side by side while both fit; at large text sizes, the language under its label.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) {
+                    Text("They speak").textRole(.body).foregroundStyle(Palette.ink).fixedSize()
+                    Spacer(minLength: 8)
+                    chosenLanguage.fixedSize()
+                }
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("They speak").textRole(.body).foregroundStyle(Palette.ink)
+                    chosenLanguage
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity, minHeight: 52)
+            .background(Palette.field, in: RoundedRectangle(cornerRadius: 12))
+            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Palette.line, lineWidth: 1.5))
+            .contentShape(RoundedRectangle(cornerRadius: 12))
+        }
+    }
+
+    private var chosenLanguage: some View {
+        HStack(spacing: 6) {
+            Text(verbatim: inviteLanguage.ownName).textRole(.bodyStrong).foregroundStyle(Palette.link)
+            Image(systemName: "chevron.up.chevron.down").imageScale(.small).foregroundStyle(Palette.link)
+        }
+    }
+
+    private var inviteLanguage: Language {
+        let languages = Language.withAppWords
+        if languages.contains(Language(inviteTag)) { return Language(inviteTag) }
+        if let mine = me.lang, languages.contains(mine) { return mine }
+        return .english
+    }
+
+    /// The name the invitation is signed with, as the person card shows people.
+    private var firstName: String {
+        me.displayName.split(separator: " ").first.map(String.init) ?? "@\(me.handle)"
     }
 
     /// Their ID, typed or scanned, and who it finds.

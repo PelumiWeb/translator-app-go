@@ -463,6 +463,17 @@ Memos writes: WhatsApp refused the 16 kHz the speech arrives as. Other
 people's voices are never offered: the voice step promises each person's
 voice is used only to speak their own words.
 
+Since checkpoint 18.20 Add someone sends invitations in the listener's
+language (ADR 0038). The user says which language the other person speaks,
+from the 21 the app is written in (`Language.withAppWords`). The message is
+taken from that language's folder of the String Catalog
+(`Language.appWords`), whatever the phone's language. The link is the
+website's `/i/<language>/<ID>`; the QR code holds `/add/<ID>`. Universal
+Links (the Associated Domains entitlement, for `SITE_HOST`) open the app on
+either, through `onOpenURL` and `handle(fromCode:)`, which still reads the
+older `shinar://add/<ID>`. An ID from a link waits through sign-up, as
+before.
+
 ### 3.7 The keyboard, ahead
 
 iOS does not let a keyboard extension use the microphone. Apps that offer
@@ -1040,6 +1051,7 @@ Written in the milestone where the decision is implemented.
 | 0035 | Block, report, and acting on reports (written) | 16 |
 | 0036 | The Glaze design on the iPhone (written) | 18 |
 | 0037 | The website in Glaze (written) | 18 |
+| 0038 | Invitations in the listener's language (written) | 18 |
 
 ## 8. Known limits
 
@@ -1156,7 +1168,14 @@ no CORS. `make web-preview` serves the built files with `/v1/` passed to the
 server on this Mac (`web/scripts/preview.py`).
 
 Beside the home page, with its questions (`#faq`), are the help, privacy and
-terms pages (ADR 0032), linked from every page's footer. The privacy page
+terms pages (ADR 0032), linked from every page's footer.
+
+The invitation pages (ADR 0038) are the only pages not in English:
+`/i/<language>`, one per language the iPhone app is written in, with their
+words in `web/lib/invite.ts`. `web/vercel.json` serves them for every
+`/i/<language>/<ID>`, and `/add` for every `/add/<ID>`; the ID is read in
+the browser. `/.well-known/apple-app-site-association` gives those two paths
+to the iPhone app (Universal Links). The pages are `noindex`. The privacy page
 says only what the apps and the server do, and names the services the apps'
 privacy pages name; it changes when they change. Shinar is for people 16
 and over.

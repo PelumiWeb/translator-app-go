@@ -5,9 +5,10 @@ enum Brand {
     /// From the display name, `APP_NAME` in the project's build settings: the one place the name is written, since
     /// it waits on a trademark check (ADR 0021).
     static let name = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "Shinar"
-    /// The website, with the terms and the privacy page: `SITE_URL` in web/lib/site.ts. Change the two together, as
-    /// when the domain comes.
-    static let website = URL(string: "https://web-nine-phi-84.vercel.app")!
+    /// The website, with the terms, the privacy page and invitations: `SITE_HOST` in the project's build settings,
+    /// which the Associated Domains entitlement names too, and `SITE_URL` in web/lib/site.ts. Change them together,
+    /// as when the domain comes.
+    static let website = URL(string: "https://" + (Bundle.main.object(forInfoDictionaryKey: "SiteHost") as? String ?? ""))!
 }
 
 /// The mark: two voices, gold for them on the left and glaze for you on the right, overlapping above a horizon line. The intro moves the circles `apart` (in the logo's units), fades the overlap (`lens`) and sends a ripple

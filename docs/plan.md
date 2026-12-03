@@ -1719,6 +1719,67 @@ request)
   narrow; pause each moment; click a step; open two questions; join the
   list with the server running (`make server-run`)
 
+**Checkpoint 18.20: invitations in the listener's language** (built
+2026-12-03, at the owner's request; iPhone and website)
+- The owner asked for a way to invite someone to download and use Shinar
+  in that person's own language. Before, "Share my code" sent
+  `shinar://add/<ID>` with a line in the sender's language: a dead link for
+  anyone without the app, in the wrong language. ADR 0038
+- The owner chose (2026-12-02): the invitation leads to the App Store, for
+  when the app is live there, not to the waitlist; and the links wait for
+  a domain of Shinar's own
+- Add someone: "They speak", a choice of the 21 languages the app is
+  written in, each by its own name, remembered for next time; then Send an
+  invite. The message is written in that language from the app's own
+  translations (`Language.appWords`), whatever the phone's: who is
+  writing, what Shinar does for the two of them, and the ID. Under it,
+  which language the invite is in. The empty Chats screen's "Share my ID"
+  becomes Send an invite, which opens Add someone
+- The link is the website's: `/i/<language>/<ID>`. Where the app is
+  installed, Universal Links open it on Add <ID>; otherwise a page in that
+  language (`web/app/i/[lang]`, 21 pages): who invited, the promise, the
+  App Store button, what listening and sending cost, three steps, and the
+  same invitation in the other languages. Its link preview is in that
+  language, over a picture with no words (`/i/og.png`). The page reads the
+  ID from its address in the browser; nothing goes to the server, which is
+  unchanged. `noindex`, since an address names a person
+- The QR code is the same kind of link, `/add/<ID>`: the camera opens the
+  app, or the invitation in the browser's language. The app still reads
+  `shinar://add/` links and codes already shared
+- The site's address is one build setting on the iPhone, `SITE_HOST`, which
+  `Brand.website` reads (and the entitlement names), beside `SITE_URL` on
+  the website. `APP_STORE_ID` in `web/lib/site.ts`, the app's Apple ID
+  (6829580347, as Apple's sandbox names it), for the page's button and
+  Safari's banner
+- The website's privacy page: what an invitation link carries
+- Translated by Claude: 4 new texts in the app (2 replaced), the page in 20
+  languages, reusing the app's own words for the promise and Add someone.
+  Yoruba and Hausa to be read by a native speaker, as for the app
+- Tests: the links, the message in Spanish, English and Chinese on any
+  phone, the 21 languages, and the IDs read from every kind of link and
+  code, and refused from others. iOS 250 tests, 248 pass:
+  `thePlanIsAMonthWithAFreeWeek` fails as before (the sandbox's product has
+  no free week), and `speaksAndReturnsWhenFinished` ran past its minute in
+  the full run and passes alone. Add someone checked on the simulator in
+  light, dark, the largest text size (the language goes under its label)
+  and Spanish. The website built; its pages checked in
+  headless Chrome at 1440, 1024, 768, 390 and 320, in Arabic (right to
+  left), Turkish and Hindi (the longest buttons), Yoruba and Chinese, and
+  under Reduce Motion (the page has no motion of its own); a QR link
+  moving on to the browser's Spanish, Chinese, German or Korean. Not yet
+  checked: Universal Links, which need the entitlement, the domain and the
+  site live; on an iPhone, the share sheet into WhatsApp
+- Owner, before it ships: the domain, pointed at Vercel, then `SITE_URL`
+  and `SITE_HOST` changed to it; Associated Domains switched on for the
+  App ID (developer.apple.com, Identifiers), the App Store profile made
+  again and `IOS_PROFILE` replaced, before the entitlement's commit
+  reaches `main`, or the TestFlight build will not sign; and a check, in
+  App Store Connect, that `APP_STORE_ID` is the app's Apple ID
+- Verify: `make ios-test`, `make web-preview`, then
+  http://localhost:3100/i/yo/pelumi, /i/ar/pelumi and /add/pelumi; on the
+  iPhone, Add someone, choose Español, Send an invite to Notes or WhatsApp
+  and read the message
+
 **Checkpoint 18.12: paid engines, within a monthly budget**
 - Paying people cannot be cut off by a free allowance that everyone shares.
   The owner moves each engine to its paid tier: Fish Audio's paid model with
@@ -2065,7 +2126,12 @@ app's words in 20 languages (18.16: Android's `strings.xml` per language),
 copy, sharing in your own voice and the interpreter's cancel and start over
 (18.17), the Glaze design with light and dark, the microphone's level and
 the lit words (18.18, ADR 0036, with Tabler icons), Add someone saying why
-what was typed cannot be an ID (18.18), and the paywall
+what was typed cannot be an ID (18.18), invitations in the listener's
+language (18.20, ADR 0038: the choice of language, the message in it from
+Android's own translations, the website's links in the QR code, App Links
+with `/.well-known/assetlinks.json`, reading `/i/` and `/add/` links in the
+scanner, which today refuses an iPhone's new codes, and a Google Play
+button on the page, with the iPhone's test cases), and the paywall
 and subscriptions through Google Play Billing (a dependency to approve), with
 the server checking purchases with Google (the Play Developer API, and
 notifications through Cloud Pub/Sub). Then Google Play itself: a developer

@@ -1,0 +1,249 @@
+/* The invitation: the header's glaze slab continued, with who invited, the
+   promise and the App Store; how to start on white; the other languages and
+   the small print on ink. */
+.slab {
+  --focus: var(--ground);
+  border-radius: 0 0 48px 48px;
+  background: var(--glaze);
+  color: var(--ground);
+}
+
+.slabInner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: clamp(16px, 3vw, 40px);
+  padding-bottom: clamp(56px, 8vw, 104px);
+}
+
+.from {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  min-height: 46px;
+  max-width: 100%;
+}
+
+.hidden {
+  visibility: hidden;
+}
+
+.fromLabel {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--surface-strong);
+}
+
+/* The ID as Add someone shows it: a white tile. */
+.fromId {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  max-width: 100%;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.heading {
+  max-width: 18ch;
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: clamp(46px, 5.4vw, 78px);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  overflow-wrap: break-word;
+}
+
+/* Funnel covers Latin only; the other scripts fall back to the system's
+   fonts, which need their own spacing, and room for marks above and below
+   the letters (Yorùbá's and Vietnamese's too). A ch is half a character in
+   Chinese, Japanese and Korean. */
+.heading:lang(ar),
+.heading:lang(hi),
+.heading:lang(zh),
+.heading:lang(ja),
+.heading:lang(ko) {
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.heading:lang(zh),
+.heading:lang(ja),
+.heading:lang(ko) {
+  max-width: none;
+}
+
+.heading:lang(yo),
+.heading:lang(vi) {
+  line-height: 1.12;
+}
+
+.lead {
+  max-width: 34ch;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.45;
+  color: var(--surface-strong);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 100%;
+}
+
+/* Translations run longer than English: a button's words may take two
+   lines on a narrow phone. */
+.actions > a {
+  height: auto;
+  min-height: 56px;
+  max-width: 100%;
+  padding-block: 14px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 52ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--surface-strong);
+}
+
+.start {
+  padding-top: clamp(56px, 8vw, 104px);
+  padding-bottom: clamp(56px, 8vw, 104px);
+}
+
+.steps {
+  display: grid;
+  gap: 12px;
+  max-width: 44em;
+  margin-top: 32px;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 28px;
+  background: var(--surface);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.number {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--glaze);
+  color: var(--ground);
+  font-family: var(--font-display), sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Level with the middle of the number's tile. */
+.stepText {
+  padding-top: 7px;
+  min-width: 0;
+}
+
+.stepText strong,
+.stepId {
+  font-weight: 600;
+}
+
+.footer {
+  --focus: var(--ground);
+  background: var(--ink);
+  color: var(--surface-strong);
+}
+
+.footerInner {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-top: 48px;
+  padding-bottom: 56px;
+}
+
+.readIn {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ground);
+}
+
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin-top: 8px;
+}
+
+.language,
+.link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.language[aria-current="page"] {
+  color: var(--ground);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+@media (hover: hover) {
+  .language:hover,
+  .link:hover {
+    color: var(--ground);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+}
+
+.footerEnd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding-top: 24px;
+  border-top: 1px solid color-mix(in srgb, var(--ground) 16%, transparent);
+}
+
+.home {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ground);
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}

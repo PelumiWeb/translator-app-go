@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Chats: the people the user talks with, under the glaze slab. `addHandle` is an ID from a link (shinar://add/...)
-/// to look up in the "Add someone" sheet straight away.
+/// Chats: the people the user talks with, under the glaze slab. `addHandle` is an ID from an invitation or a QR code
+/// (`handle(fromCode:)`) to look up in the "Add someone" sheet straight away.
 struct RoomsScreen: View {
     let viewModel: RoomsViewModel
     @Binding var addHandle: String?
@@ -222,13 +222,10 @@ private struct EmptyRooms: View {
                     .multilineTextAlignment(.center)
                     .padding(.top, 10).padding(.bottom, 24)
                 Button("Add someone", action: onAdd).buttonStyle(PrimaryButtonStyle())
-                if let me, !me.handle.isEmpty {
-                    ShareLink(item: addLink(me.handle), message: Text(shareMessage(me.handle))) {
-                        Text("Share my ID, @\(me.handle)")
-                    }
+                // The invitation is written in the other person's language, chosen at the top of Add someone.
+                Button("Send an invite", action: onAdd)
                     .buttonStyle(SecondaryButtonStyle())
                     .padding(.top, 12)
-                }
             }
             .padding(.horizontal, 24)
         }

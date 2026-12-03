@@ -1,26 +1,5 @@
 import Foundation
 
-/// The start of the link in a person's QR code and in what they share. The scheme is in Info.plist too.
-private let addPrefix = "shinar://add/"
-
-/// The link in a person's QR code and in what they share: opening it offers to add them.
-func addLink(_ handle: String) -> URL {
-    URL(string: addPrefix + handle)!
-}
-
-/// What goes with the link when someone shares their ID.
-func shareMessage(_ handle: String) -> String {
-    String(localized: "Talk to me on \(Brand.name), in your own language: my ID is @\(handle)")
-}
-
-/// The ID in a scanned code or opened link: shinar://add/<id>. Anything else is not ours.
-func handle(fromCode raw: String) -> String? {
-    let prefix = addPrefix
-    guard raw.lowercased().hasPrefix(prefix) else { return nil }
-    let id = raw.dropFirst(prefix.count).trimmingCharacters(in: CharacterSet(charactersIn: "/")).lowercased()
-    return id.isEmpty ? nil : id
-}
-
 /// When something was sent, as a list shows it: the time today, "Yesterday", the weekday this week, else the date.
 func roomTime(_ date: Date, now: Date = .now, calendar: Calendar = .current) -> String {
     let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: date), to: calendar.startOfDay(for: now)).day ?? 0
