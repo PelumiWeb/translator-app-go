@@ -5,11 +5,13 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"net/http/httptest"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/PelumiWeb/translator-app-go/server/internal/billing"
+	"github.com/PelumiWeb/translator-app-go/server/internal/queue"
 	"github.com/PelumiWeb/translator-app-go/server/internal/rooms"
 )
 
@@ -91,9 +93,73 @@ func TestTheTrialSendsUntilItsCap(t *testing.T) {
 	if err := json.Unmarshal(w.do(http.MethodGet, "/v1/me/subscription", "ada", "").Body.Bytes(), &got); err != nil {
 		t.Fatal(err)
 	}
-	if !got.Required || got.State != "trial" || !got.Renews || got.Until == nil || got.Trial == nil ||
-		got.Trial.TextsLeft != 0 || got.Trial.VoiceMSLeft != 10_000 {
-		t.Errorf("subscription = %+v, trial %+v", got, got.Trial)
+	want := usageResponse{Period: "trial", VoiceMSLimit: 10_000, Texts: 2, TextsLimit: 2}
+	if !got.Required || got.State != "trial" || !got.Renews || got.Until == nil || got.Usage == nil || *got.Usage != want {
+		t.Errorf("subscription = %+v, usage %+v; want usage %+v", got, got.Usage, want)
+	}
+}
+
+// The interpreter's speech in the user's voice counts against the trial's
+// minutes, with voice notes (ADR 0034, addendum).
+func TestTheTrialsMinutesIncludeTheInterpretersSpeech(t *testing.T) {
+	w, _, room := billedWorld(t, billing.Access{
+		State: billing.StateTrial, Since: time.Now().Add(-time.Minute), Until: time.Now().Add(7 * 24 * time.Hour), Renews: true,
+	})
+	w.api.Jobs = queue.NewStore(w.db)
+	speak := func() *httptest.ResponseRecorder {
+		req := speechRequest(t, "es", "hola a todos", wavBytes(10))
+		req.Header.Set("Authorization", "Bearer "+w.tokens["ada"])
+		return serve(w.api, req)
+	}
+
+	if rec := speak(); rec.Code != http.StatusAccepted {
+		t.Fatalf("within the minutes: status %d, body %s; want 202", rec.Code, rec.Body)
+	}
+	// "hola a todos" is 12 characters, counted at 80 ms each until it is
+	// made: 960 ms. A note of the rest uses the 10 seconds up.
+	if rec := serve(w.api, messageRequest(t, "/v1/rooms/"+room+"/messages", w.tokens["ada"], "hello", "9040", wavBytes(200))); rec.Code != http.StatusCreated {
+		t.Fatalf("a note: status %d, body %s", rec.Code, rec.Body)
+	}
+	audio := w.api.Audio.(*fakeAudio)
+	before := len(audio.keys())
+	rec := speak()
+	if rec.Code != http.StatusTooManyRequests || errorCode(rec.Body.Bytes()) != "trial_limit_reached" {
+		t.Errorf("past the minutes: status %d, body %s; want 429 trial_limit_reached", rec.Code, rec.Body)
+	}
+	if after := len(audio.keys()); after != before {
+		t.Errorf("the refused request left its copy of the voice: %d files, want %d", after, before)
+	}
+
+	var got subscriptionResponse
+	if err := json.Unmarshal(w.do(http.MethodGet, "/v1/me/subscription", "ada", "").Body.Bytes(), &got); err != nil {
+		t.Fatal(err)
+	}
+	if got.Usage == nil || got.Usage.Period != "trial" || got.Usage.VoiceMS != 10_000 {
+		t.Errorf("usage = %+v, want the note and the speech in the trial's minutes", got.Usage)
+	}
+}
+
+func TestUsageOverTheDayAndWhenNothingCanBeSent(t *testing.T) {
+	// A server that takes no purchases still has its daily limits.
+	w := newRoomsWorldWithLimits(t, map[string]string{"ada": "en", "rosa": "es"}, rooms.Limits{VoiceMS: 600_000, Texts: 100})
+	room := w.open(t, "ada", "rosa")
+	w.sendText(t, room, "ada", "hello")
+	var got subscriptionResponse
+	if err := json.Unmarshal(w.do(http.MethodGet, "/v1/me/subscription", "ada", "").Body.Bytes(), &got); err != nil {
+		t.Fatal(err)
+	}
+	if want := (usageResponse{Period: "day", VoiceMSLimit: 600_000, Texts: 1, TextsLimit: 100}); got.Usage == nil || *got.Usage != want {
+		t.Errorf("usage = %+v, want %+v", got.Usage, want)
+	}
+
+	// Without the trial or a subscription, there is nothing to show but the paywall.
+	billed, _, _ := billedWorld(t, billing.Access{State: billing.StateExpired})
+	got = subscriptionResponse{}
+	if err := json.Unmarshal(billed.do(http.MethodGet, "/v1/me/subscription", "ada", "").Body.Bytes(), &got); err != nil {
+		t.Fatal(err)
+	}
+	if got.Usage != nil {
+		t.Errorf("usage = %+v, want none", got.Usage)
 	}
 }
 

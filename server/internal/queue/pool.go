@@ -449,6 +449,9 @@ func (p *Pool) synthesize(ctx context.Context, job Job) (record func(context.Con
 		return nil, err
 	}
 
+	// Measured before it is stored: storing reads the buffer empty.
+	length := speechMS(speech.Bytes(), job.Text)
+
 	// A fresh random name per attempt, so a retry never overwrites audio
 	// that an earlier attempt may have handed out.
 	resultKey := rand.Text() + ".wav"
@@ -457,7 +460,7 @@ func (p *Pool) synthesize(ctx context.Context, job Job) (record func(context.Con
 	}
 
 	return func(ctx context.Context) error {
-		err := p.store.CompleteSynthesis(ctx, job, resultKey)
+		err := p.store.CompleteSynthesis(ctx, job, resultKey, length)
 		if err != nil {
 			// The job was not marked done, so nothing points at this file.
 			_ = p.audio.Delete(resultKey)

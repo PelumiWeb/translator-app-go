@@ -206,12 +206,55 @@ func TestTheTrialsCapIsCountedFromItsStart(t *testing.T) {
 		}
 	}
 
-	voiceMS, texts, err := w.rooms.SentSince(ctx, ada, since)
-	if err != nil || voiceMS != 5000 || texts != 1 {
-		t.Errorf("SentSince = %d ms, %d texts (%v); want 5000 and 1, without the note before the trial", voiceMS, texts, err)
+	usage, err := w.rooms.Usage(ctx, ada, trial)
+	want := Usage{Trial: true, VoiceMS: 5000, VoiceMSLimit: 5000, Texts: 1, TextsLimit: 1}
+	if err != nil || usage != want {
+		t.Errorf("Usage = %+v (%v); want %+v, without the note before the trial", usage, err, want)
 	}
 	// Without the trial, the daily limit applies again: more is allowed.
 	if _, _, err := w.rooms.AddMessage(ctx, textMessage(room, ada, "t3")); err != nil {
 		t.Errorf("after the trial: %v", err)
+	}
+}
+
+// In the trial, the interpreter's speech in the person's voice counts with
+// their voice notes (ADR 0034, addendum); the daily limits count notes alone.
+func TestTheInterpretersSpeechCountsInTheTrialOnly(t *testing.T) {
+	w := newLimitedWorld(t, Limits{VoiceMS: 5000, Texts: 100})
+	ctx := context.Background()
+	ada, rosa := w.user(t, "ada", "en"), w.user(t, "rosa", "es")
+	room := w.open(t, ada, rosa)
+	var since time.Time
+	if err := w.db.QueryRow(ctx, `SELECT now() - interval '1 second'`).Scan(&since); err != nil {
+		t.Fatal(err)
+	}
+	trial := &Allowance{Since: since, VoiceMS: 5000, Texts: 50}
+
+	// Three seconds of the interpreter's speech, made.
+	if _, err := w.db.Exec(ctx, `INSERT INTO interpreter_speech (user_id, speech_ms, created_at) VALUES ($1, 3000, now())`, ada); err != nil {
+		t.Fatal(err)
+	}
+	inTrial := func(m NewMessage) NewMessage {
+		m.RoomID, m.SenderID, m.Trial = room, ada, trial
+		return m
+	}
+	if _, _, err := w.rooms.AddMessage(ctx, inTrial(voiceNote("", "", 2500, "v1"))); !errors.Is(err, ErrTrialLimit) {
+		t.Errorf("a note past what the interpreter left: err = %v, want ErrTrialLimit", err)
+	}
+	if _, _, err := w.rooms.AddMessage(ctx, inTrial(voiceNote("", "", 2000, "v2"))); err != nil {
+		t.Errorf("a note within it: %v", err)
+	}
+	usage, err := w.rooms.Usage(ctx, ada, trial)
+	if want := (Usage{Trial: true, VoiceMS: 5000, VoiceMSLimit: 5000, TextsLimit: 50}); err != nil || usage != want {
+		t.Errorf("Usage in the trial = %+v (%v), want %+v", usage, err, want)
+	}
+
+	// Out of the trial, only the 2 seconds of notes count against the day's 5.
+	if _, _, err := w.rooms.AddMessage(ctx, voiceNote(room, ada, 3000, "v3")); err != nil {
+		t.Errorf("a note within the daily limit: %v", err)
+	}
+	usage, err = w.rooms.Usage(ctx, ada, nil)
+	if want := (Usage{VoiceMS: 5000, VoiceMSLimit: 5000, TextsLimit: 100}); err != nil || usage != want {
+		t.Errorf("Usage over the day = %+v (%v), want %+v", usage, err, want)
 	}
 }

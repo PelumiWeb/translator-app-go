@@ -38,7 +38,9 @@ type createJobResponse struct {
 // in; whose job it is is not recorded.
 func (a *API) handleCreateJob(w http.ResponseWriter, r *http.Request, user accounts.User, _ string) {
 	// The interpreter's work on the server needs the trial or a subscription,
-	// as sending does. Its cap is the monthly budget (checkpoint 18.12).
+	// as sending does. Writing words down is not counted against the trial's
+	// minutes, the speech made from them is (handleCreateSpeech); the monthly
+	// budget (checkpoint 18.12) is to bound the rest.
 	if _, ok := a.mayUse(w, r, user); !ok {
 		return
 	}

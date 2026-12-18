@@ -7,6 +7,632 @@
     "@%@" : {
       "shouldTranslate" : false
     },
+    "During the free week, we keep how long each piece of Face to face's speech in your voice was, and when, to count the minutes it includes. Not its words." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خلال الأسبوع المجاني، نحتفظ بمدة كل مقطع من كلام «وجهًا لوجه» بصوتك ووقته، لنحسب الدقائق التي يشملها. لا نحتفظ بكلماته."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Während der Gratiswoche speichern wir, wie lang jeder Teil der Sprache von Gegenüber mit deiner Stimme war und wann, um die enthaltenen Minuten zu zählen. Nicht die Worte."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durante la semana gratis, guardamos cuánto duró cada fragmento de Cara a cara con tu voz, y cuándo, para contar los minutos que incluye. No sus palabras."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendant la semaine gratuite, nous gardons la durée de chaque passage de Face à face avec votre voix, et quand il a eu lieu, pour compter les minutes incluses. Pas ses mots."
+          }
+        },
+        "ha" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A lokacin makon kyauta, muna adana tsawon kowane yanki na maganar Fuska da fuska da muryarku, da lokacinsa, don ƙirga mintunan da ya ƙunsa. Ba kalmominsa ba."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मुफ़्त हफ़्ते के दौरान, हम आपकी आवाज़ में आमने-सामने की हर बोली की लंबाई और समय रखते हैं, ताकि उसमें शामिल मिनट गिने जा सकें। उसके शब्द नहीं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selama minggu gratis, kami menyimpan durasi setiap bagian ucapan Tatap muka dengan suaramu, dan kapan, untuk menghitung menit yang termasuk. Bukan kata-katanya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durante la settimana gratuita, conserviamo quanto è durata ogni parte del parlato di Faccia a faccia con la tua voce, e quando, per contare i minuti inclusi. Non le parole."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無料の1週間のあいだ、含まれる時間を数えるために、対面であなたの声で話した各部分の長さと日時を保存します。言葉は保存しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무료 1주 동안, 포함된 시간을 계산하기 위해 대면에서 내 목소리로 말한 각 부분의 길이와 시각을 보관해요. 말한 내용은 보관하지 않아요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tijdens de gratis week bewaren we hoe lang elk stuk spraak van Oog in oog met jouw stem was, en wanneer, om de minuten te tellen die erin zitten. Niet de woorden."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W darmowym tygodniu przechowujemy, jak długo trwał każdy fragment mowy Twarzą w twarz twoim głosem i kiedy, aby liczyć zawarte w nim minuty. Nie jego słowa."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durante a semana grátis, guardamos quanto durou cada trecho da fala do Cara a cara com a sua voz, e quando, para contar os minutos incluídos. Não as palavras."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Во время бесплатной недели мы храним длительность и время каждого фрагмента речи «Лицом к лицу» вашим голосом, чтобы считать включённые минуты. Но не слова."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wakati wa wiki ya bure, tunahifadhi muda wa kila kipande cha usemi wa Ana kwa ana kwa sauti yako, na wakati wake, ili kuhesabu dakika zilizojumuishwa. Si maneno yake."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz hafta boyunca, içerdiği dakikaları saymak için Yüz yüze'nin senin sesinle yaptığı her konuşmanın ne kadar sürdüğünü ve ne zaman olduğunu saklarız. Sözlerini değil."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Під час безкоштовного тижня ми зберігаємо тривалість і час кожного фрагмента мовлення «Віч-на-віч» вашим голосом, щоб рахувати включені хвилини. Але не слова."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trong tuần miễn phí, chúng tôi lưu độ dài và thời điểm của mỗi đoạn nói bằng giọng của bạn trong Trực tiếp, để tính số phút được bao gồm. Không lưu lời nói."
+          }
+        },
+        "yo" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nínú ọ̀sẹ̀ ọ̀fẹ́, a máa ń tọ́jú bí ọ̀rọ̀ kọ̀ọ̀kan tí Ojú sí ojú sọ ní ohùn rẹ ṣe gùn tó, àti ìgbà tí ó jẹ́, láti ka ìṣẹ́jú tí ó ní nínú. Kì í ṣe àwọn ọ̀rọ̀ rẹ̀."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在免费试用周内，我们会保存面对面用你的声音说出的每段话的时长和时间，用来计算其中包含的分钟数。不保存说的内容。"
+          }
+        }
+      }
+    },
+    "Face to face counts only when it speaks in your voice." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُحتسب «وجهًا لوجه» فقط عندما يتحدث بصوتك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gegenüber zählt nur, wenn es mit deiner Stimme spricht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cara a cara solo cuenta cuando habla con tu voz."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face à face ne compte que lorsqu'il parle avec votre voix."
+          }
+        },
+        "ha" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuska da fuska yana ƙirguwa ne kawai idan ya yi magana da muryarku."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आमने-सामने तभी गिना जाता है जब वह आपकी आवाज़ में बोलता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tatap muka hanya dihitung saat berbicara dengan suaramu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faccia a faccia conta solo quando parla con la tua voce."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "対面は、あなたの声で話すときだけカウントされます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "대면은 내 목소리로 말할 때만 계산돼요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oog in oog telt alleen als het met jouw stem spreekt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twarzą w twarz liczy się tylko wtedy, gdy mówi twoim głosem."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cara a cara só conta quando fala com a sua voz."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Лицом к лицу» учитывается, только когда говорит ваш голос."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana kwa ana huhesabiwa tu inapozungumza kwa sauti yako."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yüz yüze yalnızca senin sesinle konuştuğunda sayılır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Віч-на-віч» враховується, лише коли говорить ваш голос."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trực tiếp chỉ được tính khi nói bằng giọng của bạn."
+          }
+        },
+        "yo" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ojú sí ojú máa ń kà nìkan nígbà tí ó bá ń sọ̀rọ̀ ní ohùn rẹ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "面对面只有在用你的声音说话时才计入。"
+          }
+        }
+      }
+    },
+    "Messages" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرسائل النصية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Textnachrichten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensajes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messages"
+          }
+        },
+        "ha" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saƙonni"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "संदेश"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messaggi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メッセージ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "메시지"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekstberichten"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiadomości tekstowe"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensagens"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текстовые сообщения"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ujumbe"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesajlar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текстові повідомлення"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tin nhắn"
+          }
+        },
+        "yo" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ìfiranṣẹ́"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文字消息"
+          }
+        }
+      }
+    },
+    "%@ of %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ من %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ von %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ de %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ sur %2$@"
+          }
+        },
+        "ha" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ cikin %2$@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ में से %1$@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ dari %2$@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ su %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@中 %1$@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ 중 %1$@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ van %2$@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ z %2$@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ de %2$@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ из %2$@"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ kati ya %2$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ / %2$@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ з %2$@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ trên %2$@"
+          }
+        },
+        "yo" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ nínú %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已用 %1$@，共 %2$@"
+          }
+        }
+      }
+    },
+    "Sent in the last 24 hours" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما أرسلته في آخر 24 ساعة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den letzten 24 Stunden gesendet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviado en las últimas 24 horas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyé ces dernières 24 heures"
+          }
+        },
+        "ha" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abin da kuka aika a cikin awanni 24 da suka wuce"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पिछले 24 घंटों में भेजा गया"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terkirim dalam 24 jam terakhir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inviato nelle ultime 24 ore"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "過去24時間に送った分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지난 24시간 동안 보낸 양"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verstuurd in de afgelopen 24 uur"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wysłane w ciągu ostatnich 24 godzin"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviado nas últimas 24 horas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправлено за последние 24 часа"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ulichotuma katika saa 24 zilizopita"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son 24 saatte gönderilen"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Надіслано за останні 24 години"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã gửi trong 24 giờ qua"
+          }
+        },
+        "yo" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohun tí o fi ránṣẹ́ ní wákàtí 24 sẹ́yìn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "过去 24 小时已发送"
+          }
+        }
+      }
+    },
     "@%@ · speaks %@" : {
       "localizations" : {
         "ar" : {
@@ -505,6 +1131,378 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 需要使用你的麦克风"
+          }
+        }
+      }
+    },
+    "Used in your free week" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما استخدمته في أسبوعك المجاني"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In deiner Gratiswoche genutzt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usado en tu semana gratis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisé pendant votre semaine gratuite"
+          }
+        },
+        "ha" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abin da kuka yi amfani da shi a makon kyautarku"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके मुफ़्त हफ़्ते में इस्तेमाल"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terpakai di minggu gratismu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usato nella settimana gratuita"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無料の1週間で使った分"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무료 1주 동안 사용한 양"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruikt in je gratis week"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wykorzystane w darmowym tygodniu"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usado na sua semana grátis"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Использовано за бесплатную неделю"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ulichotumia katika wiki yako ya bure"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz haftanda kullanılan"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Використано за безкоштовний тиждень"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã dùng trong tuần miễn phí"
+          }
+        },
+        "yo" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohun tí o ti lò nínú ọ̀sẹ̀ ọ̀fẹ́ rẹ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免费试用周已用"
+          }
+        }
+      }
+    },
+    "Voice notes" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرسائل الصوتية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprachnachrichten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notas de voz"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notes vocales"
+          }
+        },
+        "ha" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saƙonnin murya"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वॉइस नोट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesan suara"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note vocali"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ボイスメッセージ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음성 메시지"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spraakberichten"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiadomości głosowe"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notas de voz"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Голосовые сообщения"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ujumbe wa sauti"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sesli mesajlar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Голосові повідомлення"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tin nhắn thoại"
+          }
+        },
+        "yo" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ìfiranṣẹ́ ohùn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "语音消息"
+          }
+        }
+      }
+    },
+    "Voice notes and Face to face" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرسائل الصوتية ووجهًا لوجه"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprachnachrichten und Gegenüber"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notas de voz y Cara a cara"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notes vocales et Face à face"
+          }
+        },
+        "ha" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saƙonnin murya da Fuska da fuska"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वॉइस नोट और आमने-सामने"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesan suara dan Tatap muka"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note vocali e Faccia a faccia"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ボイスメッセージと対面"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음성 메시지와 대면"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spraakberichten en Oog in oog"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiadomości głosowe i Twarzą w twarz"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notas de voz e Cara a cara"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Голосовые сообщения и «Лицом к лицу»"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ujumbe wa sauti na Ana kwa ana"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sesli mesajlar ve Yüz yüze"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Голосові повідомлення і «Віч-на-віч»"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tin nhắn thoại và Trực tiếp"
+          }
+        },
+        "yo" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ìfiranṣẹ́ ohùn àti Ojú sí ojú"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "语音消息和面对面"
           }
         }
       }
@@ -47636,6 +48634,378 @@
         }
       }
     },
+    "Your free week" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أسبوعك المجاني"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Gratiswoche"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu semana gratis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre semaine gratuite"
+          }
+        },
+        "ha" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makon kyautarku"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका मुफ़्त हफ़्ता"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minggu gratismu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua settimana gratuita"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無料の1週間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무료 1주"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je gratis week"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój darmowy tydzień"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua semana grátis"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваша бесплатная неделя"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiki yako ya bure"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz haftan"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш безкоштовний тиждень"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuần miễn phí của bạn"
+          }
+        },
+        "yo" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ọ̀sẹ̀ ọ̀fẹ́ rẹ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的免费试用周"
+          }
+        }
+      }
+    },
+    "Your free week includes 10 minutes in your voice, for voice notes and Face to face, and 50 messages." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يشمل أسبوعك المجاني 10 دقائق بصوتك للرسائل الصوتية و«وجهًا لوجه»، و50 رسالة نصية."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Gratiswoche umfasst 10 Minuten mit deiner Stimme, für Sprachnachrichten und Gegenüber, und 50 Textnachrichten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu semana gratis incluye 10 minutos con tu voz, para notas de voz y Cara a cara, y 50 mensajes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre semaine gratuite comprend 10 minutes avec votre voix, pour les notes vocales et Face à face, et 50 messages."
+          }
+        },
+        "ha" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makon kyautarku ya haɗa da minti 10 da muryarku, don saƙonnin murya da Fuska da fuska, da saƙonni 50."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके मुफ़्त हफ़्ते में आपकी आवाज़ में 10 मिनट, वॉइस नोट और आमने-सामने के लिए, और 50 संदेश शामिल हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minggu gratismu mencakup 10 menit dengan suaramu, untuk pesan suara dan Tatap muka, serta 50 pesan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La settimana gratuita include 10 minuti con la tua voce, per note vocali e Faccia a faccia, e 50 messaggi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無料の1週間には、ボイスメッセージと対面で使えるあなたの声10分と、メッセージ50件が含まれます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무료 1주에는 음성 메시지와 대면에 쓸 수 있는 내 목소리 10분과 메시지 50개가 포함돼요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je gratis week bevat 10 minuten met je stem, voor spraakberichten en Oog in oog, en 50 tekstberichten."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darmowy tydzień obejmuje 10 minut twoim głosem, na wiadomości głosowe i Twarzą w twarz, oraz 50 wiadomości tekstowych."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua semana grátis inclui 10 minutos com a sua voz, para notas de voz e Cara a cara, e 50 mensagens."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бесплатная неделя включает 10 минут вашим голосом, для голосовых сообщений и «Лицом к лицу», и 50 текстовых сообщений."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiki yako ya bure inajumuisha dakika 10 kwa sauti yako, kwa ujumbe wa sauti na Ana kwa ana, na ujumbe 50."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz haftan, sesli mesajlar ve Yüz yüze için kendi sesinle 10 dakika ve 50 mesaj içerir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Безкоштовний тиждень включає 10 хвилин вашим голосом, для голосових повідомлень і «Віч-на-віч», і 50 текстових повідомлень."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuần miễn phí gồm 10 phút bằng giọng của bạn, cho tin nhắn thoại và Trực tiếp, cùng 50 tin nhắn."
+          }
+        },
+        "yo" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ọ̀sẹ̀ ọ̀fẹ́ rẹ ní ìṣẹ́jú 10 ní ohùn rẹ, fún ìfiranṣẹ́ ohùn àti Ojú sí ojú, àti ìfiranṣẹ́ 50 nínú."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免费试用周包含 10 分钟你的声音（用于语音消息和面对面）和 50 条文字消息。"
+          }
+        }
+      }
+    },
+    "Your free week's minutes in your voice are used. Your voice comes back when your subscription starts." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدمت دقائق أسبوعك المجاني بصوتك. سيعود صوتك عند بدء اشتراكك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Minuten deiner Gratiswoche mit deiner Stimme sind aufgebraucht. Deine Stimme ist wieder da, wenn dein Abo beginnt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has usado los minutos con tu voz de tu semana gratis. Tu voz vuelve cuando empiece tu suscripción."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les minutes avec votre voix de votre semaine gratuite sont utilisées. Votre voix revient au début de votre abonnement."
+          }
+        },
+        "ha" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun yi amfani da mintunan makon kyautarku da muryarku. Muryarku za ta dawo idan rajistarku ta fara."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके मुफ़्त हफ़्ते के आपकी आवाज़ वाले मिनट खत्म हो गए हैं। सदस्यता शुरू होने पर आपकी आवाज़ लौट आएगी।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menit dengan suaramu di minggu gratis sudah habis. Suaramu kembali saat langgananmu dimulai."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai usato i minuti con la tua voce della settimana gratuita. La tua voce torna quando inizia l'abbonamento."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無料の1週間で使えるあなたの声の時間を使い切りました。サブスクリプションが始まると、あなたの声に戻ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무료 1주 동안 쓸 수 있는 내 목소리 시간을 모두 썼어요. 구독이 시작되면 내 목소리가 돌아와요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De minuten met je stem uit je gratis week zijn op. Je stem komt terug als je abonnement begint."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minuty twoim głosem z darmowego tygodnia się skończyły. Twój głos wróci, gdy zacznie się subskrypcja."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você usou os minutos com a sua voz da semana grátis. Sua voz volta quando sua assinatura começar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Минуты вашим голосом в бесплатной неделе закончились. Ваш голос вернётся, когда начнётся подписка."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umetumia dakika za sauti yako za wiki ya bure. Sauti yako itarudi usajili wako utakapoanza."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz haftandaki kendi sesinle konuşma dakikaların bitti. Aboneliğin başlayınca sesin geri gelir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хвилини вашим голосом у безкоштовному тижні закінчилися. Ваш голос повернеться, коли почнеться підписка."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn đã dùng hết số phút bằng giọng của mình trong tuần miễn phí. Giọng của bạn sẽ trở lại khi gói đăng ký bắt đầu."
+          }
+        },
+        "yo" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ti lo ìṣẹ́jú ohùn rẹ tí ọ̀sẹ̀ ọ̀fẹ́ fún ọ. Ohùn rẹ yóò padà nígbà tí ìforúkọsílẹ̀ rẹ bá bẹ̀rẹ̀."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免费试用周中用你声音的分钟数已用完。订阅开始后，你的声音就会回来。"
+          }
+        }
+      }
+    },
     "You're subscribed" : {
       "localizations" : {
         "ar" : {
@@ -48624,130 +49994,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的免费试用周已开始"
-          }
-        }
-      }
-    },
-    "Your free week includes 10 minutes of voice notes and 50 messages." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يشمل أسبوعك المجاني 10 دقائق من الرسائل الصوتية و50 رسالة نصية."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deine Gratiswoche umfasst 10 Minuten Sprachnachrichten und 50 Textnachrichten."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu semana gratis incluye 10 minutos de notas de voz y 50 mensajes."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre semaine gratuite comprend 10 minutes de notes vocales et 50 messages."
-          }
-        },
-        "ha" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Makon kyautarku ya haɗa da minti 10 na saƙonnin murya da saƙonni 50."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपके मुफ़्त हफ़्ते में 10 मिनट के वॉइस नोट और 50 संदेश शामिल हैं।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Minggu gratismu mencakup 10 menit pesan suara dan 50 pesan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La settimana gratuita include 10 minuti di note vocali e 50 messaggi."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無料の1週間には、ボイスメッセージ10分とメッセージ50件が含まれます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "무료 1주에는 음성 메시지 10분과 메시지 50개가 포함돼요."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Je gratis week bevat 10 minuten spraakberichten en 50 tekstberichten."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Darmowy tydzień obejmuje 10 minut wiadomości głosowych i 50 wiadomości tekstowych."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sua semana grátis inclui 10 minutos de notas de voz e 50 mensagens."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Бесплатная неделя включает 10 минут голосовых сообщений и 50 текстовых."
-          }
-        },
-        "sw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wiki yako ya bure inajumuisha dakika 10 za ujumbe wa sauti na ujumbe 50."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ücretsiz haftan 10 dakika sesli mesaj ve 50 mesaj içerir."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Безкоштовний тиждень включає 10 хвилин голосових повідомлень і 50 текстових."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tuần miễn phí gồm 10 phút tin nhắn thoại và 50 tin nhắn."
-          }
-        },
-        "yo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ọ̀sẹ̀ ọ̀fẹ́ rẹ ní ìṣẹ́jú 10 ìfiranṣẹ́ ohùn àti ìfiranṣẹ́ 50 nínú."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "免费试用周包含 10 分钟语音消息和 50 条文字消息。"
           }
         }
       }

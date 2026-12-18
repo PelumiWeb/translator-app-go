@@ -464,28 +464,47 @@ func (s *Store) AddMessage(ctx context.Context, m NewMessage) (message Message, 
 	return message, created, err
 }
 
+// The amounts the limits count, each for one person ($1). The daily ones are
+// over a rolling day, not a calendar one, so a limit means the same in every
+// time zone; now() is when the transaction began, which is a new message's
+// created_at too. The trial's are from its start ($2), and its voice is the
+// voice_use view (migration 0015): voice notes and the interpreter's speech
+// in the person's voice, which the trial counts together (ADR 0034).
+const (
+	voiceToday = `SELECT coalesce(sum(duration_ms), 0) FROM messages
+		WHERE sender_id = $1 AND kind = 'voice' AND created_at > now() - interval '24 hours'`
+	textsToday = `SELECT count(*) FROM messages
+		WHERE sender_id = $1 AND kind = 'text' AND created_at > now() - interval '24 hours'`
+	voiceInTrial = `SELECT coalesce(sum(ms), 0) FROM voice_use WHERE user_id = $1 AND created_at >= $2`
+	textsInTrial = `SELECT count(*) FROM messages WHERE sender_id = $1 AND kind = 'text' AND created_at >= $2`
+)
+
 // withinLimits checks what the sender has sent in the last 24 hours, or in
-// the trial when trial is set, counting the message just added. A rolling
-// day, not a calendar one, so the limit means the same in every time zone.
+// the trial when trial is set, counting the message just added.
 func (s *Store) withinLimits(ctx context.Context, tx pgx.Tx, senderID, kind string, trial *Allowance) error {
-	voice, texts := s.limits.VoiceMS, s.limits.Texts
-	// now() is when this transaction began, which is the new message's created_at too.
-	window, args := "created_at > now() - interval '24 hours'", []any{senderID, kind}
-	voiceRefusal, textRefusal := ErrVoiceLimit, ErrTextLimit
-	if trial != nil {
-		voice, texts = trial.VoiceMS, trial.Texts
-		window, args = "created_at >= $3", append(args, trial.Since)
-		voiceRefusal, textRefusal = ErrTrialLimit, ErrTrialLimit
-	}
-	limit, sum, refusal := voice, "coalesce(sum(duration_ms), 0)", voiceRefusal
-	if kind == KindText {
-		limit, sum, refusal = texts, "count(*)", textRefusal
+	var (
+		limit   int
+		query   string
+		args    = []any{senderID}
+		refusal error
+	)
+	switch {
+	case trial != nil && kind == KindText:
+		limit, query, refusal = trial.Texts, textsInTrial, ErrTrialLimit
+		args = append(args, trial.Since)
+	case trial != nil:
+		limit, query, refusal = trial.VoiceMS, voiceInTrial, ErrTrialLimit
+		args = append(args, trial.Since)
+	case kind == KindText:
+		limit, query, refusal = s.limits.Texts, textsToday, ErrTextLimit
+	default:
+		limit, query, refusal = s.limits.VoiceMS, voiceToday, ErrVoiceLimit
 	}
 	if limit == 0 {
 		return nil
 	}
 	var used int
-	if err := tx.QueryRow(ctx, `SELECT `+sum+` FROM messages WHERE sender_id = $1 AND kind = $2 AND `+window, args...).Scan(&used); err != nil {
+	if err := tx.QueryRow(ctx, query, args...).Scan(&used); err != nil {
 		return err
 	}
 	if used > limit {
@@ -494,18 +513,33 @@ func (s *Store) withinLimits(ctx context.Context, tx pgx.Tx, senderID, kind stri
 	return nil
 }
 
-// SentSince adds up what userID has sent since a time: the length of their
-// voice notes, and the number of their text messages. It is what the trial's
-// cap counts, for the phone to say what is left.
-func (s *Store) SentSince(ctx context.Context, userID string, since time.Time) (voiceMS, texts int, err error) {
-	err = s.db.QueryRow(ctx, `
-		SELECT coalesce(sum(duration_ms) FILTER (WHERE kind = 'voice'), 0), count(*) FILTER (WHERE kind = 'text')
-		FROM messages WHERE sender_id = $1 AND created_at >= $2`, userID, since,
-	).Scan(&voiceMS, &texts)
-	if err != nil {
-		return 0, 0, fmt.Errorf("adding up what was sent: %w", err)
+// Usage is how much of their limits a person has used, for the phone to
+// show. A limit of 0 means there is none of that kind.
+type Usage struct {
+	// Trial is true when it is counted over the free trial, where the
+	// interpreter's speech counts with voice notes. Otherwise it is over the
+	// last 24 hours, and voice notes alone.
+	Trial        bool
+	VoiceMS      int
+	VoiceMSLimit int
+	Texts        int
+	TextsLimit   int
+}
+
+// Usage adds up what userID has used of the limits that hold for them: the
+// trial's allowance when trial is set, otherwise the daily limits.
+func (s *Store) Usage(ctx context.Context, userID string, trial *Allowance) (Usage, error) {
+	u := Usage{VoiceMSLimit: s.limits.VoiceMS, TextsLimit: s.limits.Texts}
+	voice, texts, args := voiceToday, textsToday, []any{userID}
+	if trial != nil {
+		u = Usage{Trial: true, VoiceMSLimit: trial.VoiceMS, TextsLimit: trial.Texts}
+		voice, texts, args = voiceInTrial, textsInTrial, append(args, trial.Since)
 	}
-	return voiceMS, texts, nil
+	err := s.db.QueryRow(ctx, `SELECT (`+voice+`), (`+texts+`)`, args...).Scan(&u.VoiceMS, &u.Texts)
+	if err != nil {
+		return Usage{}, fmt.Errorf("adding up what was used: %w", err)
+	}
+	return u, nil
 }
 
 // Retry tries again to deliver the renditions of a message that failed. Only

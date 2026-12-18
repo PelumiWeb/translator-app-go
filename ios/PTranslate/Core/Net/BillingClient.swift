@@ -17,14 +17,26 @@ struct Standing: Decodable, Equatable, Sendable {
         }
     }
 
-    /// What is left of the free trial's cap.
-    struct TrialLeft: Decodable, Equatable, Sendable {
-        let voiceMSLeft: Int
-        let textsLeft: Int
+    /// How much of their limits the user has used. A limit of 0 means there is none of that kind.
+    struct Usage: Decodable, Equatable, Sendable {
+        enum Period: String, Decodable, Sendable {
+            /// Counted from the free trial's start; Face to face's speech in the user's voice counts with voice notes.
+            case trial
+            /// The last 24 hours, voice notes alone.
+            case day
+        }
+
+        let period: Period
+        let voiceMS: Int
+        let voiceMSLimit: Int
+        let texts: Int
+        let textsLimit: Int
 
         enum CodingKeys: String, CodingKey {
-            case voiceMSLeft = "voice_ms_left"
-            case textsLeft = "texts_left"
+            case period, texts
+            case voiceMS = "voice_ms"
+            case voiceMSLimit = "voice_ms_limit"
+            case textsLimit = "texts_limit"
         }
     }
 
@@ -34,14 +46,15 @@ struct Standing: Decodable, Equatable, Sendable {
     /// When the trial, the period or the grace period ends.
     let until: Date?
     let renews: Bool
-    let trial: TrialLeft?
+    /// Nil when the user may not send at all, when there are no limits, and from a server that does not say.
+    let usage: Usage?
 
-    init(required: Bool, state: State, until: Date? = nil, renews: Bool = false, trial: TrialLeft? = nil) {
+    init(required: Bool, state: State, until: Date? = nil, renews: Bool = false, usage: Usage? = nil) {
         self.required = required
         self.state = state
         self.until = until
         self.renews = renews
-        self.trial = trial
+        self.usage = usage
     }
 
     init(from decoder: any Decoder) throws {
@@ -50,11 +63,12 @@ struct Standing: Decodable, Equatable, Sendable {
         state = try container.decodeIfPresent(State.self, forKey: .state) ?? .none
         until = try container.decodeIfPresent(Date.self, forKey: .until)
         renews = try container.decodeIfPresent(Bool.self, forKey: .renews) ?? false
-        trial = try container.decodeIfPresent(TrialLeft.self, forKey: .trial)
+        // A period from a newer server leaves the usage out rather than failing the whole answer.
+        usage = try? container.decodeIfPresent(Usage.self, forKey: .usage)
     }
 
     enum CodingKeys: String, CodingKey {
-        case required, state, until, renews, trial
+        case required, state, until, renews, usage
     }
 
     /// Subscribed, in the trial, or in the grace period.

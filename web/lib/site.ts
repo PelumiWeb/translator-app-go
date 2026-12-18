@@ -271,7 +271,7 @@ export const FAQ: Question[] = [
   },
   {
     question: "I reached the limit",
-    answer: `Each person can send 10 minutes of voice notes and 100 text messages in any 24 hours. Past that, your note waits on its card, and you can send it later. During testing, translation also runs on a small monthly allowance shared by every tester. If it runs out, translation stops for everyone until the next month. It’s a test, and we’re watching it.`,
+    answer: `Each person can send 10 minutes of voice notes and 100 text messages in any 24 hours. On iPhone, Profile shows how much you’ve sent. Past that, your note waits on its card, and you can send it later. During testing, translation also runs on a small monthly allowance shared by every tester. If it runs out, translation stops for everyone until the next month. It’s a test, and we’re watching it.`,
   },
   {
     question: "How do I leave?",

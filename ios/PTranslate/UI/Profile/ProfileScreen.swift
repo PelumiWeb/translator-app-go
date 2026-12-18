@@ -7,7 +7,8 @@ enum ProfileDestination: Hashable {
 }
 
 /// You: who the user is and how their people hear them, under the slab; then their voice, what is kept of it, the
-/// profile, the plan, privacy, the advanced controls and the account, in grouped cards.
+/// profile, the plan, how much of their limits they have used, privacy, the advanced controls and the account, in
+/// grouped cards.
 struct ProfileScreen: View {
     let viewModel: ProfileViewModel
     let translate: TranslateViewModel
@@ -40,6 +41,9 @@ struct ProfileScreen: View {
                     }
                     if let standing = subscriptions.standing, standing.required || standing.state != .none {
                         plan(standing)
+                    }
+                    if let usage = subscriptions.standing?.usage {
+                        UsageCard(usage: usage)
                     }
                     group("Privacy") {
                         row("What we keep, and why", to: .privacy)
@@ -78,6 +82,8 @@ struct ProfileScreen: View {
         .toolbar(.hidden, for: .navigationBar)
         .disabled(viewModel.busy)
         .task { await viewModel.refresh() }
+        // What is used changes with every note sent, so it is asked for each time the tab opens.
+        .task { await subscriptions.refresh() }
         .onChange(of: viewModel.playingVoice) { _, playing in playStarted = playing ? .now : nil }
         .paywall(isPresented: $paywall, subscriptions: subscriptions)
         .manageSubscriptionsSheet(isPresented: $managing)

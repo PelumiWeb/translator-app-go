@@ -80,6 +80,10 @@ export default function Privacy() {
         voice and recordings are deleted when the work is done, and the speech made from them within an hour. The words
         can stay in the server&rsquo;s records, not linked to your account.
       </p>
+      <p>
+        During the free week, we keep how long each piece of the interpreter&rsquo;s speech in your voice was, and
+        when, to count the minutes the free week includes. Not its words.
+      </p>
 
       <h2>Notifications</h2>
       <p>
@@ -160,6 +164,7 @@ export default function Privacy() {
         <li>A reported message: with its report, until we have looked into it.</li>
         <li>A subscription&rsquo;s record: as the record of what was paid, after it ends too.</li>
         <li>Recordings and copies of your voice sent for the interpreter: until the work is done. Its speech: an hour.</li>
+        <li>How long the interpreter&rsquo;s speech was, in the free week: until you delete your account.</li>
         <li>The waitlist: until {APP_NAME} is out and we&rsquo;ve told you, or until you ask.</li>
         <li>Deleted data can stay in the database&rsquo;s automatic backups for up to 35 days, until they are replaced.</li>
       </ul>

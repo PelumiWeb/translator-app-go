@@ -166,6 +166,18 @@ struct RemoteSpeechSynthesizerTests {
         #expect(server.requestCount == 1)
     }
 
+    @Test func minutesUsedUpAreSaidApartAndNotAskedAgain() async {
+        server.enqueue(.json(
+            status: 429,
+            body: #"{"error":{"code":"trial_limit_reached","message":"you have used the free trial's minutes in your voice"}}"#
+        ))
+
+        await #expect(throws: SpeechError(message: "you have used the free trial's minutes in your voice", allowanceUsed: true)) {
+            try await speak(with: synthesizer)
+        }
+        #expect(server.requestCount == 1)
+    }
+
     @Test func aServerWithNoVoiceEngineIsNotAskedAgain() async {
         server.enqueue(.json(
             status: 501,

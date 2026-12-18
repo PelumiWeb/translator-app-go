@@ -142,3 +142,42 @@ it. The owner chose senders only.
   settings, and the budget is the backstop.
 - Android has no paywall yet. With `BILLING=on`, an Android phone can no
   longer send. Android is not offered to anyone until milestone 22.
+
+## Addendum, 2026-12-16: the interpreter in the trial's minutes, and what is used, on Profile
+
+The owner asked for the interpreter's work to count against the trial's cap,
+after an estimate of what a trial costs: about 25 cents at most within the
+cap, but the interpreter's speech in the person's voice was not counted, so a
+heavy trial could cost several dollars. They also asked for Profile to show
+how much of their limits a person has used.
+
+**The trial's 10 minutes are minutes in the person's voice:** voice notes,
+and Face to face speaking in their voice (`POST /v1/speech`). Speech is
+counted by its real length, read from the WAV the engine made, once it is
+made. While it is being made it counts at an estimate, 80 ms a character of
+its words, so that requests sent at once cannot all slip under the cap. A
+request is let through while some minutes are left, so the last one may go a
+few seconds past; a voice note is still refused when it would go past. Past
+the minutes, `/v1/speech` answers `429 trial_limit_reached`, and the iPhone
+speaks the translation in its own voice and says why.
+
+Writing words down on the server (`POST /v1/jobs`, Groq) is not counted: the
+speech made from them is, and Groq costs about a tenth of the voice. The
+monthly budget (checkpoint 18.12) is to bound it.
+
+**Only during the trial is it recorded whose speech it was.** A speech job
+knows who asked while it runs, and forgets once it is done or has failed;
+what stays is the speech's length and when (`interpreter_speech`), deleted
+with the account. The words are never linked to the account after the job.
+Subscribers' daily limits (ADR 0029) still count voice notes alone.
+
+**What is used** comes with `GET /v1/me/subscription`, in place of what was
+left of the trial: `usage`, with its `period` (`trial`, or `day` for the
+last 24 hours), what was used and each limit. It is absent when the person
+may not send at all. Profile shows it as a row of ten bricks per limit,
+built from Glaze's parts, not designed yet.
+
+Consequences: one SQL view, `voice_use`, is the definition of a person's
+voice minutes for both the rooms store and the queue; migration 0015. When
+the engine is asked for compressed audio (checkpoint 18.13), the length has
+to be read from that instead.

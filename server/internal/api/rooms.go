@@ -35,7 +35,7 @@ type RoomStore interface {
 	Unblock(ctx context.Context, blockerID, blockedID string) error
 	Blocked(ctx context.Context, blockerID string) ([]rooms.BlockedPerson, error)
 	AddReport(ctx context.Context, r rooms.NewReport) (reportID string, err error)
-	SentSince(ctx context.Context, userID string, since time.Time) (voiceMS, texts int, err error)
+	Usage(ctx context.Context, userID string, trial *rooms.Allowance) (rooms.Usage, error)
 }
 
 // RoomChanges tells a user's open streams that something in their rooms changed.

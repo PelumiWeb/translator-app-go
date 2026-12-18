@@ -29,11 +29,18 @@ enum SpeechVoice: Equatable, Sendable {
 
     /// One of the phone's built-in voices.
     case phone
+
+    /// One of the phone's built-in voices, because the user has used the minutes of their own voice that their plan
+    /// allows for now.
+    case phoneAllowanceUsed
 }
 
 /// Why something could not be spoken, in words for the user.
 struct SpeechError: LocalizedError, Equatable {
     let message: String
+
+    /// The user's own voice was refused because they have used the minutes of it their plan allows for now.
+    var allowanceUsed = false
 
     var errorDescription: String? { message }
 }

@@ -491,12 +491,12 @@ func TestSynthesisJobIsClaimedWithItsDetails(t *testing.T) {
 	store := NewStore(testdb.New(t))
 	ctx := context.Background()
 
-	id, created, err := store.EnqueueSynthesis(ctx, "fr", "bonjour tout le monde", "voice.wav", "Cuando viajo", "key-1")
+	id, created, err := store.EnqueueSynthesis(ctx, Synthesis{TargetLang: "fr", Text: "bonjour tout le monde", VoiceKey: "voice.wav", VoiceText: "Cuando viajo"}, "key-1")
 	if err != nil || !created {
 		t.Fatalf("EnqueueSynthesis = %q, %v, %v", id, created, err)
 	}
 	// The idempotency key works for this kind of job too.
-	if repeat, created, err := store.EnqueueSynthesis(ctx, "fr", "bonjour tout le monde", "copy.wav", "Cuando viajo", "key-1"); err != nil || created || repeat != id {
+	if repeat, created, err := store.EnqueueSynthesis(ctx, Synthesis{TargetLang: "fr", Text: "bonjour tout le monde", VoiceKey: "copy.wav", VoiceText: "Cuando viajo"}, "key-1"); err != nil || created || repeat != id {
 		t.Errorf("repeat = %q, %v, %v; want the same job and created false", repeat, created, err)
 	}
 
@@ -517,7 +517,7 @@ func TestSynthesisJobIsClaimedWithItsDetails(t *testing.T) {
 	if _, err := store.ResultAudio(ctx, id); !errors.Is(err, ErrNotReady) {
 		t.Errorf("ResultAudio before completion: error = %v, want ErrNotReady", err)
 	}
-	if err := store.CompleteSynthesis(ctx, job, "speech.wav"); err != nil {
+	if err := store.CompleteSynthesis(ctx, job, "speech.wav", 1200); err != nil {
 		t.Fatalf("CompleteSynthesis: %v", err)
 	}
 	if key, err := store.ResultAudio(ctx, id); err != nil || key != "speech.wav" {
@@ -537,7 +537,7 @@ func TestTakeExpiredResultsReturnsOnlyOldAudioAndOnlyOnce(t *testing.T) {
 
 	finish := func(resultKey string) string {
 		t.Helper()
-		id, _, err := store.EnqueueSynthesis(ctx, "es", "hola", "voice.wav", "", "")
+		id, _, err := store.EnqueueSynthesis(ctx, Synthesis{TargetLang: "es", Text: "hola", VoiceKey: "voice.wav"}, "")
 		if err != nil {
 			t.Fatalf("EnqueueSynthesis: %v", err)
 		}
@@ -545,7 +545,7 @@ func TestTakeExpiredResultsReturnsOnlyOldAudioAndOnlyOnce(t *testing.T) {
 		if err != nil {
 			t.Fatalf("Claim: %v", err)
 		}
-		if err := store.CompleteSynthesis(ctx, job, resultKey); err != nil {
+		if err := store.CompleteSynthesis(ctx, job, resultKey, 500); err != nil {
 			t.Fatalf("CompleteSynthesis: %v", err)
 		}
 		return id

@@ -2111,6 +2111,51 @@ code does not wait for it)
   the paywall is offered, the room's composer asks for the free week, the
   Interpreter is locked
 
+**Checkpoint 21.4: the interpreter in the trial's minutes, and what is used,
+on Profile** (built 2026-12-16, at the owner's request)
+- The owner's ask, after an estimate of what a trial costs: about 25 cents at
+  most within the cap, but Face to face's speech in the person's voice was
+  not counted, so one heavy trial could cost several dollars. And a bar on
+  Profile showing how much of their limits someone has used
+- Server: the trial's 10 minutes are minutes in the person's voice, voice
+  notes and `POST /v1/speech` together. Speech counts by its real length,
+  read from the WAV once made, and at 80 ms a character while being made, so
+  requests sent at once cannot all slip under. Past the minutes,
+  `/v1/speech` answers `429 trial_limit_reached`. Migration 0015: who asked,
+  on the job only while it runs and only in the trial; `interpreter_speech`
+  (length and when, no words); the view `voice_use`, the one definition of a
+  person's voice minutes. Writing words down (`/v1/jobs`) is not counted:
+  the speech made from them is. Subscribers' daily limits count voice notes
+  alone, as before. ADR 0034, addendum
+- `GET /v1/me/subscription` gives `usage` (`period` `trial` or `day`, used
+  and limit for voice and texts) in place of the trial's `trial` remainder,
+  which no screen read; absent when the person may not send
+- iPhone: Profile shows "Used in your free week" or "Sent in the last 24
+  hours", a row of ten bricks per limit with "3 min, 20 sec of 10 min" and
+  "12 of 50", read again each time the tab opens. Not designed yet: built
+  from Glaze's cards, type and bricks. With `BILLING` off it shows the daily
+  limits, which the phones never showed before (ADR 0029). Face to face,
+  past the minutes, speaks in the phone's voice and says why. The paywall
+  says the 10 minutes are for voice notes and Face to face. New words in
+  the 20 languages
+- The website's terms and privacy page, and the iPhone's privacy page: the
+  trial's minutes include the interpreter, and the length of its speech is
+  kept during the trial
+- Tests: the allowance (refused past it, the estimate while being made, a
+  repeat let through, another person unaffected), the length recorded once
+  made and nothing for a failure, a late attempt recording nothing, the WAV
+  reader, the pool measuring what it made; in the rooms store, notes and
+  speech sharing the trial's minutes and the day counting notes alone; over
+  the API, speech refused past the minutes with its copy of the voice
+  deleted, and `usage` for the trial, the day and nobody. iPhone: `usage`
+  read, and a period from a newer server left out; the words and VoiceOver's
+  words; the bricks; the refusal marked; the phone's voice saying why
+- Verify: `make server-test`; `make ios-test`. To see it: `make server-run`
+  and the simulator; send a voice note and a message, then open You: "Sent
+  in the last 24 hours". The free week's view, and Face to face past its
+  minutes, need a purchase Apple signed: a sandbox purchase on a real iPhone,
+  which waits for the Paid Applications Agreement (21.1)
+
 ---
 
 ## [ ] Milestone 22: Android catches up, and Google Play
@@ -2131,7 +2176,9 @@ language (18.20, ADR 0038: the choice of language, the message in it from
 Android's own translations, the website's links in the QR code, App Links
 with `/.well-known/assetlinks.json`, reading `/i/` and `/add/` links in the
 scanner, which today refuses an iPhone's new codes, and a Google Play
-button on the page, with the iPhone's test cases), and the paywall
+button on the page, with the iPhone's test cases), what is used on Profile
+(21.4: the bricks for the daily limits; the trial's minutes with the
+paywall, and Face to face saying why it speaks in the phone's voice), and the paywall
 and subscriptions through Google Play Billing (a dependency to approve), with
 the server checking purchases with Google (the Play Developer API, and
 notifications through Cloud Pub/Sub). Then Google Play itself: a developer

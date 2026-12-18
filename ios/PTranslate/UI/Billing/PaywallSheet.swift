@@ -49,7 +49,7 @@ private struct PaywallHeader: View {
             VStack(spacing: 8) {
                 Text("Send voice notes and messages to anyone. They hear them in their language, in your voice.")
                 // The cap is the server's (TRIAL_VOICE_MINUTES and TRIAL_TEXT_MESSAGES); change the two together.
-                Text("Your free week includes 10 minutes of voice notes and 50 messages.")
+                Text("Your free week includes 10 minutes in your voice, for voice notes and Face to face, and 50 messages.")
                 Text("Reading and hearing what you're sent is always free.")
             }
             .textRole(.body).foregroundStyle(Palette.ink2)

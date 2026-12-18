@@ -27,27 +27,34 @@ type subscriptionResponse struct {
 	State    string         `json:"state"`
 	Until    *time.Time     `json:"until,omitempty"`
 	Renews   bool           `json:"renews"`
-	Trial    *trialResponse `json:"trial,omitempty"`
+	Usage    *usageResponse `json:"usage,omitempty"`
 }
 
-// trialResponse is what is left of the free trial's cap.
-type trialResponse struct {
-	VoiceMSLeft int `json:"voice_ms_left"`
-	TextsLeft   int `json:"texts_left"`
+// usageResponse is how much of their limits the user has used, for the phone
+// to show. Absent when they may not send at all, and when there are no
+// limits. A limit of 0 means there is none of that kind.
+type usageResponse struct {
+	// Period is "trial", counted from the free trial's start, where the
+	// interpreter's speech counts with voice notes; or "day", the last 24
+	// hours, voice notes alone.
+	Period       string `json:"period"`
+	VoiceMS      int    `json:"voice_ms"`
+	VoiceMSLimit int    `json:"voice_ms_limit"`
+	Texts        int    `json:"texts"`
+	TextsLimit   int    `json:"texts_limit"`
 }
 
 // handleGetSubscription says where the user stands: none, trial, active,
-// grace or expired, until when, and in the trial, what is left of its cap.
+// grace or expired, until when, and how much of their limits they have used.
 func (a *API) handleGetSubscription(w http.ResponseWriter, r *http.Request, user accounts.User, _ string) {
-	if a.Billing == nil {
-		writeJSON(w, http.StatusOK, subscriptionResponse{State: string(billing.StateNone)})
-		return
-	}
-	access, err := a.Billing.Access(r.Context(), user.ID)
-	if err != nil {
-		a.Logger.Error("reading access", "user_id", user.ID, "error", err)
-		writeError(w, http.StatusInternalServerError, "internal", "could not read the subscription")
-		return
+	access := billing.Access{State: billing.StateNone}
+	if a.Billing != nil {
+		var err error
+		if access, err = a.Billing.Access(r.Context(), user.ID); err != nil {
+			a.Logger.Error("reading access", "user_id", user.ID, "error", err)
+			writeError(w, http.StatusInternalServerError, "internal", "could not read the subscription")
+			return
+		}
 	}
 	a.writeSubscription(w, r, user, access)
 }
@@ -124,19 +131,36 @@ func (a *API) writeSubscription(w http.ResponseWriter, r *http.Request, user acc
 	if !access.Until.IsZero() {
 		response.Until = &access.Until
 	}
-	if access.State == billing.StateTrial {
-		voiceMS, texts, err := a.Rooms.SentSince(r.Context(), user.ID, access.Since)
+	// Someone who may not send has no limits to show: the paywall is the answer.
+	if !a.RequireSubscription || access.CanSend() {
+		usage, err := a.Rooms.Usage(r.Context(), user.ID, a.trialAllowance(access))
 		if err != nil {
-			a.Logger.Error("adding up the trial", "user_id", user.ID, "error", err)
+			a.Logger.Error("adding up usage", "user_id", user.ID, "error", err)
 			writeError(w, http.StatusInternalServerError, "internal", "could not read the subscription")
 			return
 		}
-		response.Trial = &trialResponse{
-			VoiceMSLeft: max(a.TrialLimits.VoiceMS-voiceMS, 0),
-			TextsLeft:   max(a.TrialLimits.Texts-texts, 0),
+		if usage.VoiceMSLimit > 0 || usage.TextsLimit > 0 {
+			response.Usage = &usageResponse{
+				Period:  "day",
+				VoiceMS: usage.VoiceMS, VoiceMSLimit: usage.VoiceMSLimit,
+				Texts: usage.Texts, TextsLimit: usage.TextsLimit,
+			}
+			if usage.Trial {
+				response.Usage.Period = "trial"
+			}
 		}
 	}
 	writeJSON(w, http.StatusOK, response)
+}
+
+// trialAllowance is the free trial's cap, counted from its start, when the
+// user is in the trial and the server requires a subscription; otherwise
+// nil, and the daily limits hold.
+func (a *API) trialAllowance(access billing.Access) *rooms.Allowance {
+	if !a.RequireSubscription || access.State != billing.StateTrial {
+		return nil
+	}
+	return &rooms.Allowance{Since: access.Since, VoiceMS: a.TrialLimits.VoiceMS, Texts: a.TrialLimits.Texts}
 }
 
 // mayUse answers the request itself when the user may not send, because the
@@ -158,8 +182,5 @@ func (a *API) mayUse(w http.ResponseWriter, r *http.Request, user accounts.User)
 		writeError(w, http.StatusPaymentRequired, "subscription_required", "start the free trial, or subscribe, to send")
 		return nil, false
 	}
-	if access.State == billing.StateTrial {
-		return &rooms.Allowance{Since: access.Since, VoiceMS: a.TrialLimits.VoiceMS, Texts: a.TrialLimits.Texts}, true
-	}
-	return nil, true
+	return a.trialAllowance(access), true
 }

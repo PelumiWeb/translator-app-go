@@ -33,8 +33,8 @@ export default function Terms() {
       <h2>Subscription</h2>
       <p>
         On the App Store, sending voice notes and messages, and using the interpreter, needs a subscription, after a
-        free week. The free week includes 10 minutes of voice notes and 50 messages. Reading and hearing what
-        you&rsquo;re sent is always free.
+        free week. The free week includes 10 minutes in your voice, for voice notes and the interpreter, and 50
+        messages. Reading and hearing what you&rsquo;re sent is always free.
       </p>
       <p>
         The subscription is bought from Apple, at the price the app shows before you start, in your country&rsquo;s

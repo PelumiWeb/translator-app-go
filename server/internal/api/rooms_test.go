@@ -14,6 +14,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/jackc/pgx/v5/pgxpool"
+
 	"github.com/PelumiWeb/translator-app-go/server/internal/accounts"
 	"github.com/PelumiWeb/translator-app-go/server/internal/queue"
 	"github.com/PelumiWeb/translator-app-go/server/internal/rooms"
@@ -24,6 +26,7 @@ import (
 // through, so a fake would test only itself.
 type roomsWorld struct {
 	api    *API
+	db     *pgxpool.Pool
 	tokens map[string]string // by name
 }
 
@@ -49,7 +52,7 @@ func newRoomsWorldWithLimits(t *testing.T, people map[string]string, limits room
 	<-hub.Ready()
 	a.Changes = hub
 
-	w := roomsWorld{api: a, tokens: map[string]string{}}
+	w := roomsWorld{api: a, db: db, tokens: map[string]string{}}
 	for name, lang := range people {
 		token, user, _, err := store.SignIn(ctx, accounts.ProviderApple, name, "", name)
 		if err != nil {

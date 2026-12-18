@@ -62,7 +62,7 @@ func (f *fakeJobs) EnqueueOnce(_ context.Context, sourceLang, audioKey, idempote
 	return testJobID, true, nil
 }
 
-func (f *fakeJobs) EnqueueSynthesis(_ context.Context, targetLang, text, voiceKey, voiceText, idempotencyKey string) (string, bool, error) {
+func (f *fakeJobs) EnqueueSynthesis(_ context.Context, req queue.Synthesis, idempotencyKey string) (string, bool, error) {
 	if f.enqueueErr != nil {
 		return "", false, f.enqueueErr
 	}
@@ -75,9 +75,9 @@ func (f *fakeJobs) EnqueueSynthesis(_ context.Context, targetLang, text, voiceKe
 		f.keys = map[string]bool{}
 	}
 	f.keys[idempotencyKey] = true
-	job := targetLang + " | " + text + " | " + voiceKey
-	if voiceText != "" {
-		job += " | " + voiceText
+	job := req.TargetLang + " | " + req.Text + " | " + req.VoiceKey
+	if req.VoiceText != "" {
+		job += " | " + req.VoiceText
 	}
 	f.synthesized = append(f.synthesized, job)
 	return testJobID, true, nil

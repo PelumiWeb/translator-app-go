@@ -32,7 +32,8 @@ type createSpeechResponse struct {
 //
 // The job works on its own copy of the voice and deletes it when it ends.
 func (a *API) handleCreateSpeech(w http.ResponseWriter, r *http.Request, user accounts.User, _ string) {
-	if _, ok := a.mayUse(w, r, user); !ok {
+	trial, ok := a.mayUse(w, r, user)
+	if !ok {
 		return
 	}
 	if !a.CanSpeak {
@@ -83,7 +84,21 @@ func (a *API) handleCreateSpeech(w http.ResponseWriter, r *http.Request, user ac
 		return
 	}
 
-	id, created, err := a.Jobs.EnqueueSynthesis(r.Context(), lang, text, key, voiceText, idempotencyKey)
+	req := queue.Synthesis{TargetLang: lang, Text: text, VoiceKey: key, VoiceText: voiceText}
+	// In the free trial, the interpreter's speech in the user's voice counts
+	// against its minutes, with their voice notes (ADR 0034, addendum). Only
+	// then is it recorded whose it was: nothing else needs to know.
+	if trial != nil && trial.VoiceMS > 0 {
+		req.UserID = user.ID
+		req.Allowance = &queue.Allowance{Since: trial.Since, MS: trial.VoiceMS}
+	}
+	id, created, err := a.Jobs.EnqueueSynthesis(r.Context(), req, idempotencyKey)
+	if errors.Is(err, queue.ErrAllowanceUsed) {
+		a.deleteAudio(key)
+		// 429, as for a note past the cap. The phone speaks in its own voice instead.
+		writeError(w, http.StatusTooManyRequests, "trial_limit_reached", "you have used the free trial's minutes in your voice")
+		return
+	}
 	if err != nil {
 		a.Logger.Error("enqueueing synthesis", "error", err)
 		a.deleteAudio(key)

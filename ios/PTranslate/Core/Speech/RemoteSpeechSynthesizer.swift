@@ -61,7 +61,7 @@ struct RemoteSpeechSynthesizer: SpeechSynthesizer {
                 try await backend.speechAudio(job.audioURL)
             }
         } catch let error as BackendError {
-            throw SpeechError(message: error.message)
+            throw SpeechError(message: error.message, allowanceUsed: error.code == "trial_limit_reached")
         } catch is CancellationError {
             return // the caller stopped listening, which for speaking is the same as being stopped
         } catch {

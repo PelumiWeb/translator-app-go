@@ -1,3 +1,4 @@
+import Synchronization
 import Testing
 @testable import PTranslate
 
@@ -23,6 +24,24 @@ struct FallbackSpeechSynthesizerTests {
         try await speak(FallbackSpeechSynthesizer(preferred: ownVoice, fallback: phoneVoice))
 
         #expect(phoneVoice.spoken == ["es: buenos días"])
+    }
+
+    @Test func saysWhenThePhonesVoiceIsForWantOfMinutes() async throws {
+        let voices = Mutex<[SpeechVoice]>([])
+        let refused = FallbackSpeechSynthesizer(
+            preferred: FakeSynthesizer(failure: SpeechError(message: "used", allowanceUsed: true)),
+            fallback: FakeSynthesizer(voice: .phone)
+        )
+        let unreachable = FallbackSpeechSynthesizer(
+            preferred: FakeSynthesizer(failure: SpeechError(message: "Could not reach the server")),
+            fallback: FakeSynthesizer(voice: .phone)
+        )
+
+        for synthesizer in [refused, unreachable] {
+            try await synthesizer.speak("buenos días", language: Language("es")) { voice in voices.withLock { $0.append(voice) } }
+        }
+
+        #expect(voices.withLock { $0 } == [.phoneAllowanceUsed, .phone])
     }
 
     @Test func reportsTheFallbacksFailureWhenNeitherCanSpeak() async {

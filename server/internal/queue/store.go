@@ -19,7 +19,15 @@ var (
 	ErrNotProcessing = errors.New("queue: job is not being processed")
 	ErrJobNotFound   = errors.New("queue: job not found")
 	ErrNotReady      = errors.New("queue: the job has not produced its result yet")
+	// ErrAllowanceUsed means the person has used the voice minutes their
+	// allowance gives: the free trial's (ADR 0034).
+	ErrAllowanceUsed = errors.New("queue: the voice minutes allowed are used up")
 )
+
+// msPerCharacter is how long speech not yet made is counted as, a character
+// of its words at a time, until its real length is known. The voice_use view
+// (migration 0015) counts it the same way.
+const msPerCharacter = 80
 
 // Kinds of job. All travel through the same queue; a worker looks at the
 // kind to decide what to do with one.
@@ -64,6 +72,7 @@ type Job struct {
 	VoiceText  string // synthesis: the words read in the voice sample; empty for the English passage
 	MessageID  string // delivery and push: the message
 	ReportID   string // report: the report the owner is told of
+	UserID     string // synthesis: who asked, while it is being made; empty for no one
 
 	Attempt     int // 1 on the first try
 	MaxAttempts int // the job fails for good once Attempt reaches this
@@ -103,14 +112,36 @@ func (s *Store) Enqueue(ctx context.Context, sourceLang, audioKey string) (strin
 // statement backed by a unique index, so two attempts arriving together
 // cannot both create a job; checking first and inserting second could.
 func (s *Store) EnqueueOnce(ctx context.Context, sourceLang, audioKey, idempotencyKey string) (id string, created bool, err error) {
-	return s.enqueue(ctx, Job{Kind: KindTranscribe, SourceLang: sourceLang, AudioKey: audioKey}, idempotencyKey)
+	return s.enqueue(ctx, Job{Kind: KindTranscribe, SourceLang: sourceLang, AudioKey: audioKey}, idempotencyKey, nil)
 }
 
-// EnqueueSynthesis adds a job to speak text in targetLang, in the voice heard
-// in the stored sample voiceKey, in which voiceText was read ("" for the
-// English passage). The idempotency key works as in EnqueueOnce.
-func (s *Store) EnqueueSynthesis(ctx context.Context, targetLang, text, voiceKey, voiceText, idempotencyKey string) (id string, created bool, err error) {
-	return s.enqueue(ctx, Job{Kind: KindSynthesize, TargetLang: targetLang, Text: text, VoiceText: voiceText, AudioKey: voiceKey}, idempotencyKey)
+// Synthesis asks for text to be spoken in the voice heard in a stored sample.
+type Synthesis struct {
+	// UserID is who asked, when their speech is to count against their
+	// allowance, with their voice notes (the voice_use view); "" otherwise.
+	UserID     string
+	TargetLang string // the language to speak in
+	Text       string // what to say
+	VoiceKey   string // the stored voice sample
+	VoiceText  string // the words read in it; "" for the English passage
+	// Allowance, when set, refuses the request once UserID's voice minutes
+	// since Allowance.Since have reached Allowance.MS.
+	Allowance *Allowance
+}
+
+// Allowance is an amount of a person's voice, counted from a moment on.
+type Allowance struct {
+	Since time.Time
+	MS    int
+}
+
+// EnqueueSynthesis adds a job to speak the text of req. The idempotency key
+// works as in EnqueueOnce. With an allowance that is used up it returns
+// ErrAllowanceUsed and adds nothing; a repeat of a request already let
+// through gets its job, whatever is left.
+func (s *Store) EnqueueSynthesis(ctx context.Context, req Synthesis, idempotencyKey string) (id string, created bool, err error) {
+	job := Job{Kind: KindSynthesize, TargetLang: req.TargetLang, Text: req.Text, VoiceText: req.VoiceText, AudioKey: req.VoiceKey, UserID: req.UserID}
+	return s.enqueue(ctx, job, idempotencyKey, req.Allowance)
 }
 
 // EnqueueDeliveries adds a job for each language in langs, to deliver the
@@ -173,20 +204,39 @@ func enqueueForMessage(ctx context.Context, tx pgx.Tx, kind, messageID string, l
 	return nil
 }
 
-func (s *Store) enqueue(ctx context.Context, job Job, idempotencyKey string) (id string, created bool, err error) {
+// enqueue adds job, unless one was already created with the same
+// idempotency key. With an allowance, a new job is added only while the
+// job's user has some of it left.
+func (s *Store) enqueue(ctx context.Context, job Job, idempotencyKey string, allowance *Allowance) (id string, created bool, err error) {
 	// BeginFunc commits if the function returns nil and rolls back if it
 	// returns an error, so the job and its "queued" event exist together or
 	// not at all.
 	err = pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
+		if allowance != nil {
+			// A repeat of a request already let through gets its job back,
+			// even past the allowance: it was let through before.
+			if idempotencyKey != "" {
+				err := tx.QueryRow(ctx, "SELECT id FROM jobs WHERE idempotency_key = $1", idempotencyKey).Scan(&id)
+				if err == nil {
+					return nil
+				}
+				if !errors.Is(err, pgx.ErrNoRows) {
+					return err
+				}
+			}
+			if err := withinAllowance(ctx, tx, job.UserID, *allowance); err != nil {
+				return err
+			}
+		}
 		// NULLIF stores an empty value as NULL: a column that does not apply
 		// to this kind of job, or a missing key, which the unique index
 		// ignores.
 		err := tx.QueryRow(ctx, `
-			INSERT INTO jobs (status, kind, audio_path, source_lang, target_lang, input_text, voice_text, idempotency_key)
-			VALUES ('queued', $1, $2, NULLIF($3, ''), NULLIF($4, ''), NULLIF($5, ''), NULLIF($6, ''), NULLIF($7, ''))
+			INSERT INTO jobs (status, kind, audio_path, source_lang, target_lang, input_text, voice_text, idempotency_key, user_id)
+			VALUES ('queued', $1, $2, NULLIF($3, ''), NULLIF($4, ''), NULLIF($5, ''), NULLIF($6, ''), NULLIF($7, ''), NULLIF($8, '')::uuid)
 			ON CONFLICT (idempotency_key) WHERE idempotency_key IS NOT NULL DO NOTHING
 			RETURNING id`,
-			job.Kind, job.AudioKey, job.SourceLang, job.TargetLang, job.Text, job.VoiceText, idempotencyKey,
+			job.Kind, job.AudioKey, job.SourceLang, job.TargetLang, job.Text, job.VoiceText, idempotencyKey, job.UserID,
 		).Scan(&id)
 		if errors.Is(err, pgx.ErrNoRows) {
 			// The insert was skipped: a job with this key exists. If another
@@ -205,6 +255,29 @@ func (s *Store) enqueue(ctx context.Context, job Job, idempotencyKey string) (id
 		return "", false, fmt.Errorf("enqueueing job: %w", err)
 	}
 	return id, created, nil
+}
+
+// withinAllowance returns ErrAllowanceUsed once userID's voice since
+// allowance.Since has reached allowance.MS. A request made while some is
+// left goes through whole, so the last one may go a little past it.
+func withinAllowance(ctx context.Context, tx pgx.Tx, userID string, allowance Allowance) error {
+	// The rooms store holds the same row while it adds a voice note, so a
+	// person's requests and notes take turns, and two sent at once cannot both
+	// slip under the allowance.
+	if _, err := tx.Exec(ctx, `SELECT 1 FROM users WHERE id = $1 FOR UPDATE`, userID); err != nil {
+		return err
+	}
+	var used int
+	err := tx.QueryRow(ctx,
+		`SELECT coalesce(sum(ms), 0) FROM voice_use WHERE user_id = $1 AND created_at >= $2`, userID, allowance.Since,
+	).Scan(&used)
+	if err != nil {
+		return err
+	}
+	if used >= allowance.MS {
+		return ErrAllowanceUsed
+	}
+	return nil
 }
 
 // Claim takes the oldest ready job for the caller, or returns ErrNoJobs.
@@ -286,11 +359,22 @@ func (s *Store) Complete(ctx context.Context, job Job, text, language string) er
 }
 
 // CompleteSynthesis marks a synthesis job as done and records where its
-// audio is stored.
-func (s *Store) CompleteSynthesis(ctx context.Context, job Job, resultKey string) error {
-	return s.finish(ctx, job, `
+// audio is stored. Speech someone asked for is counted as theirs, by its
+// length (speechMS), and the job forgets who asked, so its words are not left
+// linked to them.
+func (s *Store) CompleteSynthesis(ctx context.Context, job Job, resultKey string, speechMS int) error {
+	countIt := func(ctx context.Context, tx pgx.Tx) error {
+		_, err := tx.Exec(ctx, `
+			INSERT INTO interpreter_speech (user_id, speech_ms, created_at)
+			SELECT user_id, $3, created_at FROM jobs
+			WHERE id = $1 AND status = 'processing' AND attempts = $2 AND user_id IS NOT NULL`,
+			job.ID, job.Attempt, speechMS,
+		)
+		return err
+	}
+	return s.finishAfter(ctx, job, countIt, `
 		UPDATE jobs
-		SET status = 'done', result_path = $3, locked_until = NULL, updated_at = now()
+		SET status = 'done', result_path = $3, user_id = NULL, locked_until = NULL, updated_at = now()
 		WHERE id = $1 AND status = 'processing' AND attempts = $2`,
 		[]any{resultKey},
 		// No URL here: where the audio is served from is the API's business.
@@ -310,11 +394,12 @@ func (s *Store) CompleteDelivery(ctx context.Context, job Job) error {
 	)
 }
 
-// Fail marks the job as failed for good.
+// Fail marks the job as failed for good. Speech that was never made counts
+// for no one, so the job forgets who asked.
 func (s *Store) Fail(ctx context.Context, job Job, message string) error {
 	return s.finish(ctx, job, `
 		UPDATE jobs
-		SET status = 'failed', last_error = $3, locked_until = NULL, updated_at = now()
+		SET status = 'failed', last_error = $3, user_id = NULL, locked_until = NULL, updated_at = now()
 		WHERE id = $1 AND status = 'processing' AND attempts = $2`,
 		[]any{message},
 		EventError, map[string]string{"message": message},
@@ -357,9 +442,21 @@ func (s *Store) Release(ctx context.Context, job Job) error {
 // update's first two parameters are always the job id and the attempt; extra
 // holds the rest, from $3 on.
 func (s *Store) finish(ctx context.Context, job Job, update string, extra []any, eventType string, payload any) error {
+	return s.finishAfter(ctx, job, nil, update, extra, eventType, payload)
+}
+
+// finishAfter is finish with before, when it is not nil, run first in the
+// same transaction: if the update finds the attempt no longer owns the job,
+// what before did is rolled back with it.
+func (s *Store) finishAfter(ctx context.Context, job Job, before func(context.Context, pgx.Tx) error, update string, extra []any, eventType string, payload any) error {
 	args := append([]any{job.ID, job.Attempt}, extra...)
 
 	err := pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
+		if before != nil {
+			if err := before(ctx, tx); err != nil {
+				return err
+			}
+		}
 		tag, err := tx.Exec(ctx, update, args...)
 		if err != nil {
 			return err
@@ -419,6 +516,8 @@ func (s *Store) RequeueExpired(ctx context.Context) (int, error) {
 		rows, err := tx.Query(ctx, `
 			UPDATE jobs
 			SET status = CASE WHEN attempts < max_attempts THEN 'queued' ELSE 'failed' END,
+			    -- As in Fail: speech that will never be made counts for no one.
+			    user_id = CASE WHEN attempts < max_attempts THEN user_id END,
 			    run_at = now(),
 			    last_error = $1,
 			    locked_until = NULL,

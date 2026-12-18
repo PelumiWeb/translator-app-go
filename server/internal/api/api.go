@@ -27,7 +27,7 @@ type Pinger interface {
 
 type JobStore interface {
 	EnqueueOnce(ctx context.Context, sourceLang, audioKey, idempotencyKey string) (id string, created bool, err error)
-	EnqueueSynthesis(ctx context.Context, targetLang, text, voiceKey, voiceText, idempotencyKey string) (id string, created bool, err error)
+	EnqueueSynthesis(ctx context.Context, req queue.Synthesis, idempotencyKey string) (id string, created bool, err error)
 	ResultAudio(ctx context.Context, jobID string) (key string, err error)
 	Status(ctx context.Context, jobID string) (string, error)
 	Events(ctx context.Context, jobID string, afterSeq int) ([]queue.Event, error)

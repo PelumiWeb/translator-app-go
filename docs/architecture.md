@@ -640,7 +640,13 @@ G3, kept in the program; Apple's marks on the leaf and the intermediate; the
 ES256 signature; the bundle ID. With `BILLING=on`, sending a message and the
 interpreter's work need the trial or a subscription (`402
 subscription_required`); in the trial the cap counts from its start (`429
-trial_limit_reached`). Purchases are recorded with the switch off too.
+trial_limit_reached`). The trial's minutes are minutes in the person's
+voice: voice notes and the interpreter's speech (`/v1/speech`), by its real
+length once made and at 80 ms a character while being made, all added up by
+the `voice_use` view (ADR 0034, addendum). Purchases are recorded with the
+switch off too. `GET /v1/me/subscription` also says how much of their limits
+the person has used (`usage`: `period` `trial` or `day`, used and limit for
+voice and texts), for Profile.
 
 **Daily limits** (ADR 0029). Each person may send 10 minutes of voice notes
 and 100 text messages in any 24 hours (`DAILY_VOICE_MINUTES`,
@@ -648,7 +654,8 @@ and 100 text messages in any 24 hours (`DAILY_VOICE_MINUTES`,
 the transaction that adds the next one, with the person's `users` row locked
 so that two sent at once take turns. A message past the limit is not kept.
 The interpreter's work on the server (`/v1/jobs`, `/v1/speech`) is not
-limited yet.
+limited by them; in the free trial, its speech counts against the trial's
+minutes.
 
 **`POST /v1/waitlist`** (ADR 0030): JSON `email`, `phone` (`iphone` or
 `android`) and an optional first `name`, from the website's form, with no
@@ -718,6 +725,10 @@ CREATE INDEX jobs_ready ON jobs (run_at) WHERE status = 'queued';
 -- What App Review asks for (18.11): identities.apple_refresh_token, kept to
 -- revoke Sign in with Apple when the account is deleted;
 -- users.services_consent and services_consented_at. Migration 0013.
+-- The interpreter in the trial's minutes (21.4): jobs.user_id, set while a
+-- trial's speech is being made; interpreter_speech (user, length, when);
+-- and the view voice_use, a person's voice notes and speech together.
+-- Migration 0015, ADR 0034 addendum.
 -- Paying (21.2): subscriptions (one per Apple original transaction: the
 -- account, product, environment, the period and whether it is the trial,
 -- revoked_at, auto_renew, grace_until) and store_notifications (each of

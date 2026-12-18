@@ -294,6 +294,11 @@ private struct InterpreterContent: View {
                 String(localized: "Speaking in the phone's voice"),
                 hasOwnVoice ? String(localized: "Your voice could not be made this time") : String(localized: "Record your voice in the You tab to hear yourself")
             )
+        case .speaking(.phoneAllowanceUsed):
+            return (
+                String(localized: "Speaking in the phone's voice"),
+                String(localized: "Your free week's minutes in your voice are used. Your voice comes back when your subscription starts.")
+            )
         case .done: return (String(localized: "Tap to speak again"), String(localized: "You speak \(source). They hear \(target)."))
         case .failed: return (String(localized: "Tap to try again"), nil)
         }

@@ -91,6 +91,32 @@ struct SecondBricks: View {
     }
 }
 
+/// How much of an allowance is used, as ten bricks: the used share in gold, the rest idle. Any use lights a brick, and
+/// only all of it lights all ten.
+struct UsageBricks: View {
+    let fraction: Double
+
+    static let count = 10
+
+    var body: some View {
+        let lit = Self.lit(fraction)
+        HStack(spacing: 3) {
+            ForEach(0..<Self.count, id: \.self) { brick in
+                RoundedRectangle(cornerRadius: 2)
+                    .fill(brick < lit ? Palette.gold : Palette.brickIdle)
+                    .frame(height: 8)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
+    static func lit(_ fraction: Double) -> Int {
+        guard fraction > 0 else { return 0 }
+        guard fraction < 1 else { return count }
+        return min(max(Int((fraction * Double(count)).rounded()), 1), count - 1)
+    }
+}
+
 /// The microphone's level as 24 columns of up to six bricks, raised from the bottom as the person speaks. `level` is
 /// 0 to 1; each column takes its own share of it, so the meter has a shape rather than a flat top.
 struct LevelBricks: View {
