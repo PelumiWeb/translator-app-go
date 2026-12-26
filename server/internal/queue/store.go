@@ -37,6 +37,7 @@ const (
 	KindDeliver    = "deliver" // a room message, for the listeners of one language
 	KindPush       = "push"    // telling those listeners' phones it is ready
 	KindReport     = "report"  // telling the owner's phones a report came in
+	KindNotice     = "notice"  // telling the owner's phones something about the server
 )
 
 // Job statuses, as stored in jobs.status.
@@ -59,7 +60,7 @@ const (
 // Job is what a worker needs to process one claimed job.
 type Job struct {
 	ID   string
-	Kind string // KindTranscribe, KindSynthesize, KindDeliver, KindPush or KindReport
+	Kind string // KindTranscribe, KindSynthesize, KindDeliver, KindPush, KindReport or KindNotice
 
 	// AudioKey is the stored audio the job works from: the speech to
 	// transcribe, or the voice sample to imitate. Empty for a delivery,
@@ -68,7 +69,7 @@ type Job struct {
 
 	SourceLang string // transcription: the language spoken
 	TargetLang string // synthesis, delivery and push: the language to speak in
-	Text       string // synthesis: what to say
+	Text       string // synthesis: what to say; notice: what to tell the owner
 	VoiceText  string // synthesis: the words read in the voice sample; empty for the English passage
 	MessageID  string // delivery and push: the message
 	ReportID   string // report: the report the owner is told of
@@ -181,6 +182,25 @@ func (s *Store) EnqueueReportNotice(ctx context.Context, tx pgx.Tx, reportID str
 	}
 	if err != nil {
 		return fmt.Errorf("enqueueing a report notice: %w", err)
+	}
+	return nil
+}
+
+// EnqueueOwnerNotice adds a job to tell the owner's phones text, in the
+// caller's transaction.
+func (s *Store) EnqueueOwnerNotice(ctx context.Context, tx pgx.Tx, text string) error {
+	var id string
+	err := tx.QueryRow(ctx, `
+		INSERT INTO jobs (status, kind, audio_path, input_text)
+		VALUES ('queued', $1, '', $2)
+		RETURNING id`,
+		KindNotice, text,
+	).Scan(&id)
+	if err == nil {
+		_, err = insertEvent(ctx, tx, id, EventQueued, struct{}{})
+	}
+	if err != nil {
+		return fmt.Errorf("enqueueing a notice: %w", err)
 	}
 	return nil
 }
@@ -435,6 +455,20 @@ func (s *Store) Release(ctx context.Context, job Job) error {
 		WHERE id = $1 AND status = 'processing' AND attempts = $2`,
 		nil,
 		EventQueued, map[string]string{"reason": "requeued"},
+	)
+}
+
+// Postpone puts the job back in the queue to run again after delay, without
+// counting the attempt: what it waits for has nothing to do with the job, and
+// may take days (provider.Postpone).
+func (s *Store) Postpone(ctx context.Context, job Job, message string, delay time.Duration) error {
+	return s.finish(ctx, job, `
+		UPDATE jobs
+		SET status = 'queued', attempts = attempts - 1, run_at = now() + $4::interval, last_error = $3,
+		    locked_until = NULL, updated_at = now()
+		WHERE id = $1 AND status = 'processing' AND attempts = $2`,
+		[]any{message, delay},
+		EventQueued, map[string]string{"reason": "postponed"},
 	)
 }
 

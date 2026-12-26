@@ -195,6 +195,13 @@ func TestTheOwnerIsToldOfAReport(t *testing.T) {
 		t.Errorf("data = %v, want the report and no room", pusher.last.Data)
 	}
 
+	if err := d.NotifyOwner(ctx, "notice-1", "Groq has used 80%"); err != nil {
+		t.Fatal(err)
+	}
+	if want := []string{"apns owner-phone", "apns owner-phone"}; !slices.Equal(pusher.sent, want) || pusher.last.Body != "Groq has used 80%" {
+		t.Errorf("a notice went to %v saying %q; want the owner's phone only", pusher.sent, pusher.last.Body)
+	}
+
 	// With no owner named, nobody is told, and the job is done.
 	quiet := &fakePusher{}
 	d = &Deliverer{Store: w.rooms, Pusher: quiet}

@@ -336,7 +336,7 @@ type memFiles struct {
 	files map[string][]byte
 }
 
-func (m *memFiles) Put(key string, r io.Reader) error {
+func (m *memFiles) Put(ctx context.Context, key string, r io.Reader) error {
 	b, err := io.ReadAll(r)
 	if err != nil {
 		return err
@@ -350,7 +350,7 @@ func (m *memFiles) Put(key string, r io.Reader) error {
 	return nil
 }
 
-func (m *memFiles) Open(key string) (io.ReadSeekCloser, error) {
+func (m *memFiles) Open(ctx context.Context, key string) (io.ReadSeekCloser, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	b, ok := m.files[key]
@@ -360,7 +360,7 @@ func (m *memFiles) Open(key string) (io.ReadSeekCloser, error) {
 	return nopCloser{bytes.NewReader(b)}, nil
 }
 
-func (m *memFiles) Delete(key string) error {
+func (m *memFiles) Delete(ctx context.Context, key string) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	delete(m.files, key)

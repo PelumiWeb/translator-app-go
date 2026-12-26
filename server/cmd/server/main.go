@@ -22,6 +22,7 @@ import (
 	"github.com/PelumiWeb/translator-app-go/server/internal/api"
 	"github.com/PelumiWeb/translator-app-go/server/internal/auth"
 	"github.com/PelumiWeb/translator-app-go/server/internal/billing"
+	"github.com/PelumiWeb/translator-app-go/server/internal/budget"
 	"github.com/PelumiWeb/translator-app-go/server/internal/config"
 	"github.com/PelumiWeb/translator-app-go/server/internal/es256"
 	"github.com/PelumiWeb/translator-app-go/server/internal/models"
@@ -83,6 +84,8 @@ func run(logger *slog.Logger) error {
 	flag.StringVar(&sc.suspend, "account-suspend", "", "instead of serving: suspend the account with this `ID`, signing it out everywhere")
 	flag.StringVar(&sc.deleteUser, "account-delete", "", "instead of serving: delete the account with this `ID` and everything it said (with -yes)")
 	flag.BoolVar(&sc.yes, "yes", false, "with -account-delete: really delete it; without, only say what would go")
+	showSpending := flag.Bool("spending", false, "instead of serving: print what each paid engine was sent, month by month, against its budget")
+	audioToR2 := flag.Bool("audio-to-r2", false, "instead of serving: copy the kept audio on this machine's disk to R2, leaving the originals")
 	flag.Parse()
 	role := role(*roleFlag)
 	if !role.runsAPI() && !role.runsWorkers() {
@@ -115,26 +118,34 @@ func run(logger *slog.Logger) error {
 		return wl.run(ctx, waitlist.NewStore(pool), os.Stdout)
 	}
 
+	engines, err := budgets(cfg)
+	if err != nil {
+		return err
+	}
+	store := queue.NewStore(pool)
+	spending := budget.NewStore(pool, store)
+	if *showSpending {
+		uses, err := spending.Recent(ctx)
+		if err != nil {
+			return err
+		}
+		return writeSpending(os.Stdout, uses, engines)
+	}
+
 	audio, err := storage.NewLocal(cfg.AudioDir)
 	if err != nil {
 		return err
 	}
 	defer audio.Close()
-	voices, err := storage.NewLocal(cfg.VoicesDir)
+	kept, err := openKeptAudio(cfg)
 	if err != nil {
 		return err
 	}
-	defer voices.Close()
-	messages, err := storage.NewLocal(cfg.MessagesDir)
-	if err != nil {
-		return err
+	defer kept.Close()
+	if *audioToR2 {
+		return kept.copyToR2(ctx, os.Stdout)
 	}
-	defer messages.Close()
-	reports, err := storage.NewLocal(cfg.ReportsDir)
-	if err != nil {
-		return err
-	}
-	defer reports.Close()
+	voices, messages, reports := kept.voices(), kept.messages(), kept.reports()
 
 	if sc.set() {
 		queueStore, accountStore := queue.NewStore(pool), accounts.NewStore(pool)
@@ -159,6 +170,10 @@ func run(logger *slog.Logger) error {
 	if err != nil {
 		return err
 	}
+	if e, paid := engines[transcriberName]; paid {
+		transcriber = budget.Transcriber{Provider: transcriber, Budget: spending, Engine: e}
+		logger.Info("monthly budget", "engine", e.Name, "usd", e.LimitUSD)
+	}
 	logger.Info("transcription", "engine", transcriberName)
 
 	// The voice engine. A nil interface value means there is none: the API
@@ -180,6 +195,11 @@ func run(logger *slog.Logger) error {
 			Model:     cfg.FishAudioModel,
 			VoiceText: provider.OnboardingPassage,
 		}
+		if !freeModel(cfg.FishAudioModel) {
+			e := engines["fish"]
+			synthesizer = budget.Synthesizer{Synthesizer: synthesizer, Budget: spending, Engine: e}
+			logger.Info("monthly budget", "engine", e.Name, "usd", e.LimitUSD)
+		}
 	case "fake":
 		synthesizer = fake.Synthesizer{
 			Delay:        1500 * time.Millisecond,
@@ -194,12 +214,16 @@ func run(logger *slog.Logger) error {
 	if err != nil {
 		return err
 	}
+	if e, paid := engines[translatorName]; paid {
+		translator = budget.Translator{Translator: translator, Budget: spending, Engine: e}
+		logger.Info("monthly budget", "engine", e.Name, "usd", e.LimitUSD)
+	}
 	logger.Info("translation", "engine", translatorName)
+	logger.Info("kept audio", "in", kept.where())
 	logger.Info("daily limits", "voice_minutes", cfg.DailyVoiceMinutes, "text_messages", cfg.DailyTexts)
 	logger.Info("billing", "required", cfg.RequireSubscription,
 		"trial_voice_minutes", cfg.TrialVoiceMinutes, "trial_text_messages", cfg.TrialTexts)
 
-	store := queue.NewStore(pool)
 	accountStore := accounts.NewStore(pool)
 	roomStore := rooms.NewStore(pool, store, rooms.Limits{
 		VoiceMS: cfg.DailyVoiceMinutes * 60_000,

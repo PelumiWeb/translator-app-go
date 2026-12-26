@@ -77,14 +77,14 @@ func (a *API) handlePutVoice(w http.ResponseWriter, r *http.Request, user accoun
 	// A new key for each upload, never the user's ID: if this upload fails
 	// halfway, the sample it was replacing is still whole.
 	key := rand.Text() + ".wav"
-	if err := a.Voices.Put(key, file); err != nil {
+	if err := a.Voices.Put(r.Context(), key, file); err != nil {
 		a.Logger.Error("storing a voice", "user_id", user.ID, "error", err)
 		writeError(w, http.StatusInternalServerError, "internal", "could not store the voice")
 		return
 	}
 	voice, replaced, err := a.Accounts.SetVoice(r.Context(), user.ID, key, consent, transcript)
 	if err != nil {
-		a.deleteVoiceBlob(key)
+		a.deleteVoiceBlob(r.Context(), key)
 		if errors.Is(err, accounts.ErrNoUser) {
 			writeError(w, http.StatusUnauthorized, "unauthenticated", "the account no longer exists")
 			return
@@ -94,7 +94,7 @@ func (a *API) handlePutVoice(w http.ResponseWriter, r *http.Request, user accoun
 		return
 	}
 	if replaced != "" {
-		a.deleteVoiceBlob(replaced)
+		a.deleteVoiceBlob(r.Context(), replaced)
 	}
 	a.Logger.Info("voice kept", "user_id", user.ID, "consent", consent)
 	writeJSON(w, http.StatusOK, voiceJSON(voice))
@@ -116,17 +116,10 @@ func (a *API) handleVoiceAudio(w http.ResponseWriter, r *http.Request, user acco
 	if !ok {
 		return
 	}
-	file, err := a.Voices.Open(voice.BlobKey)
-	if err != nil {
+	if err := serveAudio(w, r, a.Voices, voice.BlobKey, "voice.wav"); err != nil {
 		a.Logger.Error("opening a kept voice", "user_id", user.ID, "error", err)
 		writeError(w, http.StatusInternalServerError, "internal", "could not read the voice")
-		return
 	}
-	defer file.Close()
-
-	w.Header().Set("Content-Type", "audio/wav")
-	w.Header().Set("Cache-Control", "private, no-store")
-	http.ServeContent(w, r, "voice.wav", time.Time{}, file)
 }
 
 // handleDeleteVoice deletes the user's kept voice. Deleting one that is not
@@ -166,13 +159,13 @@ func (a *API) deleteKeptVoice(ctx context.Context, user accounts.User) error {
 		a.Logger.Error("deleting a voice", "user_id", user.ID, "error", err)
 		return err
 	}
-	a.deleteVoiceBlob(key)
+	a.deleteVoiceBlob(ctx, key)
 	a.Logger.Info("voice deleted", "user_id", user.ID)
 	return nil
 }
 
-func (a *API) deleteVoiceBlob(key string) {
-	if err := a.Voices.Delete(key); err != nil {
+func (a *API) deleteVoiceBlob(ctx context.Context, key string) {
+	if err := a.Voices.Delete(context.WithoutCancel(ctx), key); err != nil {
 		a.Logger.Warn("deleting a voice file", "error", err)
 	}
 }
@@ -203,7 +196,7 @@ func (a *API) speechVoice(w http.ResponseWriter, r *http.Request, user accounts.
 			writeError(w, http.StatusInternalServerError, "internal", "could not read the voice")
 			return "", "", false
 		}
-		file, err := a.Voices.Open(kept.BlobKey)
+		file, err := a.Voices.Open(r.Context(), kept.BlobKey)
 		if err != nil {
 			a.Logger.Error("opening a kept voice", "user_id", user.ID, "error", err)
 			writeError(w, http.StatusInternalServerError, "internal", "could not read the voice")
@@ -214,7 +207,7 @@ func (a *API) speechVoice(w http.ResponseWriter, r *http.Request, user accounts.
 	}
 
 	key = rand.Text() + ".wav"
-	if err := a.Audio.Put(key, voice); err != nil {
+	if err := a.Audio.Put(r.Context(), key, voice); err != nil {
 		a.Logger.Error("storing voice sample", "error", err)
 		writeError(w, http.StatusInternalServerError, "internal", "could not store the voice sample")
 		return "", "", false

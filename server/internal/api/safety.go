@@ -148,7 +148,7 @@ func (a *API) handleReport(w http.ResponseWriter, r *http.Request, user accounts
 	}
 
 	if report.Message != nil && report.Message.AudioKey != "" {
-		copied, err := a.copyToReports(report.Message.AudioKey)
+		copied, err := a.copyToReports(r.Context(), report.Message.AudioKey)
 		if err != nil {
 			a.Logger.Error("copying a reported recording", "user_id", user.ID, "error", err)
 			writeError(w, http.StatusInternalServerError, "internal", "could not send the report")
@@ -158,7 +158,7 @@ func (a *API) handleReport(w http.ResponseWriter, r *http.Request, user accounts
 	}
 	id, err := a.Rooms.AddReport(r.Context(), report)
 	if err != nil && report.Message != nil && report.Message.AudioKey != "" {
-		a.deleteReportFile(report.Message.AudioKey) // nothing points at it
+		a.deleteReportFile(r.Context(), report.Message.AudioKey) // nothing points at it
 	}
 	switch {
 	case errors.Is(err, rooms.ErrNoPerson):
@@ -190,21 +190,21 @@ func reportedMessage(m rooms.Message, reporter accounts.User) *rooms.ReportedMes
 
 // copyToReports copies a message's recording into the reports' files, and
 // returns the copy's key.
-func (a *API) copyToReports(messageKey string) (string, error) {
-	file, err := a.Messages.Open(messageKey)
+func (a *API) copyToReports(ctx context.Context, messageKey string) (string, error) {
+	file, err := a.Messages.Open(ctx, messageKey)
 	if err != nil {
 		return "", err
 	}
 	defer file.Close()
 	key := rand.Text() + ".wav"
-	if err := a.Reports.Put(key, file); err != nil {
+	if err := a.Reports.Put(ctx, key, file); err != nil {
 		return "", err
 	}
 	return key, nil
 }
 
-func (a *API) deleteReportFile(key string) {
-	if err := a.Reports.Delete(key); err != nil {
+func (a *API) deleteReportFile(ctx context.Context, key string) {
+	if err := a.Reports.Delete(context.WithoutCancel(ctx), key); err != nil {
 		a.Logger.Warn("deleting a report file", "error", err)
 	}
 }

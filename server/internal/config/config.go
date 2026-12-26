@@ -15,7 +15,16 @@ type Config struct {
 	MessagesDir string // the audio of room messages
 	ReportsDir  string // copies of reported recordings, until each report is closed
 	ModelsDir   string
-	Workers     int
+
+	// Cloudflare R2 (ADR 0040), for voices, messages and reports in place of
+	// the three directories above: the account's ID, the bucket, and an API
+	// token's key pair, which is secret. All or none.
+	R2AccountID       string
+	R2Bucket          string
+	R2AccessKeyID     string
+	R2SecretAccessKey string
+
+	Workers int
 
 	// JobLease is how long a worker may go without a heartbeat before its
 	// job is given to another. SweepInterval is how often that is checked.
@@ -95,8 +104,16 @@ type Config struct {
 	DailyVoiceMinutes int
 	DailyTexts        int
 
+	// What may be spent on each engine in a calendar month, in US dollars
+	// (ADR 0039). Text, not numbers, so that main can refuse to start on a
+	// mistake instead of quietly using a default. Empty for main's defaults.
+	BudgetFish      string
+	BudgetTranslate string
+	BudgetGroq      string
+
 	// ReportsNotifyHandle is the ID of the owner's account, whose phones are
-	// told of each new report (ADR 0035). Empty for no one.
+	// told of each new report (ADR 0035) and of budgets running out. Empty
+	// for no one.
 	ReportsNotifyHandle string
 
 	// RequireSubscription makes sending need the free trial or a
@@ -120,7 +137,13 @@ func Load() Config {
 		MessagesDir: env("MESSAGES_DIR", "data/messages"),
 		ReportsDir:  env("REPORTS_DIR", "data/reports"),
 		ModelsDir:   env("MODELS_DIR", "data/models"),
-		Workers:     envInt("WORKERS", 4),
+
+		R2AccountID:       env("R2_ACCOUNT_ID", ""),
+		R2Bucket:          env("R2_BUCKET", ""),
+		R2AccessKeyID:     env("R2_ACCESS_KEY_ID", ""),
+		R2SecretAccessKey: env("R2_SECRET_ACCESS_KEY", ""),
+
+		Workers: envInt("WORKERS", 4),
 
 		JobLease:      envDuration("JOB_LEASE", 2*time.Minute),
 		SweepInterval: envDuration("SWEEP_INTERVAL", 30*time.Second),
@@ -154,6 +177,10 @@ func Load() Config {
 
 		DailyVoiceMinutes: envInt("DAILY_VOICE_MINUTES", 10),
 		DailyTexts:        envInt("DAILY_TEXT_MESSAGES", 100),
+
+		BudgetFish:      env("BUDGET_FISH_USD", ""),
+		BudgetTranslate: env("BUDGET_TRANSLATE_USD", ""),
+		BudgetGroq:      env("BUDGET_GROQ_USD", ""),
 
 		ReportsNotifyHandle: env("REPORTS_NOTIFY_HANDLE", ""),
 

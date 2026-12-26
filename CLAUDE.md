@@ -130,8 +130,9 @@ internal/auth        Apple and Google identity token checks
 internal/rooms       rooms, messages, renditions; blocks and reports; the deliverer, its push notifications, and the change hub
 internal/push        sending notifications through APNs and FCM
 internal/models      manifest and model file serving
-internal/storage     audio blob storage
+internal/storage     audio blob storage: this machine's disk, or Cloudflare R2
 internal/waitlist    the website's waitlist for TestFlight invitations
+internal/budget      what each paid engine is sent in a month, and the budget it stops at
 internal/billing     subscriptions: Apple's signed records checked, what each person may send, the App Store Server API
 migrations/          plain SQL, embedded in the binary
 ```
@@ -280,6 +281,8 @@ lives in `ios/`; open `ios/PTranslate.xcodeproj` in Xcode.
 | `make waitlist-count` / `make waitlist-list` / `make waitlist-invite N=20` / `make waitlist-remove EMAIL=...` | the hosted server's waitlist: how many wait, everyone on it (invites nobody), the next N iPhone sign-ups into `invitations.csv` for TestFlight, or one address removed (ADR 0030) |
 | `make reports-list` / `make report-close ID=... NOTE="..."` | the hosted server's open reports, oldest first, with what was said; or one closed, with what was done, which deletes its copy of the message (ADR 0035) |
 | `make account-suspend HANDLE=...` / `make account-delete HANDLE=...` | suspend an account (signed out everywhere, cannot sign in or be found), or delete one on request; delete only says what would go until run again with `YES=1` |
+| `make spending` | what each paid engine was sent on the hosted server this month and the two before, in dollars against its budget (ADR 0039) |
+| `make r2-check` | store, link to, fetch and delete a small file in the R2 bucket named in `server/.env` (ADR 0040) |
 | `make sample-job` | upload a test clip to the running server and stream its events |
 | `make voice-check` | one real request to Fish Audio (key from `server/.env`), then plays what it made |
 | `make transcribe-check` | one real transcription from Groq (key from `server/.env`) of whisper.cpp's sample clip |

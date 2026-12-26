@@ -38,9 +38,9 @@ type EventSubscriber interface {
 }
 
 type AudioStore interface {
-	Put(key string, r io.Reader) error
-	Open(key string) (io.ReadSeekCloser, error)
-	Delete(key string) error
+	Put(ctx context.Context, key string, r io.Reader) error
+	Open(ctx context.Context, key string) (io.ReadSeekCloser, error)
+	Delete(ctx context.Context, key string) error
 }
 
 type ModelCatalog interface {

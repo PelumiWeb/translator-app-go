@@ -12,7 +12,14 @@ export const PROMISE_LINE = "Talk to anyone. You speak your language. They hear 
 
 // Under the hero's buttons: what trying it costs and takes, before anyone
 // scrolls to the form.
-export const HERO_NOTE = "Free while we test. On iPhone, by invitation.";
+//
+// ON_THE_APP_STORE is changed to true the day the app goes live there: the
+// hero and the question about cost then say the trial and the price. The
+// price is the United States'; Apple sets it elsewhere.
+export const ON_THE_APP_STORE: boolean = false;
+export const HERO_NOTE = ON_THE_APP_STORE
+  ? "Hearing is free. To send, 7 days free, then $4.99 a month."
+  : "Free while we test. On iPhone, by invitation.";
 
 // The site's address until there is a domain (the marketing brief keeps it in
 // one place too). Link previews need it: they fetch the preview image by its
@@ -221,7 +228,7 @@ export const WAITLIST = {
 };
 
 // The help and legal pages say when they last changed. Change it with them.
-export const PAGES_UPDATED = "3 December 2026";
+export const PAGES_UPDATED = "27 December 2026";
 
 // Whoever may use the app (ADR 0032).
 export const MINIMUM_AGE = 16;
@@ -243,7 +250,9 @@ export const FAQ: Question[] = [
   },
   {
     question: "Does it cost anything?",
-    answer: "No. It’s free while we test.",
+    answer: ON_THE_APP_STORE
+      ? "Reading and hearing what you’re sent is always free. To send, you try it free for 7 days, then it’s $4.99 a month in the United States; the app shows the price in your currency before you agree. The free week includes 10 minutes in your voice and 50 messages. Cancel in your Apple account’s settings at least 24 hours before it ends, and you pay nothing."
+      : "No. It’s free while we test.",
   },
   {
     question: "Why does the other person need it too?",

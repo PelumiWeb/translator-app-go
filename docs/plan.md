@@ -1780,40 +1780,49 @@ request)
   iPhone, Add someone, choose Español, Send an invite to Notes or WhatsApp
   and read the message
 
-**Checkpoint 18.12: paid engines, within a monthly budget**
+**Checkpoint 18.12: paid engines, within a monthly budget** (the server
+built 2026-12-27)
 - Paying people cannot be cut off by a free allowance that everyone shares.
   The owner moves each engine to its paid tier: Fish Audio's paid model with
-  credit (open question 2), Azure AI Translator on S1, Groq's paid tier
-- The monthly budget per engine that ADR 0029 asks for before any paid tier.
-  The server counts what it sends to each engine in a month. At 80% the
-  owner is told, by a push notification to their account. Past the budget
-  the server stops calling that engine: speech falls back to the phone's
-  voice, and translations wait until the owner raises the budget. A setting
-  per engine
+  credit (open question 2; their free models are for testing only), Azure AI
+  Translator on S1, Groq's paid tier (its free one is 100 recordings a day)
+- The monthly budget per engine that ADR 0029 asks for before any paid tier:
+  `BUDGET_FISH_USD`, `BUDGET_TRANSLATE_USD` and `BUDGET_GROQ_USD`, by default
+  $20, $20 and $5. Counted before each call; the owner is told at 80% and
+  when an engine is paused. Past it speech falls back to the phone's voice,
+  translations wait until the budget is raised or the month ends, and
+  transcription on the server fails. Migration 0016, ADR 0039
+- `make spending`: the last three months, against the budgets
+- Tests: the budget (80% and the limit told once each, a raised budget, a new
+  month, twenty calls at once), what each engine is counted by, waiting
+  without using up attempts, the owner's notice, the settings
+- Not checked yet: the notice on a real phone, which needs the hosted server
 - Verify: `make server-test`
 
-**Checkpoint 18.13: audio off the machine's disk**
-- Recordings, kept voices and the speech made from them are on the machine's
-  disk, with no backup (ADR 0023). Before paying people trust it with their
-  voices, they move to Cloudflare R2 (the owner's choice, 2026-11-21). Its
-  S3 API is called with `net/http`, the requests signed with the standard
-  library: no Go module. One bucket in Western Europe, between Lagos and
-  Madrid. A command moves the files already kept, and the phones download
-  straight from R2 through short-lived signed links, so downloads cost
-  nothing and do not pass through the machine
-- What it costs, at 30 minutes of voice notes a month per sender,
-  compressed: nothing within the free 10 GB; after a year, about $2.50 a
-  month for 1,000 senders, $30 for 10,000 and $320 for 100,000 ($0.015 per
-  GB a month, downloads free). Under a cent a month per subscriber
+**Checkpoint 18.13: audio off the machine's disk** (the server built
+2026-12-27)
+- With the four `R2_` settings, voices, messages and reports' copies are kept
+  in Cloudflare R2 (the owner's choice, 2026-11-21), and the phones download
+  them from there by links that work for 5 minutes. Without the settings, on
+  the disk as before. Signed with the standard library, no Go module. ADR 0040
+- The privacy pages name Cloudflare: the website's, the iPhone's (in the 20
+  languages) and Android's
+- Changed from the plan: the audio stays WAV. Android plays nothing else, and
+  the server has to keep working for it, so compressing waits for milestone
+  22. At launch it costs nothing: the free 10 GB hold about 2,600 minutes of
+  voice notes with their translations
 - The owner: a Cloudflare account, R2 switched on (it asks for a payment
   method), the bucket, and an API token for that bucket alone, into
-  `/etc/shinar/env`
-- Audio is kept compressed (AAC), about 8 times smaller than WAV. The iPhone
-  encodes with its own encoder before uploading, and Fish Audio is asked for
-  compressed audio. The server accepts both, for Android's builds until
-  milestone 22
-- Verify: `make server-test`; on the iPhone, an old note and a new one both
-  play
+  `server/.env` for `make r2-check`, then `/etc/shinar/env`
+- Then the move, with the server stopped: the server's `-audio-to-r2`
+  (`deploy/command.sh -audio-to-r2`), start it, play an old note, and delete
+  the files left on the disk
+- Tests: signatures against Amazon's own examples, storing and deleting
+  against a stand-in bucket, the redirect, the move run twice
+- Not checked yet: the real bucket (`make r2-check`), and a phone playing from
+  it
+- Verify: `make server-test`; `make r2-check`; on the iPhone, an old note and
+  a new one both play
 
 **Checkpoint 18.14: the listing and the submission**
 - The name's trademark check (ADR 0021), before the name is on the store
@@ -1823,14 +1832,17 @@ request)
   the age rating (16+), and the review notes (the two test accounts and how
   to reach their sign-in; reviewers subscribe in the sandbox). The
   subscriptions are submitted with this version
-- Claude: the App Privacy answers, from what the app and the server do; the
-  description and the review notes, to the marketing brief; and a run on two
+- Claude: the App Privacy answers, the description, the keywords and the
+  review notes are written (2026-12-27): `docs/marketing/app-store-listing.md`,
+  with what to do the day it goes live. Left: a run on two
   iPhones against the hosted server of everything a reviewer will try:
   sign-up, the voice, a room, voice notes and messages, notifications, block
   and report, buying, the trial's cap, restoring, deleting the account.
   Checkpoint 15.2 gets its check on two phones then
 - The website and the marketing brief: the price and the trial, said
-  plainly; "Free while we test" goes; the App Store badge once it is live
+  plainly; "Free while we test" goes; the App Store badge once it is live.
+  The website's words are ready behind `ON_THE_APP_STORE` in
+  `web/lib/site.ts`, false until that day
 - The soft launch's testers get the build with the paywall first, on
   TestFlight, where buying costs nothing; their welcome note says so
 - Verify: Apple's review
@@ -2178,7 +2190,8 @@ with `/.well-known/assetlinks.json`, reading `/i/` and `/add/` links in the
 scanner, which today refuses an iPhone's new codes, and a Google Play
 button on the page, with the iPhone's test cases), what is used on Profile
 (21.4: the bricks for the daily limits; the trial's minutes with the
-paywall, and Face to face saying why it speaks in the phone's voice), and the paywall
+paywall, and Face to face saying why it speaks in the phone's voice), compressed audio on
+both phones (18.13, ADR 0040: AAC, once Android can play it), and the paywall
 and subscriptions through Google Play Billing (a dependency to approve), with
 the server checking purchases with Google (the Play Developer API, and
 notifications through Cloud Pub/Sub). Then Google Play itself: a developer

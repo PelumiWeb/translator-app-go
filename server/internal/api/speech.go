@@ -4,7 +4,6 @@ import (
 	"errors"
 	"net/http"
 	"strings"
-	"time"
 	"unicode/utf8"
 
 	"github.com/PelumiWeb/translator-app-go/server/internal/accounts"
@@ -94,14 +93,14 @@ func (a *API) handleCreateSpeech(w http.ResponseWriter, r *http.Request, user ac
 	}
 	id, created, err := a.Jobs.EnqueueSynthesis(r.Context(), req, idempotencyKey)
 	if errors.Is(err, queue.ErrAllowanceUsed) {
-		a.deleteAudio(key)
+		a.deleteAudio(r.Context(), key)
 		// 429, as for a note past the cap. The phone speaks in its own voice instead.
 		writeError(w, http.StatusTooManyRequests, "trial_limit_reached", "you have used the free trial's minutes in your voice")
 		return
 	}
 	if err != nil {
 		a.Logger.Error("enqueueing synthesis", "error", err)
-		a.deleteAudio(key)
+		a.deleteAudio(r.Context(), key)
 		writeError(w, http.StatusInternalServerError, "internal", "could not create the job")
 		return
 	}
@@ -112,7 +111,7 @@ func (a *API) handleCreateSpeech(w http.ResponseWriter, r *http.Request, user ac
 		// The text is not logged: it is what the user said.
 		a.Logger.Info("synthesis enqueued", "job_id", id, "lang", lang, "chars", utf8.RuneCountInString(text))
 	} else {
-		a.deleteAudio(key)
+		a.deleteAudio(r.Context(), key)
 		if current, err := a.Jobs.Status(r.Context(), id); err == nil {
 			status = current
 		}
@@ -151,19 +150,8 @@ func (a *API) handleJobAudio(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	file, err := a.Audio.Open(key)
-	if err != nil {
+	if err := serveAudio(w, r, a.Audio, key, "speech.wav"); err != nil {
 		a.Logger.Error("opening synthesized audio", "job_id", jobID, "error", err)
 		writeError(w, http.StatusInternalServerError, "internal", "could not read the audio")
-		return
 	}
-	defer file.Close()
-
-	w.Header().Set("Content-Type", "audio/wav")
-	// It is this user's voice saying this user's words: keep it out of any
-	// shared cache between here and the phone.
-	w.Header().Set("Cache-Control", "private, no-store")
-	// As for model files, ServeContent gives range requests for free. The
-	// zero time means "no Last-Modified header".
-	http.ServeContent(w, r, "speech.wav", time.Time{}, file)
 }

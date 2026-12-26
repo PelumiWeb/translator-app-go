@@ -1,6 +1,7 @@
 package api
 
 import (
+	"context"
 	"crypto/rand"
 	"errors"
 	"io"
@@ -87,7 +88,7 @@ func (a *API) handleCreateJob(w http.ResponseWriter, r *http.Request, user accou
 	// The name is random and chosen here, never taken from the client, so a
 	// crafted filename cannot point anywhere. rand.Text gives 26 characters.
 	key := rand.Text() + ".wav"
-	if err := a.Audio.Put(key, file); err != nil {
+	if err := a.Audio.Put(r.Context(), key, file); err != nil {
 		a.Logger.Error("storing audio", "error", err)
 		writeError(w, http.StatusInternalServerError, "internal", "could not store the audio")
 		return
@@ -96,7 +97,7 @@ func (a *API) handleCreateJob(w http.ResponseWriter, r *http.Request, user accou
 	id, created, err := a.Jobs.EnqueueOnce(r.Context(), sourceLang, key, idempotencyKey)
 	if err != nil {
 		a.Logger.Error("enqueueing job", "error", err)
-		a.deleteAudio(key) // no job refers to it, so nothing else would clean it up
+		a.deleteAudio(r.Context(), key) // no job refers to it, so nothing else would clean it up
 		writeError(w, http.StatusInternalServerError, "internal", "could not create the job")
 		return
 	}
@@ -109,7 +110,7 @@ func (a *API) handleCreateJob(w http.ResponseWriter, r *http.Request, user accou
 		// A repeat of a request that already created its job. That job has
 		// its own copy of the audio, so this one is surplus, and the job may
 		// have moved on from "queued" by now.
-		a.deleteAudio(key)
+		a.deleteAudio(r.Context(), key)
 		if current, err := a.Jobs.Status(r.Context(), id); err == nil {
 			status = current
 		}
@@ -123,8 +124,8 @@ func (a *API) handleCreateJob(w http.ResponseWriter, r *http.Request, user accou
 	})
 }
 
-func (a *API) deleteAudio(key string) {
-	if err := a.Audio.Delete(key); err != nil {
+func (a *API) deleteAudio(ctx context.Context, key string) {
+	if err := a.Audio.Delete(context.WithoutCancel(ctx), key); err != nil {
 		a.Logger.Warn("deleting unused audio", "error", err)
 	}
 }

@@ -141,6 +141,9 @@ export default function Privacy() {
           <strong>Microsoft Azure AI Translator</strong>: translating messages.
         </li>
         <li>
+          <strong>Cloudflare</strong>: storing recordings, voices and the speech made from them.
+        </li>
+        <li>
           <strong>Groq</strong>: writing down a recording when your phone can&rsquo;t.
         </li>
         <li>

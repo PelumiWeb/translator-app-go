@@ -53,6 +53,8 @@ private val PRIVACY_SECTIONS = listOf(
     "Writing down your words" to
         "Your phone writes down what you say by itself when it can. When it cannot, on an older " +
         "phone or before its speech model has downloaded, the recording goes to our server, and Groq writes the words down for us.",
+    "Where recordings are stored" to
+        "Cloudflare stores the recordings, your voice and the speech made from it for us.",
     "Notifications" to
         "When a message reaches you and its room is not open, our server tells your phone through Google's Firebase: " +
         "the sender's name, and for a voice note how long it is, never its words or its sound. Turn them off in your phone's " +

@@ -9,10 +9,11 @@
 #   deploy/command.sh -waitlist-invite 20 > invitations.csv
 #   deploy/command.sh -reports-list
 #   deploy/command.sh -report-close <id> -note "what was done"
+#   deploy/command.sh -spending
 #   deploy/command.sh -account-suspend rosa.m
 #   deploy/command.sh -account-delete rosa.m [-yes]
 #
-# The make targets waitlist-*, reports-list, report-close, account-suspend and
+# The make targets waitlist-*, spending, reports-list, report-close, account-suspend and
 # account-delete run it.
 set -euo pipefail
 

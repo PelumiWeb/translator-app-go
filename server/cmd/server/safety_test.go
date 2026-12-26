@@ -56,7 +56,7 @@ func TestWriteReports(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			var out strings.Builder
-			if err := writeReports(&out, tt.reports); err != nil {
+			if err := writeReports(&out, tt.reports, nil); err != nil {
 				t.Fatal(err)
 			}
 			got := strings.Split(strings.TrimRight(out.String(), "\n"), "\n")

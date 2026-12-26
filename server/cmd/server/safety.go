@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"strings"
+	"time"
 
 	"github.com/PelumiWeb/translator-app-go/server/internal/accounts"
 	"github.com/PelumiWeb/translator-app-go/server/internal/api"
@@ -43,7 +44,7 @@ func (c safetyCommand) run(ctx context.Context, s safetyStores, out io.Writer) e
 		if err != nil {
 			return err
 		}
-		return writeReports(out, reports)
+		return writeReports(out, reports, s.reports)
 
 	case c.closeReport != "":
 		key, err := s.rooms.CloseReport(ctx, c.closeReport, c.note)
@@ -54,7 +55,7 @@ func (c safetyCommand) run(ctx context.Context, s safetyStores, out io.Writer) e
 			return err
 		}
 		if key != "" {
-			if err := s.reports.Delete(key); err != nil {
+			if err := s.reports.Delete(ctx, key); err != nil {
 				fmt.Fprintf(out, "the copy of the recording, %s, could not be deleted: %v\n", key, err)
 			}
 		}
@@ -104,7 +105,10 @@ func who(u accounts.User) string {
 
 // writeReports prints the open reports, oldest first, for a terminal. Times
 // are in UTC, the machine's clock.
-func writeReports(out io.Writer, reports []rooms.Report) error {
+//
+// A recording in R2 is given as a link to listen to it, which works for an
+// hour; one on the machine's disk, by its name there.
+func writeReports(out io.Writer, reports []rooms.Report, files api.AudioStore) error {
 	if len(reports) == 0 {
 		_, err := fmt.Fprintln(out, "no open reports")
 		return err
@@ -131,7 +135,15 @@ func writeReports(out io.Writer, reports []rooms.Report) error {
 				fmt.Fprintf(&b, "  heard:  %q\n", m.Translation)
 			}
 			if m.AudioKey != "" {
-				fmt.Fprintf(&b, "  audio:  reports/%s\n", m.AudioKey)
+				where := "reports/" + m.AudioKey
+				if linker, ok := files.(api.AudioLinker); ok {
+					link, err := linker.Link(m.AudioKey, time.Hour)
+					if err != nil {
+						return err
+					}
+					where = link
+				}
+				fmt.Fprintf(&b, "  audio:  %s\n", where)
 			}
 		}
 		fmt.Fprintf(&b, "  close:  make report-close ID=%s NOTE=\"what you did\"\n\n", r.ID)

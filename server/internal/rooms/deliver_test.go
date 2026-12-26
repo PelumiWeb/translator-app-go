@@ -44,7 +44,7 @@ func deliveryWorld(t *testing.T) (world, *Deliverer, Message) {
 
 	files := &memFiles{}
 	// Two seconds of silence: the fake engine wants at least one.
-	if err := files.Put("ada-voice.wav", bytes.NewReader(make([]byte, 64_000))); err != nil {
+	if err := files.Put(t.Context(), "ada-voice.wav", bytes.NewReader(make([]byte, 64_000))); err != nil {
 		t.Fatal(err)
 	}
 	if _, _, err := w.accounts.SetVoice(ctx, ada, "ada-voice.wav", "2026-10-31", ""); err != nil {

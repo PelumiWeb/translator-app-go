@@ -657,6 +657,14 @@ The interpreter's work on the server (`/v1/jobs`, `/v1/speech`) is not
 limited by them; in the free trial, its speech counts against the trial's
 minutes.
 
+**Monthly budgets** (ADR 0039). What is sent to each paid engine is counted
+before the call, against a budget in dollars a calendar month
+(`BUDGET_FISH_USD`, `BUDGET_TRANSLATE_USD`, `BUDGET_GROQ_USD`;
+`internal/budget`, table `engine_use`). Past it the engine is not called:
+speech is left to the phone's voice, translations wait in the queue without
+using up attempts, and transcription fails. The owner's phones are told at 80%
+and when an engine is paused.
+
 **`POST /v1/waitlist`** (ADR 0030): JSON `email`, `phone` (`iphone` or
 `android`) and an optional first `name`, from the website's form, with no
 sign-in. `200 {"status":"joined"}` whether the address is new or already on
@@ -737,6 +745,8 @@ CREATE INDEX jobs_ready ON jobs (run_at) WHERE status = 'queued';
 -- reported, the reported as they were, reason, note, a copy of the message,
 -- closed_at, outcome); users.suspended_at; jobs.kind gains 'report', with
 -- jobs.report_id. Migration 0011, ADR 0035.
+-- Monthly budgets (18.12): engine_use (engine, month, units). jobs.kind
+-- gains 'notice', which tells the owner input_text. Migration 0016, ADR 0039.
 
 CREATE TABLE job_events (
     job_id     uuid NOT NULL REFERENCES jobs(id) ON DELETE CASCADE,
@@ -878,6 +888,11 @@ voice, kept until the sender deletes their account (ADR 0020). Reports keep copi
 recordings in a fourth (`REPORTS_DIR`), each until its report is closed (ADR
 0035).
 
+With the four `R2_` settings, the last three are folders in a Cloudflare R2
+bucket instead (ADR 0040), and the endpoints that serve their audio answer
+with a redirect to a link that works for 5 minutes. Job audio stays on the
+disk.
+
 ### 4.7 Configuration and logging
 
 Environment variables read once in `main` (`DATABASE_URL`, `HTTP_ADDR`,
@@ -888,7 +903,9 @@ Environment variables read once in `main` (`DATABASE_URL`, `HTTP_ADDR`,
 `TRANSCRIBE_ENGINE`, `GROQ_API_KEY`, `GROQ_MODEL`, `APNS_KEY_FILE`,
 `APNS_KEY_ID`, `APNS_TEAM_ID`, `FCM_SERVICE_ACCOUNT_FILE`, `DAILY_VOICE_MINUTES`,
 `DAILY_TEXT_MESSAGES`, `REPORTS_DIR`, `REPORTS_NOTIFY_HANDLE`, `APPLE_SIGNIN_KEY_FILE`, `APPLE_SIGNIN_KEY_ID`, `BILLING`,
-`TRIAL_VOICE_MINUTES`, `TRIAL_TEXT_MESSAGES`). The In-App Purchase key
+`TRIAL_VOICE_MINUTES`, `TRIAL_TEXT_MESSAGES`, `BUDGET_FISH_USD`,
+`BUDGET_TRANSLATE_USD`, `BUDGET_GROQ_USD`, `R2_ACCOUNT_ID`, `R2_BUCKET`,
+`R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`). The In-App Purchase key
 (`APPSTORE_KEY_FILE`, `APPSTORE_KEY_ID`, `APPSTORE_ISSUER_ID`) is read only by
 `make appstore-check` for now. Secrets live in
 `server/.env`, which git ignores and the Makefile's server targets load; the
@@ -1063,6 +1080,8 @@ Written in the milestone where the decision is implemented.
 | 0036 | The Glaze design on the iPhone (written) | 18 |
 | 0037 | The website in Glaze (written) | 18 |
 | 0038 | Invitations in the listener's language (written) | 18 |
+| 0039 | Monthly budgets for the paid engines (written) | 18 |
+| 0040 | Kept audio in Cloudflare R2 (written) | 18 |
 
 ## 8. Known limits
 
@@ -1070,8 +1089,8 @@ Written in the milestone where the decision is implemented.
   0023). A job's event stream needs none: job ids are random UUIDs, so one
   client cannot guess another's. The model files are public, the same for
   everyone.
-- Transcription on the server is held to Groq's limits, about 2,000
-  recordings and 8 hours of audio a day; past them, jobs are retried and then
+- Transcription on the server is held to Groq's limits, on its free plan 100
+  recordings and 2 hours of audio a day (checked 2026-12-27); past them, jobs are retried and then
   fail (ADR 0009).
 - ML Kit translation covers about 59 languages and translates through English
   when neither side is English, so quality between two non-English languages is

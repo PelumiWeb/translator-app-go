@@ -27,13 +27,15 @@ type Deliverer interface {
 	Push(ctx context.Context, messageID, lang string) error
 	// NotifyReport tells the owner's phones that a report came in.
 	NotifyReport(ctx context.Context, reportID string) error
+	// NotifyOwner tells the owner's phones something about the server.
+	NotifyOwner(ctx context.Context, noticeID, text string) error
 }
 
 // AudioStore is what the workers need from audio storage.
 type AudioStore interface {
-	Open(key string) (io.ReadSeekCloser, error)
-	Put(key string, r io.Reader) error
-	Delete(key string) error
+	Open(ctx context.Context, key string) (io.ReadSeekCloser, error)
+	Put(ctx context.Context, key string, r io.Reader) error
+	Delete(ctx context.Context, key string) error
 }
 
 type Config struct {
@@ -184,7 +186,7 @@ func (p *Pool) deleteExpiredResults(ctx context.Context) {
 		return
 	}
 	for _, key := range keys {
-		if err := p.audio.Delete(key); err != nil {
+		if err := p.audio.Delete(ctx, key); err != nil {
 			p.logger.Warn("deleting expired result", "error", err)
 		}
 	}
@@ -288,6 +290,8 @@ func (p *Pool) process(ctx context.Context, logger *slog.Logger, job Job) {
 		record, err = p.push(workCtx, job)
 	case KindReport:
 		record, err = p.notifyReport(workCtx, job)
+	case KindNotice:
+		record, err = p.notifyOwner(workCtx, job)
 	default:
 		record, err = p.transcribe(workCtx, logger, job)
 	}
@@ -306,6 +310,7 @@ func (p *Pool) process(ctx context.Context, logger *slog.Logger, job Job) {
 	finishCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
 	defer cancel()
 
+	postponedFor, postponed := provider.PostponedFor(err)
 	switch {
 	case err == nil:
 		if err := record(finishCtx); err != nil {
@@ -322,6 +327,14 @@ func (p *Pool) process(ctx context.Context, logger *slog.Logger, job Job) {
 			return
 		}
 		logger.Info("job released for shutdown")
+		return
+
+	case postponed:
+		if err := p.store.Postpone(finishCtx, job, err.Error(), postponedFor); err != nil {
+			logger.Error("postponing job", "error", err)
+			return
+		}
+		logger.Warn("job postponed", "error", err, "for", postponedFor)
 		return
 
 	case !provider.IsPermanent(err) && job.Attempt < job.MaxAttempts:
@@ -353,7 +366,7 @@ func (p *Pool) process(ctx context.Context, logger *slog.Logger, job Job) {
 	if job.AudioKey == "" {
 		return
 	}
-	if err := p.audio.Delete(job.AudioKey); err != nil {
+	if err := p.audio.Delete(finishCtx, job.AudioKey); err != nil {
 		logger.Warn("deleting audio", "error", err)
 	}
 }
@@ -400,10 +413,24 @@ func (p *Pool) notifyReport(ctx context.Context, job Job) (record func(context.C
 	}, nil
 }
 
+// notifyOwner hands a notice to the deliverer, to tell the owner's phones. It
+// returns the function that marks the job done.
+func (p *Pool) notifyOwner(ctx context.Context, job Job) (record func(context.Context) error, err error) {
+	if p.deliverer == nil {
+		return nil, provider.Permanent(errors.New("this worker cannot send notifications"))
+	}
+	if err := p.deliverer.NotifyOwner(ctx, job.ID, job.Text); err != nil {
+		return nil, err
+	}
+	return func(ctx context.Context) error {
+		return p.store.CompleteDelivery(ctx, job)
+	}, nil
+}
+
 // transcribe turns the job's audio into text. It returns the function that
 // records the transcript.
 func (p *Pool) transcribe(ctx context.Context, logger *slog.Logger, job Job) (record func(context.Context) error, err error) {
-	audio, err := p.audio.Open(job.AudioKey)
+	audio, err := p.audio.Open(ctx, job.AudioKey)
 	if err != nil {
 		// Audio that is missing now will be missing on every retry.
 		return nil, provider.Permanent(err)
@@ -434,7 +461,7 @@ func (p *Pool) synthesize(ctx context.Context, job Job) (record func(context.Con
 	if p.synthesizer == nil {
 		return nil, provider.Permanent(errors.New("this server has no voice engine"))
 	}
-	voice, err := p.audio.Open(job.AudioKey)
+	voice, err := p.audio.Open(ctx, job.AudioKey)
 	if err != nil {
 		return nil, provider.Permanent(err)
 	}
@@ -455,7 +482,7 @@ func (p *Pool) synthesize(ctx context.Context, job Job) (record func(context.Con
 	// A fresh random name per attempt, so a retry never overwrites audio
 	// that an earlier attempt may have handed out.
 	resultKey := rand.Text() + ".wav"
-	if err := p.audio.Put(resultKey, &speech); err != nil {
+	if err := p.audio.Put(ctx, resultKey, &speech); err != nil {
 		return nil, fmt.Errorf("storing synthesized audio: %w", err)
 	}
 
@@ -463,7 +490,7 @@ func (p *Pool) synthesize(ctx context.Context, job Job) (record func(context.Con
 		err := p.store.CompleteSynthesis(ctx, job, resultKey, length)
 		if err != nil {
 			// The job was not marked done, so nothing points at this file.
-			_ = p.audio.Delete(resultKey)
+			_ = p.audio.Delete(ctx, resultKey)
 		}
 		return err
 	}, nil

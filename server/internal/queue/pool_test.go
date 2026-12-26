@@ -44,7 +44,7 @@ type readSeekNopCloser struct{ *bytes.Reader }
 
 func (readSeekNopCloser) Close() error { return nil }
 
-func (a *fakeAudio) Open(key string) (io.ReadSeekCloser, error) {
+func (a *fakeAudio) Open(ctx context.Context, key string) (io.ReadSeekCloser, error) {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	if data, ok := a.blobs[key]; ok {
@@ -53,7 +53,7 @@ func (a *fakeAudio) Open(key string) (io.ReadSeekCloser, error) {
 	return readSeekNopCloser{bytes.NewReader(make([]byte, 3*16_000*2))}, nil
 }
 
-func (a *fakeAudio) Put(key string, r io.Reader) error {
+func (a *fakeAudio) Put(ctx context.Context, key string, r io.Reader) error {
 	data, err := io.ReadAll(r)
 	if err != nil {
 		return err
@@ -67,7 +67,7 @@ func (a *fakeAudio) Put(key string, r io.Reader) error {
 	return nil
 }
 
-func (a *fakeAudio) Delete(key string) error {
+func (a *fakeAudio) Delete(ctx context.Context, key string) error {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	delete(a.blobs, key)
@@ -348,11 +348,11 @@ func TestPoolDoesNotRetryWhenTheAudioIsMissing(t *testing.T) {
 
 type missingAudio struct{}
 
-func (missingAudio) Open(key string) (io.ReadSeekCloser, error) {
+func (missingAudio) Open(ctx context.Context, key string) (io.ReadSeekCloser, error) {
 	return nil, fmt.Errorf("opening blob %s: %w", key, fs.ErrNotExist)
 }
-func (missingAudio) Put(string, io.Reader) error { return nil }
-func (missingAudio) Delete(string) error         { return nil }
+func (missingAudio) Put(context.Context, string, io.Reader) error { return nil }
+func (missingAudio) Delete(context.Context, string) error         { return nil }
 
 // A job that finishes inside the grace period is not interrupted.
 func TestPoolShutdownLetsRunningJobFinish(t *testing.T) {
@@ -625,7 +625,7 @@ func TestPoolFailsSynthesisAtOnceWhenTheRequestCannotBeServed(t *testing.T) {
 	store := NewStore(db)
 	audio := &fakeAudio{}
 	// Half a second of voice: the engine refuses, and would refuse again.
-	if err := audio.Put("voice.wav", bytes.NewReader(make([]byte, 16_000))); err != nil {
+	if err := audio.Put(t.Context(), "voice.wav", bytes.NewReader(make([]byte, 16_000))); err != nil {
 		t.Fatal(err)
 	}
 
@@ -648,7 +648,7 @@ func TestPoolFailsSynthesisAtOnceWithoutAVoiceEngine(t *testing.T) {
 	db := testdb.New(t)
 	store := NewStore(db)
 	audio := &fakeAudio{}
-	if err := audio.Put("voice.wav", bytes.NewReader(make([]byte, 64_000))); err != nil {
+	if err := audio.Put(t.Context(), "voice.wav", bytes.NewReader(make([]byte, 64_000))); err != nil {
 		t.Fatal(err)
 	}
 
@@ -712,6 +712,7 @@ type fakeDeliverer struct {
 	failed    []string // "message lang: reason"
 	pushes    []string // "message lang"
 	reports   []string // report IDs
+	notices   []string // what the owner was told
 }
 
 func (d *fakeDeliverer) Deliver(_ context.Context, messageID, lang string, attempt int) error {
@@ -751,6 +752,19 @@ func (d *fakeDeliverer) NotifyReport(_ context.Context, reportID string) error {
 		return d.errs[len(d.reports)-1]
 	}
 	return nil
+}
+
+func (d *fakeDeliverer) NotifyOwner(_ context.Context, _, text string) error {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	d.notices = append(d.notices, text)
+	return nil
+}
+
+func (d *fakeDeliverer) noticeCalls() []string {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	return slices.Clone(d.notices)
 }
 
 func (d *fakeDeliverer) reportCalls() []string {
@@ -928,5 +942,59 @@ func TestPoolTellsTheOwnerOfAReport(t *testing.T) {
 	}
 	if got, want := deliverer.reportCalls(), []string{reportID, reportID}; !slices.Equal(got, want) {
 		t.Errorf("reports = %v, want %v", got, want)
+	}
+}
+
+func TestPoolPostponesWithoutCountingTheAttempt(t *testing.T) {
+	db := testdb.New(t)
+	store := NewStore(db)
+	wait := provider.Postpone(provider.ErrBudgetSpent, 20*time.Millisecond)
+	// More postponements than a job has attempts: waiting never fails it.
+	deliverer := &waitingDeliverer{err: wait, times: 5}
+
+	id, _ := enqueueDelivery(t, db, store)
+	startPoolWithDeliverer(t, store, fake.Provider{}, nil, deliverer, &fakeAudio{}, Config{Lease: testLease, ShutdownGrace: time.Second})
+
+	if row := waitForStatus(t, db, id, "done"); row.Attempts != 1 {
+		t.Errorf("attempts = %d, want 1: postponements do not count", row.Attempts)
+	}
+	if delivered, failed := deliverer.calls(); len(delivered) != 6 || len(failed) != 0 {
+		t.Errorf("delivered %d times, failed = %v; want 6 tries and no failure", len(delivered), failed)
+	}
+}
+
+// waitingDeliverer fails its first calls with err, whatever the attempt.
+type waitingDeliverer struct {
+	fakeDeliverer
+	err   error
+	times int
+}
+
+func (d *waitingDeliverer) Deliver(ctx context.Context, messageID, lang string, attempt int) error {
+	_ = d.fakeDeliverer.Deliver(ctx, messageID, lang, attempt)
+	if delivered, _ := d.calls(); len(delivered) <= d.times {
+		return d.err
+	}
+	return nil
+}
+
+func TestPoolTellsTheOwner(t *testing.T) {
+	db := testdb.New(t)
+	store := NewStore(db)
+	ctx := context.Background()
+	if err := pgx.BeginFunc(ctx, db, func(tx pgx.Tx) error {
+		return store.EnqueueOwnerNotice(ctx, tx, "Groq has used 80%")
+	}); err != nil {
+		t.Fatal(err)
+	}
+	var id string
+	if err := db.QueryRow(ctx, `SELECT id FROM jobs`).Scan(&id); err != nil {
+		t.Fatal(err)
+	}
+	deliverer := &fakeDeliverer{}
+	startPoolWithDeliverer(t, store, fake.Provider{}, nil, deliverer, &fakeAudio{}, Config{Lease: testLease, ShutdownGrace: time.Second})
+	waitForStatus(t, db, id, "done")
+	if got := deliverer.noticeCalls(); !slices.Equal(got, []string{"Groq has used 80%"}) {
+		t.Errorf("notices = %q", got)
 	}
 }

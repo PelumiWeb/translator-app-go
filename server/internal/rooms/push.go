@@ -88,6 +88,25 @@ func (d *Deliverer) NotifyReport(ctx context.Context, reportID string) error {
 	return d.sendToAll(ctx, phones, n)
 }
 
+// NotifyOwner tells the owner, on every phone they are signed in on,
+// something about the server: that an engine is near its budget (ADR 0039).
+func (d *Deliverer) NotifyOwner(ctx context.Context, noticeID, text string) error {
+	if d.Pusher == nil || d.ReportsTo == "" {
+		return nil
+	}
+	phones, err := d.Store.phonesOf(ctx, d.ReportsTo)
+	if err != nil {
+		return err
+	}
+	n := push.Notification{
+		Title:      "Shinar's server",
+		Body:       text,
+		CollapseID: noticeID,
+		Data:       map[string]string{"notice_id": noticeID},
+	}
+	return d.sendToAll(ctx, phones, n)
+}
+
 // reasonWords says each reason as the owner's notification shows it.
 var reasonWords = map[string]string{
 	ReasonSpam:       "spam",

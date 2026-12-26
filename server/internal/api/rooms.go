@@ -265,7 +265,7 @@ func (a *API) handleSendMessage(w http.ResponseWriter, r *http.Request, user acc
 	message, created, err := a.Rooms.AddMessage(r.Context(), m)
 	if (err != nil || !created) && m.AudioKey != "" {
 		// Not kept, or the same message was kept before, with its own copy.
-		a.deleteMessageFile(m.AudioKey)
+		a.deleteMessageFile(r.Context(), m.AudioKey)
 	}
 	switch {
 	case errors.Is(err, rooms.ErrNoRoom):
@@ -340,7 +340,7 @@ func (a *API) readVoiceMessage(w http.ResponseWriter, r *http.Request, user acco
 	}
 
 	key := rand.Text() + ".wav"
-	if err := a.Messages.Put(key, file); err != nil {
+	if err := a.Messages.Put(r.Context(), key, file); err != nil {
 		a.Logger.Error("storing a message", "user_id", user.ID, "error", err)
 		writeError(w, http.StatusInternalServerError, "internal", "could not store the message")
 		return rooms.NewMessage{}, false
@@ -492,16 +492,10 @@ func (a *API) handleMessageAudio(w http.ResponseWriter, r *http.Request, user ac
 		writeError(w, http.StatusNotFound, "no_audio", "there is no audio of this message in that language, or not yet")
 		return
 	}
-	file, err := a.Messages.Open(key)
-	if err != nil {
+	if err := serveAudio(w, r, a.Messages, key, "message.wav"); err != nil {
 		a.Logger.Error("opening message audio", "message_id", messageID, "error", err)
 		writeError(w, http.StatusInternalServerError, "internal", "could not read the audio")
-		return
 	}
-	defer file.Close()
-	w.Header().Set("Content-Type", "audio/wav")
-	w.Header().Set("Cache-Control", "private, no-store")
-	http.ServeContent(w, r, "message.wav", time.Time{}, file)
 }
 
 // handleRoomChanges streams a "room" event, as Server-Sent Events, whenever
@@ -568,13 +562,13 @@ func (a *API) forgetMessages(ctx context.Context, user accounts.User) error {
 		return err
 	}
 	for _, key := range keys {
-		a.deleteMessageFile(key)
+		a.deleteMessageFile(ctx, key)
 	}
 	return nil
 }
 
-func (a *API) deleteMessageFile(key string) {
-	if err := a.Messages.Delete(key); err != nil {
+func (a *API) deleteMessageFile(ctx context.Context, key string) {
+	if err := a.Messages.Delete(context.WithoutCancel(ctx), key); err != nil {
 		a.Logger.Warn("deleting a message file", "error", err)
 	}
 }

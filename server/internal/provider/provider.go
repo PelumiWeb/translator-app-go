@@ -9,6 +9,7 @@ import (
 	"context"
 	"errors"
 	"io"
+	"time"
 )
 
 type Options struct {
@@ -82,4 +83,34 @@ func Permanent(err error) error {
 func IsPermanent(err error) bool {
 	var p permanentError
 	return errors.As(err, &p)
+}
+
+// ErrBudgetSpent means the server has spent what it may this month on the
+// engine, and did not call it (ADR 0039). A phone may show it.
+var ErrBudgetSpent = errors.New("this service has reached its limit for the month")
+
+// postponedError marks work that cannot be done yet, through no fault of its
+// own, and is worth doing later however long that takes.
+type postponedError struct {
+	err   error
+	delay time.Duration
+}
+
+func (e postponedError) Error() string { return e.err.Error() }
+func (e postponedError) Unwrap() error { return e.err }
+
+// Postpone wraps err so that the queue runs the job again after delay,
+// without counting the attempt.
+func Postpone(err error, delay time.Duration) error {
+	return postponedError{err, delay}
+}
+
+// PostponedFor returns how long to wait before trying again, if err, or any
+// error it wraps, was marked with Postpone.
+func PostponedFor(err error) (delay time.Duration, ok bool) {
+	var p postponedError
+	if !errors.As(err, &p) {
+		return 0, false
+	}
+	return p.delay, true
 }

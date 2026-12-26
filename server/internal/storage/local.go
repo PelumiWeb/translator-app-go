@@ -1,7 +1,9 @@
-// Package storage keeps uploaded audio until its job has been processed.
+// Package storage keeps audio: recordings, voices and speech, on this
+// machine's disk (Local) or in Cloudflare R2 (R2).
 package storage
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"io"
@@ -28,7 +30,7 @@ func NewLocal(dir string) (*Local, error) {
 }
 
 // Put writes r to a new blob named key, replacing any existing one.
-func (l *Local) Put(key string, r io.Reader) error {
+func (l *Local) Put(_ context.Context, key string, r io.Reader) error {
 	f, err := l.root.Create(key)
 	if err != nil {
 		return fmt.Errorf("creating blob %s: %w", key, err)
@@ -47,7 +49,7 @@ func (l *Local) Put(key string, r io.Reader) error {
 
 // Open returns the blob for reading. io.ReadSeekCloser, and not just a
 // reader, because serving a file over HTTP with range support needs to seek.
-func (l *Local) Open(key string) (io.ReadSeekCloser, error) {
+func (l *Local) Open(_ context.Context, key string) (io.ReadSeekCloser, error) {
 	f, err := l.root.Open(key)
 	if err != nil {
 		return nil, fmt.Errorf("opening blob %s: %w", key, err)
@@ -56,12 +58,27 @@ func (l *Local) Open(key string) (io.ReadSeekCloser, error) {
 }
 
 // Delete removes a blob. Deleting one that does not exist is not an error.
-func (l *Local) Delete(key string) error {
+func (l *Local) Delete(_ context.Context, key string) error {
 	err := l.root.Remove(key)
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return fmt.Errorf("deleting blob %s: %w", key, err)
 	}
 	return nil
+}
+
+// Keys lists every blob.
+func (l *Local) Keys() ([]string, error) {
+	entries, err := fs.ReadDir(l.root.FS(), ".")
+	if err != nil {
+		return nil, fmt.Errorf("listing blobs: %w", err)
+	}
+	var keys []string
+	for _, entry := range entries {
+		if entry.Type().IsRegular() {
+			keys = append(keys, entry.Name())
+		}
+	}
+	return keys, nil
 }
 
 func (l *Local) Close() error {

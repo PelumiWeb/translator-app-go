@@ -124,6 +124,14 @@ waitlist-remove: ## Take EMAIL=... off the hosted server's waitlist
 	@test -n "$(EMAIL)" || { echo "EMAIL is required"; exit 2; }
 	deploy/command.sh -waitlist-remove '$(EMAIL)'
 
+.PHONY: spending
+spending: ## What each paid engine was sent this month and the two before, against its budget (ADR 0039)
+	deploy/command.sh -spending
+
+.PHONY: r2-check
+r2-check: ## Store, link to, fetch and delete a small file in the R2 bucket named in server/.env (ADR 0040)
+	cd server && $(SERVER_ENV) go test ./internal/storage -run TestLiveR2 -count=1 -v
+
 .PHONY: reports-list
 reports-list: ## The open reports on the hosted server, oldest first, with what was said (ADR 0035)
 	deploy/command.sh -reports-list

@@ -23,13 +23,13 @@ type VoiceKeeper interface {
 
 // VoiceFiles opens kept voice recordings.
 type VoiceFiles interface {
-	Open(key string) (io.ReadSeekCloser, error)
+	Open(ctx context.Context, key string) (io.ReadSeekCloser, error)
 }
 
 // MessageFiles stores the audio of messages.
 type MessageFiles interface {
-	Put(key string, r io.Reader) error
-	Delete(key string) error
+	Put(ctx context.Context, key string, r io.Reader) error
+	Delete(ctx context.Context, key string) error
 }
 
 // Deliverer makes what a message becomes for the listeners of one language:
@@ -56,7 +56,7 @@ type Deliverer struct {
 	Pusher Pusher
 	Phones PhoneBook
 	// ReportsTo is the ID (handle) of the owner's account, whose phones are
-	// told of each new report. Empty for no one.
+	// told of each new report, and of budgets running out. Empty for no one.
 	ReportsTo string
 }
 
@@ -105,7 +105,7 @@ func (d *Deliverer) Deliver(ctx context.Context, messageID, lang string, attempt
 	if err != nil {
 		return fmt.Errorf("finding the sender's voice: %w", err)
 	}
-	sample, err := d.Files.Open(voice.BlobKey)
+	sample, err := d.Files.Open(ctx, voice.BlobKey)
 	if err != nil {
 		return fmt.Errorf("opening the sender's voice: %w", err)
 	}
@@ -124,11 +124,11 @@ func (d *Deliverer) Deliver(ctx context.Context, messageID, lang string, attempt
 	// A new name per attempt, as for synthesis jobs: a retry never
 	// overwrites audio an earlier attempt may have recorded.
 	key := rand.Text() + ".wav"
-	if err := d.Messages.Put(key, &speech); err != nil {
+	if err := d.Messages.Put(ctx, key, &speech); err != nil {
 		return fmt.Errorf("storing the speech: %w", err)
 	}
 	if err := d.Store.ready(ctx, messageID, lang, VoiceOwn, key); err != nil {
-		_ = d.Messages.Delete(key) // nothing points at it
+		_ = d.Messages.Delete(ctx, key) // nothing points at it
 		return err
 	}
 	return nil

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Contact } from "@/components/Contact";
 import { TextPage } from "@/components/TextPage";
-import { APP_NAME, MINIMUM_AGE } from "@/lib/site";
+import { APP_NAME, MINIMUM_AGE, ON_THE_APP_STORE } from "@/lib/site";
 
 export const metadata: Metadata = { title: `Terms · ${APP_NAME}` };
 
@@ -22,13 +22,25 @@ export default function Terms() {
         You must be {MINIMUM_AGE} or over. Your account is yours alone: don&rsquo;t share it, or use someone else&rsquo;s.
       </p>
 
-      <h2>It&rsquo;s a test</h2>
-      <p>
-        {APP_NAME} is being tested, and is free while we test. Things will change, break or stop working, and messages
-        can be lost. Each person can send 10 minutes of voice notes and 100 text messages in any 24 hours, and
-        translation runs on a monthly allowance shared by every tester. We can change these limits, or end the test, at
-        any time.
-      </p>
+      {ON_THE_APP_STORE ? (
+        <>
+          <h2>Limits</h2>
+          <p>
+            Each person can send 10 minutes of voice notes and 100 text messages in any 24 hours. We can change these
+            limits. Sometimes {APP_NAME} may be slow, or stop working for a while.
+          </p>
+        </>
+      ) : (
+        <>
+          <h2>It&rsquo;s a test</h2>
+          <p>
+            {APP_NAME} is being tested, and is free while we test. Things will change, break or stop working, and
+            messages can be lost. Each person can send 10 minutes of voice notes and 100 text messages in any 24 hours,
+            and translation runs on a monthly allowance shared by every tester. We can change these limits, or end the
+            test, at any time.
+          </p>
+        </>
+      )}
 
       <h2>Subscription</h2>
       <p>

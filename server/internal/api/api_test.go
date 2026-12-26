@@ -117,7 +117,7 @@ type fakeAudio struct {
 	deleted []string
 }
 
-func (a *fakeAudio) Put(key string, r io.Reader) error {
+func (a *fakeAudio) Put(ctx context.Context, key string, r io.Reader) error {
 	data, err := io.ReadAll(r)
 	if err != nil {
 		return err
@@ -135,7 +135,7 @@ type nopCloser struct{ *strings.Reader }
 
 func (nopCloser) Close() error { return nil }
 
-func (a *fakeAudio) Open(key string) (io.ReadSeekCloser, error) {
+func (a *fakeAudio) Open(ctx context.Context, key string) (io.ReadSeekCloser, error) {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	data, ok := a.blobs[key]
@@ -145,7 +145,7 @@ func (a *fakeAudio) Open(key string) (io.ReadSeekCloser, error) {
 	return nopCloser{strings.NewReader(data)}, nil
 }
 
-func (a *fakeAudio) Delete(key string) error {
+func (a *fakeAudio) Delete(ctx context.Context, key string) error {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	delete(a.blobs, key)
