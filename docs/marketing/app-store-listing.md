@@ -23,9 +23,9 @@ server do; if either changes, change this too.
 | Primary category | Social Networking |
 | Secondary category | Travel |
 | Age rating | 16+ (answer the questions as they are; then set the higher rating) |
-| Support URL | the website, `/support` |
-| Marketing URL | the website |
-| Privacy Policy URL | the website, `/privacy` |
+| Support URL | https://shinar.app/support |
+| Marketing URL | https://shinar.app |
+| Privacy Policy URL | https://shinar.app/privacy |
 | Copyright | 2027, and your name as Apple shows the seller |
 
 In the age rating's questions: people can send each other messages, yes;
@@ -70,11 +70,9 @@ A voice note takes a few seconds to translate and speak: Shinar is for notes, no
 WHAT IT COSTS
 Reading and hearing what you are sent is always free. To send, and to use Face to face, you need a subscription: 1 month, renewing, at the price shown in the app. It starts with a free trial of 7 days, which includes 10 minutes in your voice and 50 messages. Payment is charged to your Apple account when the trial ends, and the subscription renews each month unless you cancel at least 24 hours before, in your Apple account's settings.
 
-Terms of Use: WEBSITE/terms
-Privacy: WEBSITE/privacy
+Terms of Use: https://shinar.app/terms
+Privacy: https://shinar.app/privacy
 ```
-
-Replace `WEBSITE` with the site's address, twice.
 
 ## Screenshots
 

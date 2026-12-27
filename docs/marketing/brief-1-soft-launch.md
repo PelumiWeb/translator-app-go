@@ -44,7 +44,7 @@ it can be replaced without rewriting.
 | Android | Built, but **not offered to testers yet**. Android sign-ups on the waitlist are kept for later. Do not give a date |
 | App Store, Google Play | Not yet. No store badges, no "download now" |
 | Price | Free while testing. Say nothing about later prices or plans |
-| Website | https://web-nine-phi-84.vercel.app, until there is a domain. The home page: the promise; who it's for; a voice note's journey (`/#how`); three ways to talk; what is kept of your voice; the questions (`/#faq`); how joining goes, and the waitlist (`/#join`). Then help, privacy and terms pages (`/support`, `/privacy`, `/terms`). A link to it shows a preview picture: the promise and Rosa's note, Spanish to English |
+| Website | https://shinar.app (since 2026-12-27). The home page: the promise; who it's for; a voice note's journey (`/#how`); three ways to talk; what is kept of your voice; the questions (`/#faq`); how joining goes, and the waitlist (`/#join`). Then help, privacy and terms pages (`/support`, `/privacy`, `/terms`). A link to it shows a preview picture: the promise and Rosa's note, Spanish to English |
 | How people join | They leave their email on the website's waitlist. The owner invites them in batches, and TestFlight emails each one an invitation |
 
 ## 3. Who the first users are
@@ -270,8 +270,8 @@ feedback. It reaches the owner in App Store Connect, with the screenshot.
 
 Ask before relying on any of these:
 
-1. **The website's address** is https://web-nine-phi-84.vercel.app until a
-   domain is bought. Keep it in one place in anything you make, as with the
+1. **The website's address** is https://shinar.app, bought on
+   2026-12-27. Check that it opens before you print or post it. Keep it in one place in anything you make, as with the
    name, so it can be replaced.
 2. **The contact address** for privacy questions and removal from the
    waitlist is the one shown under the website's waitlist form. Use that

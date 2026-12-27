@@ -1819,8 +1819,9 @@ built 2026-12-27)
   the files left on the disk
 - Tests: signatures against Amazon's own examples, storing and deleting
   against a stand-in bucket, the redirect, the move run twice
-- Not checked yet: the real bucket (`make r2-check`), and a phone playing from
-  it
+- Checked against the real bucket on 2026-12-27 (`make r2-check`): storing,
+  reading, a link, deleting. The bucket is named `shiner-audio`, as created
+- Not checked yet: a phone playing from it, which needs the hosted server
 - Verify: `make server-test`; `make r2-check`; on the iPhone, an old note and
   a new one both play
 

@@ -21,10 +21,10 @@ export const HERO_NOTE = ON_THE_APP_STORE
   ? "Hearing is free. To send, 7 days free, then $4.99 a month."
   : "Free while we test. On iPhone, by invitation.";
 
-// The site's address until there is a domain (the marketing brief keeps it in
-// one place too). Link previews need it: they fetch the preview image by its
-// full address.
-export const SITE_URL = "https://web-nine-phi-84.vercel.app";
+// The site's address, the domain bought on 2026-12-27. Link previews need it:
+// they fetch the preview image by its full address. The iPhone app's SITE_HOST
+// build setting is the same name; change them together.
+export const SITE_URL = "https://shinar.app";
 
 // The app's Apple ID in App Store Connect (App Information, Apple ID), as
 // Apple's StoreKit sandbox names it too. The invitation page's download
