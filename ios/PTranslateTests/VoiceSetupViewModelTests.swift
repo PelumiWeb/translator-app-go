@@ -119,7 +119,7 @@ struct VoiceSetupViewModelTests {
         #expect(viewModel.stage == .review)
     }
 
-    @Test func listenPlaysTheRecordingUnderReviewAndStopsItOnASecondTap() async {
+    @Test func listenPlaysTheRecordingUnderReviewAndStopsItOnASecondTap() async throws {
         let viewModel = makeViewModel()
         await recordAndStop(viewModel)
         player.holds = true
@@ -127,9 +127,7 @@ struct VoiceSetupViewModelTests {
         viewModel.listenTapped()
         #expect(viewModel.playing)
         // The playback task has to reach the player before it can be stopped.
-        for _ in 0..<100 where player.played.isEmpty {
-            await Task.yield()
-        }
+        try await waitUntil { !player.played.isEmpty }
         #expect(player.played == [recorder.audio])
 
         viewModel.listenTapped()

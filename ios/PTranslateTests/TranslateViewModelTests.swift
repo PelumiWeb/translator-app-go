@@ -241,7 +241,7 @@ struct TranslateViewModelTests {
     }
 
     @Test(.timeLimit(.minutes(1)))
-    func speaksTheTranslationAndShowsThatItIsSpeaking() async {
+    func speaksTheTranslationAndShowsThatItIsSpeaking() async throws {
         let synthesizer = FakeSynthesizer(holds: true) // keeps talking until told otherwise
         let viewModel = makeViewModel(
             recorder: FakeRecorder(audio: oneSecond),
@@ -253,9 +253,7 @@ struct TranslateViewModelTests {
         viewModel.recordTapped() // stop
         await synthesizer.untilSpeaking()
         // The view model reads the events on the main actor; let it catch up with the ones already sent.
-        for _ in 0..<100 where viewModel.stage != .speaking(.phone) {
-            await Task.yield()
-        }
+        try await waitUntil { viewModel.stage == .speaking(.phone) }
 
         #expect(synthesizer.spoken == ["es: [en>es] good morning"])
         #expect(viewModel.stage == .speaking(.phone))
@@ -270,7 +268,7 @@ struct TranslateViewModelTests {
     }
 
     @Test(.timeLimit(.minutes(1)))
-    func saysTheSpeechIsBeingPreparedWithProgressUntilItCanBeHeard() async {
+    func saysTheSpeechIsBeingPreparedWithProgressUntilItCanBeHeard() async throws {
         let synthesizer = FakeSynthesizer(holdsBeforeStart: true) // a voice still being made on the server
         let viewModel = makeViewModel(
             recorder: FakeRecorder(audio: oneSecond),
@@ -281,9 +279,7 @@ struct TranslateViewModelTests {
         await tap(viewModel)
         viewModel.recordTapped() // stop
         await synthesizer.untilSpeaking()
-        for _ in 0..<100 where viewModel.stage != .preparingSpeech {
-            await Task.yield()
-        }
+        try await waitUntil { viewModel.stage == .preparingSpeech }
 
         #expect(viewModel.stage == .preparingSpeech)
         #expect(viewModel.translation == "[en>es] good morning")
@@ -296,7 +292,7 @@ struct TranslateViewModelTests {
     }
 
     @Test(.timeLimit(.minutes(1)))
-    func stoppingTheSpeechEndsTheRunAsUsual() async {
+    func stoppingTheSpeechEndsTheRunAsUsual() async throws {
         let synthesizer = FakeSynthesizer(holds: true) // keeps talking until told otherwise
         let viewModel = makeViewModel(
             recorder: FakeRecorder(audio: oneSecond),
@@ -306,9 +302,7 @@ struct TranslateViewModelTests {
         await tap(viewModel)
         viewModel.recordTapped() // stop
         await synthesizer.untilSpeaking()
-        for _ in 0..<100 where viewModel.stage != .speaking(.phone) {
-            await Task.yield()
-        }
+        try await waitUntil { viewModel.stage == .speaking(.phone) }
 
         viewModel.stopSpeakingTapped()
         await viewModel.stopping?.value

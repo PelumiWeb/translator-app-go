@@ -75,7 +75,7 @@ struct BillingTests {
     }
 
     @Test(arguments: [(0.0, 0), (0.01, 1), (0.34, 3), (0.96, 9), (1.0, 10), (1.2, 10)])
-    func bricksLitForWhatIsUsed(fraction: Double, lit: Int) {
+    @MainActor func bricksLitForWhatIsUsed(fraction: Double, lit: Int) {
         #expect(UsageBricks.lit(fraction) == lit)
     }
 
