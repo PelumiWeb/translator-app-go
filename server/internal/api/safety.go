@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"crypto/rand"
 	"errors"
 	"fmt"
 	"net/http"
@@ -148,7 +147,7 @@ func (a *API) handleReport(w http.ResponseWriter, r *http.Request, user accounts
 	}
 
 	if report.Message != nil && report.Message.AudioKey != "" {
-		copied, err := a.copyToReports(r.Context(), report.Message.AudioKey)
+		copied, err := copyAudio(r.Context(), a.Messages, report.Message.AudioKey, a.Reports)
 		if err != nil {
 			a.Logger.Error("copying a reported recording", "user_id", user.ID, "error", err)
 			writeError(w, http.StatusInternalServerError, "internal", "could not send the report")
@@ -177,7 +176,7 @@ func (a *API) handleReport(w http.ResponseWriter, r *http.Request, user accounts
 
 // reportedMessage is a message as the reporter saw it: their words, and the
 // translation into their language when there is one. The recording's key is
-// the message's own until copyToReports replaces it.
+// the message's own until a copy replaces it.
 func reportedMessage(m rooms.Message, reporter accounts.User) *rooms.ReportedMessage {
 	reported := &rooms.ReportedMessage{ID: m.ID, Kind: m.Kind, Lang: m.Lang, Transcript: m.Transcript, AudioKey: m.AudioKey}
 	for _, rendition := range m.Renditions {
@@ -186,21 +185,6 @@ func reportedMessage(m rooms.Message, reporter accounts.User) *rooms.ReportedMes
 		}
 	}
 	return reported
-}
-
-// copyToReports copies a message's recording into the reports' files, and
-// returns the copy's key.
-func (a *API) copyToReports(ctx context.Context, messageKey string) (string, error) {
-	file, err := a.Messages.Open(ctx, messageKey)
-	if err != nil {
-		return "", err
-	}
-	defer file.Close()
-	key := rand.Text() + ".wav"
-	if err := a.Reports.Put(ctx, key, file); err != nil {
-		return "", err
-	}
-	return key, nil
 }
 
 func (a *API) deleteReportFile(ctx context.Context, key string) {
@@ -244,8 +228,8 @@ func sendRefused(w http.ResponseWriter, err error) bool {
 	return true
 }
 
-// DeleteAccount deletes an account, its voice, and everything it said in its
-// rooms. It logs its own errors. Deleting one's own account uses it, and so
+// DeleteAccount deletes an account, its voice, its listening links, and
+// everything it said in its rooms. It logs its own errors. Deleting one's own account uses it, and so
 // does the owner's command for deleting an account on request.
 func (a *API) DeleteAccount(ctx context.Context, user accounts.User) error {
 	a.revokeApple(ctx, user)
@@ -253,6 +237,9 @@ func (a *API) DeleteAccount(ctx context.Context, user accounts.User) error {
 	// with the user, but not their audio files, which only this knows to
 	// delete.
 	if err := a.deleteKeptVoice(ctx, user); err != nil {
+		return err
+	}
+	if err := a.stopLinks(ctx, user); err != nil {
 		return err
 	}
 	if err := a.forgetMessages(ctx, user); err != nil {

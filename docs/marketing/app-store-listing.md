@@ -58,17 +58,23 @@ Type in your language. They read it in theirs, and can tap to hear it in your vo
 FACE TO FACE
 Two people, one phone, each speaking their own language.
 
+LET SOMEONE HEAR YOU BEFORE THEY JOIN
+Send something you said face to face as a link. It plays in their browser, in their language and your voice, for 7 days. Stop it any time.
+
 YOUR VOICE STAYS YOURS
 You read a short passage once, about 20 seconds, and agree to it being kept. It is used only to speak your own words. Delete it any time. Prefer not to record it? Your messages are read in the phone's voice instead.
 
 ONLY PEOPLE YOU KNOW
-People find you by the ID you give them. You can block or report anyone.
+People find you by the ID you give them, or by a link you send. You can block or report anyone.
 
 GOOD TO KNOW
-A voice note takes a few seconds to translate and speak: Shinar is for notes, not calls. Some languages work better than others. Both people need Shinar, on an iPhone with iOS 18 or later. Messages are translated on our server, so they are not end-to-end encrypted.
+A voice note takes a few seconds to translate and speak: Shinar is for notes, not calls. Some languages work better than others. To talk both ways, both people need Shinar, on an iPhone with iOS 18 or later. Messages are translated on our server, so they are not end-to-end encrypted.
 
 WHAT IT COSTS
-Reading and hearing what you are sent is always free. To send, and to use Face to face, you need a subscription: 1 month, renewing, at the price shown in the app. It starts with a free trial of 7 days, which includes 10 minutes in your voice and 50 messages. Payment is charged to your Apple account when the trial ends, and the subscription renews each month unless you cancel at least 24 hours before, in your Apple account's settings.
+Reading and hearing what you are sent is always free. To send, and to use Face to face, you need a subscription: 1 month, renewing, at the price shown in the app.
+Solo, for one person: 60 minutes in your voice and 500 messages a month.
+Duo, for two people who share it: 120 minutes and 1,000 messages a month. One person pays, and invites the other.
+On both, each person can send up to 5 minutes and 50 messages a day. Your first subscription starts with a free trial of 7 days, which includes 10 minutes and 50 messages. Payment is charged to your Apple account when the trial ends, and the subscription renews each month unless you cancel at least 24 hours before, in your Apple account's settings.
 
 Terms of Use: https://shinar.app/terms
 Privacy: https://shinar.app/privacy
@@ -98,7 +104,7 @@ Do you collect data: **yes**. Used for tracking: **no**, for all of it.
 | Other user content | reports, with their notes | yes | App functionality |
 | User ID | the account and its ID | yes | App functionality |
 | Device ID | the phone's address for notifications | yes | App functionality |
-| Purchase history | the subscription, from Apple | yes | App functionality |
+| Purchase history | the subscription, from Apple, and who shares a Duo plan | yes | App functionality |
 | Product interaction | minutes and messages used; and what ML Kit tells Google about how it is used | yes | App functionality, Analytics |
 | Performance data | what ML Kit tells Google about how it performs | no | Analytics |
 
@@ -126,7 +132,13 @@ Sign in with Apple works. To see a conversation from both sides, use our two tes
 This entry exists for review and testing only.
 
 THE SUBSCRIPTION
-Reading and hearing are free. Sending, and Face to face, need the subscription "Shinar", 1 month, with a 7-day free trial. The paywall appears after signing up, in a room in place of the message field, on Face to face, and in the You tab. Restore purchases is in the You tab.
+Reading and hearing are free. Sending, and Face to face, need a subscription, 1 month, with a 7-day free trial: "Shinar" (Solo), or "Shinar Duo". The paywall appears after signing up, in a room in place of the message field, on Face to face, and in the You tab. Restore purchases is in the You tab.
+
+THE DUO PLAN
+One person buys Duo with In-App Purchase, and can invite one other person by their Shinar ID, in the You tab, under "Share with one other person". That person accepts in their own You tab, and can then send too; both share one month's amount, which our server counts. Nothing is sold outside the app, and the invited person pays nothing. Either can end it at any time.
+
+LISTENING LINKS
+In Face to face, Share can send something the person said, translated and in their own voice, as a link to a page on shinar.app. Whoever opens it hears it, sees the sender's name and ID, and can report it. It ends after 7 days, or when the sender stops it in the You tab.
 
 THE VOICE
 A person records only their own voice, reading a passage we show, after agreeing to it being kept. It is used only to speak that person's own messages, and can be deleted in the You tab, under Your voice. Recording it can be skipped.

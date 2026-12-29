@@ -13,7 +13,11 @@ struct FallbackSpeechSynthesizer: SpeechSynthesizer {
             // the screen can tell them why.
             let allowanceUsed = error.allowanceUsed
             try await fallback.speak(text, language: language) { voice in
-                onStart(allowanceUsed && voice == .phone ? .phoneAllowanceUsed : voice)
+                if let allowanceUsed, voice == .phone {
+                    onStart(.phoneAllowanceUsed(allowanceUsed))
+                } else {
+                    onStart(voice)
+                }
             }
         }
     }

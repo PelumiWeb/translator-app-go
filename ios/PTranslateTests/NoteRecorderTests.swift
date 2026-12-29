@@ -62,8 +62,9 @@ struct NoteRecorderTests {
         let notes = notes(maxNote: .milliseconds(20))
         try notes.start()
 
-        // Waited for rather than slept past: other tests on the main actor can delay the limit's task.
-        let deadline = ContinuousClock.now + .seconds(5)
+        // Waited for rather than slept past: other tests on the main actor can delay the limit's task, by
+        // many seconds on a busy machine.
+        let deadline = ContinuousClock.now + .seconds(30)
         while notes.phase != .stopped, ContinuousClock.now < deadline {
             try await Task.sleep(for: .milliseconds(10))
         }

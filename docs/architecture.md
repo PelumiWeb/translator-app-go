@@ -631,7 +631,7 @@ translation, are not filtered.
 
 | Endpoint | What it does |
 | --- | --- |
-| `GET /v1/me/subscription` | `{ "required", "state", "until", "renews", "trial": { "voice_ms_left", "texts_left" } }`: `state` is `none`, `trial`, `active`, `grace` or `expired`; `trial` only in the trial; `required` is false while `BILLING` is off, when the phone shows no paywall |
+| `GET /v1/me/subscription` | `{ "required", "state", "until", "renews", "usage" }`: `state` is `none`, `trial`, `active`, `grace` or `expired`; `usage` is what was used (below); `required` is false while `BILLING` is off, when the phone shows no paywall |
 | `POST /v1/me/subscription/apple` | JSON `signed_transaction` (StoreKit's JWS) and optional `signed_renewal_info`, after a purchase, a restore, and when the app opens. `200` with the subscription; `400 invalid_purchase`, `403 not_your_purchase`, `409 subscription_in_use` |
 | `POST /v1/billing/apple/notifications` | the App Store's server notifications, version 2: JSON `signedPayload`. No sign-in; `400` for one that does not verify, `500` for one that could not be applied, which Apple sends again |
 
@@ -640,22 +640,61 @@ G3, kept in the program; Apple's marks on the leaf and the intermediate; the
 ES256 signature; the bundle ID. With `BILLING=on`, sending a message and the
 interpreter's work need the trial or a subscription (`402
 subscription_required`); in the trial the cap counts from its start (`429
-trial_limit_reached`). The trial's minutes are minutes in the person's
+trial_limit_reached`), also through the grace period when the first payment
+fails. The trial's minutes are minutes in the person's
 voice: voice notes and the interpreter's speech (`/v1/speech`), by its real
 length once made and at 80 ms a character while being made, all added up by
 the `voice_use` view (ADR 0034, addendum). Purchases are recorded with the
 switch off too. `GET /v1/me/subscription` also says how much of their limits
-the person has used (`usage`: `period` `trial` or `day`, used and limit for
-voice and texts), for Profile.
+the person has used (`usage`: `period` `trial`, `month` or `day`, used and
+limit for voice and texts, and for a subscriber `day`, the same for the last
+24 hours), for Profile.
 
-**Daily limits** (ADR 0029). Each person may send 10 minutes of voice notes
+**A month's allowance** (ADR 0041). A subscriber has 60 minutes in their
+voice and 500 messages from each renewal to the next (`SOLO_VOICE_MINUTES`,
+`SOLO_TEXT_MESSAGES`), and within it 5 minutes and 50 messages in any 24
+hours (`PLAN_DAILY_VOICE_MINUTES`, `PLAN_DAILY_TEXT_MESSAGES`). Voice notes
+and the interpreter's speech count together, in `internal/allowance`, for
+both places that add them. Past the month, `429 monthly_limit_reached`; past
+the day, `voice_limit_reached` or `text_limit_reached`. `/v1/speech` answers
+the same, and the phone speaks in its own voice instead.
+
+**The Duo plan** (ADR 0043). A second product, `com.pelumi.shinar.duo.monthly`:
+one person pays, one other sends on it, and both draw on one month's 120
+minutes and 1,000 messages (`DUO_VOICE_MINUTES`, `DUO_TEXT_MESSAGES`). The
+daily limit is each person's own. `GET /v1/me/subscription` says `plan`
+(`solo` or `duo`), and `guest` for the person who does not pay, whose answer
+leaves out `until` and `renews`. All signed in:
+
+| Endpoint | What it does |
+| --- | --- |
+| `GET /v1/me/duo` | `{ "role", "with", "joined", "pays_too", "invitations" }`: `role` is `payer` or `member`, left out for neither; `with` is the other person; `pays_too` says a member's own subscription still renews; `invitations` are those waiting for this person's answer |
+| `POST /v1/me/duo/seat` | JSON `handle`: invites that person. `201`; `402 duo_required`, `400 cannot_invite_self`, `404 user_not_found` (also when either has blocked the other), `409 seat_taken`, `409 seat_changed` |
+| `DELETE /v1/me/duo/seat` | ends the sharing, from either side, or withdraws the invitation; `204` |
+| `POST /v1/me/duo/invitations/{id}/accept` | takes the seat; `404 invitation_not_found`, `409 own_duo`, `409 in_another_duo` |
+| `DELETE /v1/me/duo/invitations/{id}` | declines it; `204` |
+
+**Listening links** (ADR 0042). Something said in Face to face, translated and
+in the person's kept voice, on a page of the website for 7 days.
+
+| Endpoint | What it does |
+| --- | --- |
+| `POST /v1/listening-links` | signed in; JSON `job_id`, a speech job of this person's in their kept voice, within its hour. `201 { "id", "token", "lang", "text", "created_at", "expires_at" }`; `404 speech_not_found`, `429 link_limit_reached` (20 in 24 hours), `402 subscription_required` |
+| `GET /v1/me/listening-links` | the person's links that still work |
+| `DELETE /v1/listening-links/{id}` | stops one; its words and audio are deleted at once |
+| `GET /v1/listen/{token}`, `/audio` | no sign-in: what the page shows and plays. `404 link_not_found` for one that never was, ended or was stopped |
+| `POST /v1/listen/{token}/report` | no sign-in: a report with no reporter, with a copy of what was said, one open at a time for each link |
+
+The page is `/n/<language>/<token>` on the website, which Vercel passes on to
+the server under `/v1/listen/`. Only the token's hash is stored.
+
+**Daily limits** (ADR 0029), while `BILLING` is off. Each person may send 10 minutes of voice notes
 and 100 text messages in any 24 hours (`DAILY_VOICE_MINUTES`,
 `DAILY_TEXT_MESSAGES`). They are counted from the person's own messages, in
 the transaction that adds the next one, with the person's `users` row locked
 so that two sent at once take turns. A message past the limit is not kept.
 The interpreter's work on the server (`/v1/jobs`, `/v1/speech`) is not
-limited by them; in the free trial, its speech counts against the trial's
-minutes.
+limited by them.
 
 **Monthly budgets** (ADR 0039). What is sent to each paid engine is counted
 before the call, against a budget in dollars a calendar month
@@ -886,9 +925,10 @@ deletes the account (ADR 0016). Room messages live in a third
 (`MESSAGES_DIR`): each sender's recording and the copies spoken in their
 voice, kept until the sender deletes their account (ADR 0020). Reports keep copies of reported
 recordings in a fourth (`REPORTS_DIR`), each until its report is closed (ADR
-0035).
+0035). Listening links keep theirs in a fifth (`LINKS_DIR`), until the link
+ends (ADR 0042).
 
-With the four `R2_` settings, the last three are folders in a Cloudflare R2
+With the four `R2_` settings, the last four are folders in a Cloudflare R2
 bucket instead (ADR 0040), and the endpoints that serve their audio answer
 with a redirect to a link that works for 5 minutes. Job audio stays on the
 disk.
@@ -902,7 +942,7 @@ Environment variables read once in `main` (`DATABASE_URL`, `HTTP_ADDR`,
 `GOOGLE_TRANSLATE_KEY`, `AZURE_TRANSLATOR_KEY`, `AZURE_TRANSLATOR_REGION`,
 `TRANSCRIBE_ENGINE`, `GROQ_API_KEY`, `GROQ_MODEL`, `APNS_KEY_FILE`,
 `APNS_KEY_ID`, `APNS_TEAM_ID`, `FCM_SERVICE_ACCOUNT_FILE`, `DAILY_VOICE_MINUTES`,
-`DAILY_TEXT_MESSAGES`, `REPORTS_DIR`, `REPORTS_NOTIFY_HANDLE`, `APPLE_SIGNIN_KEY_FILE`, `APPLE_SIGNIN_KEY_ID`, `BILLING`,
+`DAILY_TEXT_MESSAGES`, `REPORTS_DIR`, `LINKS_DIR`, `REPORTS_NOTIFY_HANDLE`, `APPLE_SIGNIN_KEY_FILE`, `APPLE_SIGNIN_KEY_ID`, `BILLING`,
 `TRIAL_VOICE_MINUTES`, `TRIAL_TEXT_MESSAGES`, `BUDGET_FISH_USD`,
 `BUDGET_TRANSLATE_USD`, `BUDGET_GROQ_USD`, `R2_ACCOUNT_ID`, `R2_BUCKET`,
 `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`). The In-App Purchase key
@@ -1099,8 +1139,11 @@ Written in the milestone where the decision is implemented.
 - On the iPhone XS and XR, speech is always turned into text on the server:
   the Whisper build needs the A13's instructions.
 - Recordings are limited to 30 seconds.
-- Each person may send 10 minutes of voice notes and 100 text messages in
-  any 24 hours (ADR 0029). The engines' free tiers are shared by everyone:
+- A subscriber may send 60 minutes in their voice and 500 text messages a
+  month, 5 minutes and 50 messages of it in any 24 hours (ADR 0041); with
+  `BILLING` off, each person 10 minutes of voice notes and 100 text messages
+  in any 24 hours (ADR 0029). A text message can be 1,000 characters, so 500
+  long ones cost far more than 500 usual ones. The engines' free tiers are shared by everyone:
   Azure's 2 million characters a month is about 5,000 translated 30-second
   notes, after which translation stops until the next month.
 - The low-confidence fallback makes the user wait twice: once for the device,

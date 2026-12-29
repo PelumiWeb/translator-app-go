@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/PelumiWeb/translator-app-go/server/internal/accounts"
+	"github.com/PelumiWeb/translator-app-go/server/internal/allowance"
 	"github.com/PelumiWeb/translator-app-go/server/internal/queue"
 	"github.com/PelumiWeb/translator-app-go/server/internal/testdb"
 )
@@ -25,6 +26,14 @@ func voiceNote(room, sender string, ms int, key string) NewMessage {
 
 func textMessage(room, sender, key string) NewMessage {
 	return NewMessage{RoomID: room, SenderID: sender, Kind: KindText, Lang: "en", Transcript: "hello", IdempotencyKey: key}
+}
+
+// trialOf is the allowance of someone in the free trial since a moment.
+func trialOf(userID string, since time.Time, cap Limits) *allowance.Allowance {
+	return &allowance.Allowance{
+		UserID: userID, Payer: userID, Trial: true, Since: since, Period: cap,
+		Shares: []allowance.Share{{UserID: userID, From: since}},
+	}
 }
 
 func TestSendingStopsAtTheDailyLimit(t *testing.T) {
@@ -184,10 +193,10 @@ func TestTheTrialsCapIsCountedFromItsStart(t *testing.T) {
 	if err := w.db.QueryRow(ctx, `SELECT now()`).Scan(&since); err != nil {
 		t.Fatal(err)
 	}
-	trial := &Allowance{Since: since, VoiceMS: 5000, Texts: 1}
+	trial := trialOf(ada, since, Limits{VoiceMS: 5000, Texts: 1})
 
 	send := func(m NewMessage) error {
-		m.RoomID, m.SenderID, m.Trial = room, ada, trial
+		m.RoomID, m.SenderID, m.Allowance = room, ada, trial
 		_, _, err := w.rooms.AddMessage(ctx, m)
 		return err
 	}
@@ -207,8 +216,8 @@ func TestTheTrialsCapIsCountedFromItsStart(t *testing.T) {
 	}
 
 	usage, err := w.rooms.Usage(ctx, ada, trial)
-	want := Usage{Trial: true, VoiceMS: 5000, VoiceMSLimit: 5000, Texts: 1, TextsLimit: 1}
-	if err != nil || usage != want {
+	want := Used{Use: allowance.Use{VoiceMS: 5000, Texts: 1}, Limit: Limits{VoiceMS: 5000, Texts: 1}}
+	if err != nil || usage.Day != nil || usage.Period == nil || *usage.Period != want {
 		t.Errorf("Usage = %+v (%v); want %+v, without the note before the trial", usage, err, want)
 	}
 	// Without the trial, the daily limit applies again: more is allowed.
@@ -218,8 +227,9 @@ func TestTheTrialsCapIsCountedFromItsStart(t *testing.T) {
 }
 
 // In the trial, the interpreter's speech in the person's voice counts with
-// their voice notes (ADR 0034, addendum); the daily limits count notes alone.
-func TestTheInterpretersSpeechCountsInTheTrialOnly(t *testing.T) {
+// their voice notes (ADR 0034, addendum); without a subscription to count
+// against, the daily limits count notes alone.
+func TestTheInterpretersSpeechCountsInAnAllowanceOnly(t *testing.T) {
 	w := newLimitedWorld(t, Limits{VoiceMS: 5000, Texts: 100})
 	ctx := context.Background()
 	ada, rosa := w.user(t, "ada", "en"), w.user(t, "rosa", "es")
@@ -228,14 +238,14 @@ func TestTheInterpretersSpeechCountsInTheTrialOnly(t *testing.T) {
 	if err := w.db.QueryRow(ctx, `SELECT now() - interval '1 second'`).Scan(&since); err != nil {
 		t.Fatal(err)
 	}
-	trial := &Allowance{Since: since, VoiceMS: 5000, Texts: 50}
+	trial := trialOf(ada, since, Limits{VoiceMS: 5000, Texts: 50})
 
 	// Three seconds of the interpreter's speech, made.
 	if _, err := w.db.Exec(ctx, `INSERT INTO interpreter_speech (user_id, speech_ms, created_at) VALUES ($1, 3000, now())`, ada); err != nil {
 		t.Fatal(err)
 	}
 	inTrial := func(m NewMessage) NewMessage {
-		m.RoomID, m.SenderID, m.Trial = room, ada, trial
+		m.RoomID, m.SenderID, m.Allowance = room, ada, trial
 		return m
 	}
 	if _, _, err := w.rooms.AddMessage(ctx, inTrial(voiceNote("", "", 2500, "v1"))); !errors.Is(err, ErrTrialLimit) {
@@ -245,7 +255,7 @@ func TestTheInterpretersSpeechCountsInTheTrialOnly(t *testing.T) {
 		t.Errorf("a note within it: %v", err)
 	}
 	usage, err := w.rooms.Usage(ctx, ada, trial)
-	if want := (Usage{Trial: true, VoiceMS: 5000, VoiceMSLimit: 5000, TextsLimit: 50}); err != nil || usage != want {
+	if want := (Used{Use: allowance.Use{VoiceMS: 5000}, Limit: Limits{VoiceMS: 5000, Texts: 50}}); err != nil || usage.Period == nil || *usage.Period != want {
 		t.Errorf("Usage in the trial = %+v (%v), want %+v", usage, err, want)
 	}
 
@@ -254,7 +264,95 @@ func TestTheInterpretersSpeechCountsInTheTrialOnly(t *testing.T) {
 		t.Errorf("a note within the daily limit: %v", err)
 	}
 	usage, err = w.rooms.Usage(ctx, ada, nil)
-	if want := (Usage{VoiceMS: 5000, VoiceMSLimit: 5000, TextsLimit: 100}); err != nil || usage != want {
+	if want := (Used{Use: allowance.Use{VoiceMS: 5000}, Limit: Limits{VoiceMS: 5000, Texts: 100}}); err != nil || usage.Period != nil || *usage.Day != want {
 		t.Errorf("Usage over the day = %+v (%v), want %+v", usage, err, want)
+	}
+}
+
+// A subscriber's month and day are counted together (ADR 0041): voice notes
+// and the interpreter's speech, stopped by whichever runs out first.
+func TestASubscribersMonthAndDay(t *testing.T) {
+	w := newLimitedWorld(t, Limits{VoiceMS: 1, Texts: 1}) // the server's own limits do not hold for them
+	ctx := context.Background()
+	ada, rosa := w.user(t, "ada", "en"), w.user(t, "rosa", "es")
+	room := w.open(t, ada, rosa)
+	began := time.Now().Add(-10 * 24 * time.Hour)
+	month := func(since time.Time) *allowance.Allowance {
+		return &allowance.Allowance{
+			UserID: ada, Payer: ada, Since: since,
+			Period: Limits{VoiceMS: 10_000, Texts: 3}, Day: Limits{VoiceMS: 4000, Texts: 2},
+			Shares: []allowance.Share{{UserID: ada, From: since}},
+		}
+	}
+	send := func(m NewMessage, a *allowance.Allowance) error {
+		m.RoomID, m.SenderID, m.Allowance = room, ada, a
+		_, _, err := w.rooms.AddMessage(ctx, m)
+		return err
+	}
+	// Earlier this month: 5 seconds of the interpreter, and a text.
+	if _, err := w.db.Exec(ctx, `INSERT INTO interpreter_speech (user_id, speech_ms, created_at) VALUES ($1, 5000, now() - interval '3 days')`, ada); err != nil {
+		t.Fatal(err)
+	}
+	if err := send(textMessage("", "", "t0"), month(began)); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.db.Exec(ctx, `UPDATE messages SET created_at = now() - interval '3 days'`); err != nil {
+		t.Fatal(err)
+	}
+
+	for _, step := range []struct {
+		m    NewMessage
+		want error
+	}{
+		{voiceNote("", "", 3000, "v1"), nil},
+		{voiceNote("", "", 1500, "v2"), ErrVoiceLimit}, // 4.5 of the day's 4 seconds
+		{voiceNote("", "", 3000, "v3"), ErrMonthLimit}, // past both: the month is what to say
+		{textMessage("", "", "t1"), nil},
+		{textMessage("", "", "t2"), nil},
+		{textMessage("", "", "t3"), ErrMonthLimit},
+	} {
+		if err := send(step.m, month(began)); !errors.Is(err, step.want) {
+			t.Errorf("%s: err = %v, want %v", step.m.IdempotencyKey, err, step.want)
+		}
+	}
+	usage, err := w.rooms.Usage(ctx, ada, month(began))
+	if err != nil || usage.Period == nil || usage.Day == nil {
+		t.Fatalf("Usage = %+v, %v", usage, err)
+	}
+	if usage.Period.Use != (allowance.Use{VoiceMS: 8000, Texts: 3}) || usage.Day.Use != (allowance.Use{VoiceMS: 3000, Texts: 2}) {
+		t.Errorf("used %+v of the month and %+v of the day", usage.Period.Use, usage.Day.Use)
+	}
+
+	// The subscription renews: the month starts fresh, and the day with it.
+	renewed := time.Now().Add(time.Second)
+	usage, err = w.rooms.Usage(ctx, ada, month(renewed))
+	if err != nil || usage.Period.Use != (allowance.Use{}) || usage.Day.Use != (allowance.Use{}) {
+		t.Errorf("after renewing: %+v, %+v (%v); want nothing used", usage.Period, usage.Day, err)
+	}
+}
+
+func TestNotesSentAtOnceStayWithinTheMonth(t *testing.T) {
+	w := newLimitedWorld(t, Limits{})
+	ctx := context.Background()
+	ada, rosa := w.user(t, "ada", "en"), w.user(t, "rosa", "es")
+	room := w.open(t, ada, rosa)
+	since := time.Now().Add(-time.Hour)
+	month := &allowance.Allowance{
+		UserID: ada, Payer: ada, Since: since, Period: Limits{VoiceMS: 3000},
+		Shares: []allowance.Share{{UserID: ada, From: since}},
+	}
+	var wg sync.WaitGroup
+	for i := range 8 {
+		wg.Go(func() {
+			m := voiceNote(room, ada, 1000, fmt.Sprintf("v%d", i))
+			m.Allowance = month
+			if _, _, err := w.rooms.AddMessage(ctx, m); err != nil && !errors.Is(err, ErrMonthLimit) {
+				t.Errorf("send %d: %v", i, err)
+			}
+		})
+	}
+	wg.Wait()
+	if usage, err := w.rooms.Usage(ctx, ada, month); err != nil || usage.Period.VoiceMS != 3000 {
+		t.Errorf("used %+v (%v), want exactly the 3 seconds", usage.Period, err)
 	}
 }

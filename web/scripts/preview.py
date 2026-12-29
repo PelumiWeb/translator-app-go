@@ -15,9 +15,9 @@ import urllib.request
 
 OUT, PORT, SERVER = sys.argv[1], int(sys.argv[2]), sys.argv[3].rstrip("/")
 
-# vercel.json's rewrites: an invitation's page is built once per language, and
-# serves every ID.
-REWRITES = [(re.compile(r"^/i/([^/]+)/[^/]+/?$"), r"/i/\1"), (re.compile(r"^/add/[^/]+/?$"), "/add")]
+# vercel.json's rewrites: an invitation's page, and a listening link's, is built
+# once per language, and serves every ID or token.
+REWRITES = [(re.compile(r"^/(i|n)/([^/]+)/[^/]+/?$"), r"/\1/\2"), (re.compile(r"^/add/[^/]+/?$"), "/add")]
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):

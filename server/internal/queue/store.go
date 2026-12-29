@@ -11,6 +11,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
+
+	"github.com/PelumiWeb/translator-app-go/server/internal/allowance"
 )
 
 // Sentinel errors: callers compare with errors.Is instead of matching text.
@@ -19,9 +21,6 @@ var (
 	ErrNotProcessing = errors.New("queue: job is not being processed")
 	ErrJobNotFound   = errors.New("queue: job not found")
 	ErrNotReady      = errors.New("queue: the job has not produced its result yet")
-	// ErrAllowanceUsed means the person has used the voice minutes their
-	// allowance gives: the free trial's (ADR 0034).
-	ErrAllowanceUsed = errors.New("queue: the voice minutes allowed are used up")
 )
 
 // msPerCharacter is how long speech not yet made is counted as, a character
@@ -74,6 +73,8 @@ type Job struct {
 	MessageID  string // delivery and push: the message
 	ReportID   string // report: the report the owner is told of
 	UserID     string // synthesis: who asked, while it is being made; empty for no one
+	// ShareableBy is, for synthesis, who may make a listening link of it.
+	ShareableBy string
 
 	Attempt     int // 1 on the first try
 	MaxAttempts int // the job fails for good once Attempt reaches this
@@ -125,23 +126,20 @@ type Synthesis struct {
 	Text       string // what to say
 	VoiceKey   string // the stored voice sample
 	VoiceText  string // the words read in it; "" for the English passage
-	// Allowance, when set, refuses the request once UserID's voice minutes
-	// since Allowance.Since have reached Allowance.MS.
-	Allowance *Allowance
-}
-
-// Allowance is an amount of a person's voice, counted from a moment on.
-type Allowance struct {
-	Since time.Time
-	MS    int
+	// ShareableBy is who may make a listening link of the speech: the user,
+	// when VoiceKey is their own kept voice; "" for no one (ADR 0042).
+	ShareableBy string
+	// Allowance, when set, refuses the request once UserID has used up the
+	// voice it includes.
+	Allowance *allowance.Allowance
 }
 
 // EnqueueSynthesis adds a job to speak the text of req. The idempotency key
 // works as in EnqueueOnce. With an allowance that is used up it returns
-// ErrAllowanceUsed and adds nothing; a repeat of a request already let
+// allowance.ErrTrial, ErrMonth or ErrDay and adds nothing; a repeat of a request already let
 // through gets its job, whatever is left.
 func (s *Store) EnqueueSynthesis(ctx context.Context, req Synthesis, idempotencyKey string) (id string, created bool, err error) {
-	job := Job{Kind: KindSynthesize, TargetLang: req.TargetLang, Text: req.Text, VoiceText: req.VoiceText, AudioKey: req.VoiceKey, UserID: req.UserID}
+	job := Job{Kind: KindSynthesize, TargetLang: req.TargetLang, Text: req.Text, VoiceText: req.VoiceText, AudioKey: req.VoiceKey, UserID: req.UserID, ShareableBy: req.ShareableBy}
 	return s.enqueue(ctx, job, idempotencyKey, req.Allowance)
 }
 
@@ -227,12 +225,12 @@ func enqueueForMessage(ctx context.Context, tx pgx.Tx, kind, messageID string, l
 // enqueue adds job, unless one was already created with the same
 // idempotency key. With an allowance, a new job is added only while the
 // job's user has some of it left.
-func (s *Store) enqueue(ctx context.Context, job Job, idempotencyKey string, allowance *Allowance) (id string, created bool, err error) {
+func (s *Store) enqueue(ctx context.Context, job Job, idempotencyKey string, allowed *allowance.Allowance) (id string, created bool, err error) {
 	// BeginFunc commits if the function returns nil and rolls back if it
 	// returns an error, so the job and its "queued" event exist together or
 	// not at all.
 	err = pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
-		if allowance != nil {
+		if allowed != nil {
 			// A repeat of a request already let through gets its job back,
 			// even past the allowance: it was let through before.
 			if idempotencyKey != "" {
@@ -244,7 +242,12 @@ func (s *Store) enqueue(ctx context.Context, job Job, idempotencyKey string, all
 					return err
 				}
 			}
-			if err := withinAllowance(ctx, tx, job.UserID, *allowance); err != nil {
+			// The rooms store locks the same row to add a voice note, so
+			// requests and notes take turns too.
+			if err := allowed.Lock(ctx, tx); err != nil {
+				return err
+			}
+			if err := allowed.CheckVoice(ctx, tx, 1); err != nil {
 				return err
 			}
 		}
@@ -252,11 +255,11 @@ func (s *Store) enqueue(ctx context.Context, job Job, idempotencyKey string, all
 		// to this kind of job, or a missing key, which the unique index
 		// ignores.
 		err := tx.QueryRow(ctx, `
-			INSERT INTO jobs (status, kind, audio_path, source_lang, target_lang, input_text, voice_text, idempotency_key, user_id)
-			VALUES ('queued', $1, $2, NULLIF($3, ''), NULLIF($4, ''), NULLIF($5, ''), NULLIF($6, ''), NULLIF($7, ''), NULLIF($8, '')::uuid)
+			INSERT INTO jobs (status, kind, audio_path, source_lang, target_lang, input_text, voice_text, idempotency_key, user_id, shareable_by)
+			VALUES ('queued', $1, $2, NULLIF($3, ''), NULLIF($4, ''), NULLIF($5, ''), NULLIF($6, ''), NULLIF($7, ''), NULLIF($8, '')::uuid, NULLIF($9, '')::uuid)
 			ON CONFLICT (idempotency_key) WHERE idempotency_key IS NOT NULL DO NOTHING
 			RETURNING id`,
-			job.Kind, job.AudioKey, job.SourceLang, job.TargetLang, job.Text, job.VoiceText, idempotencyKey, job.UserID,
+			job.Kind, job.AudioKey, job.SourceLang, job.TargetLang, job.Text, job.VoiceText, idempotencyKey, job.UserID, job.ShareableBy,
 		).Scan(&id)
 		if errors.Is(err, pgx.ErrNoRows) {
 			// The insert was skipped: a job with this key exists. If another
@@ -275,29 +278,6 @@ func (s *Store) enqueue(ctx context.Context, job Job, idempotencyKey string, all
 		return "", false, fmt.Errorf("enqueueing job: %w", err)
 	}
 	return id, created, nil
-}
-
-// withinAllowance returns ErrAllowanceUsed once userID's voice since
-// allowance.Since has reached allowance.MS. A request made while some is
-// left goes through whole, so the last one may go a little past it.
-func withinAllowance(ctx context.Context, tx pgx.Tx, userID string, allowance Allowance) error {
-	// The rooms store holds the same row while it adds a voice note, so a
-	// person's requests and notes take turns, and two sent at once cannot both
-	// slip under the allowance.
-	if _, err := tx.Exec(ctx, `SELECT 1 FROM users WHERE id = $1 FOR UPDATE`, userID); err != nil {
-		return err
-	}
-	var used int
-	err := tx.QueryRow(ctx,
-		`SELECT coalesce(sum(ms), 0) FROM voice_use WHERE user_id = $1 AND created_at >= $2`, userID, allowance.Since,
-	).Scan(&used)
-	if err != nil {
-		return err
-	}
-	if used >= allowance.MS {
-		return ErrAllowanceUsed
-	}
-	return nil
 }
 
 // Claim takes the oldest ready job for the caller, or returns ErrNoJobs.
@@ -419,7 +399,7 @@ func (s *Store) CompleteDelivery(ctx context.Context, job Job) error {
 func (s *Store) Fail(ctx context.Context, job Job, message string) error {
 	return s.finish(ctx, job, `
 		UPDATE jobs
-		SET status = 'failed', last_error = $3, user_id = NULL, locked_until = NULL, updated_at = now()
+		SET status = 'failed', last_error = $3, user_id = NULL, shareable_by = NULL, locked_until = NULL, updated_at = now()
 		WHERE id = $1 AND status = 'processing' AND attempts = $2`,
 		[]any{message},
 		EventError, map[string]string{"message": message},
@@ -612,8 +592,34 @@ func (s *Store) ResultAudio(ctx context.Context, jobID string) (string, error) {
 	return *key, nil
 }
 
+// Speech is what a synthesis job made: the words, their language, and the
+// storage key of the audio.
+type Speech struct {
+	Text     string
+	Lang     string
+	AudioKey string
+}
+
+// ShareableSpeech returns what a finished job spoke, when userID asked for it
+// and it was made in their own kept voice; otherwise ErrJobNotFound, also once
+// its audio has expired.
+func (s *Store) ShareableSpeech(ctx context.Context, jobID, userID string) (Speech, error) {
+	var speech Speech
+	err := s.pool.QueryRow(ctx, `
+		SELECT input_text, target_lang, result_path FROM jobs
+		WHERE id = $1 AND kind = $2 AND shareable_by = $3 AND result_path IS NOT NULL`, jobID, KindSynthesize, userID,
+	).Scan(&speech.Text, &speech.Lang, &speech.AudioKey)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return Speech{}, ErrJobNotFound
+	}
+	if err != nil {
+		return Speech{}, fmt.Errorf("reading speech to share: %w", err)
+	}
+	return speech, nil
+}
+
 // TakeExpiredResults forgets the audio of synthesis jobs that finished more
-// than olderThan ago and returns its storage keys, for the caller to delete.
+// than olderThan ago, and who could share it, and returns its storage keys, for the caller to delete.
 // A client has that long to fetch what it asked for.
 func (s *Store) TakeExpiredResults(ctx context.Context, olderThan time.Duration) ([]string, error) {
 	// The CTE reads the old values before the update clears them: RETURNING
@@ -624,7 +630,7 @@ func (s *Store) TakeExpiredResults(ctx context.Context, olderThan time.Duration)
 			WHERE result_path IS NOT NULL AND updated_at < now() - $1::interval
 			FOR UPDATE SKIP LOCKED
 		)
-		UPDATE jobs SET result_path = NULL
+		UPDATE jobs SET result_path = NULL, shareable_by = NULL
 		FROM expired WHERE jobs.id = expired.id
 		RETURNING expired.result_path`,
 		olderThan,

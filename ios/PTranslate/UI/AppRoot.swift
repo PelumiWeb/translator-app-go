@@ -122,12 +122,13 @@ private struct MainTabs: View {
             }
             Tab("You", systemImage: "person.crop.circle", value: TabID.profile) {
                 NavigationStack(path: $profilePath) {
-                    ProfileScreen(viewModel: profile, translate: translate, subscriptions: container.subscriptions)
+                    ProfileScreen(viewModel: profile, translate: translate, subscriptions: container.subscriptions, duo: container.duo)
                         .navigationDestination(for: ProfileDestination.self) { destination in
                             profileDestination(destination)
                         }
                 }
             }
+            .badge(container.duo.duo?.invitations.count ?? 0)
         }
         .onChange(of: addHandle) { _, handle in
             if handle != nil {
@@ -153,7 +154,15 @@ private struct MainTabs: View {
         }
         .onChange(of: scenePhase) { _, phase in
             // Back from Settings, where a subscription can be cancelled, or from buying elsewhere.
-            if phase == .active { Task { await container.subscriptions.refresh() } }
+            guard phase == .active, container.account.token != nil else { return }
+            Task {
+                await container.subscriptions.refresh()
+                await container.duo.refresh()
+            }
+        }
+        .onChange(of: container.voice.state.duration == nil) { _, deleted in
+            // The links to it stopped with the voice, and what it said is no longer offered to share.
+            if deleted { container.spokenClip.clear() }
         }
         .paywall(isPresented: $paywall, subscriptions: container.subscriptions)
     }
@@ -178,6 +187,10 @@ private struct MainTabs: View {
             PrivacyScreen()
         case .blocked:
             BlockedScreen(client: container.rooms)
+        case .duo:
+            DuoScreen(plan: container.duo)
+        case .links:
+            ListeningLinksScreen(client: container.links) { container.spokenClip.linkStopped(id: $0) }
         case .advanced:
             AdvancedSettings(viewModel: translate)
         case .recordVoice:

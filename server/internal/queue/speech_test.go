@@ -11,6 +11,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/PelumiWeb/translator-app-go/server/internal/allowance"
 	"github.com/PelumiWeb/translator-app-go/server/internal/provider/fake"
 	"github.com/PelumiWeb/translator-app-go/server/internal/testdb"
 )
@@ -41,9 +42,13 @@ func TestSpeechStopsWhenTheAllowanceIsUsed(t *testing.T) {
 	store := NewStore(db)
 	ctx := context.Background()
 	ada, rosa := newUser(t, db), newUser(t, db)
-	allowance := &Allowance{Since: time.Now().Add(-time.Minute), MS: 2000}
+	since := time.Now().Add(-time.Minute)
 	speak := func(user, text, key string) (string, bool, error) {
-		return store.EnqueueSynthesis(ctx, Synthesis{UserID: user, TargetLang: "es", Text: text, VoiceKey: "voice.wav", Allowance: allowance}, key)
+		allowed := &allowance.Allowance{
+			UserID: user, Payer: user, Trial: true, Since: since, Period: allowance.Limits{VoiceMS: 2000},
+			Shares: []allowance.Share{{UserID: user, From: since}},
+		}
+		return store.EnqueueSynthesis(ctx, Synthesis{UserID: user, TargetLang: "es", Text: text, VoiceKey: "voice.wav", Allowance: allowed}, key)
 	}
 
 	// Speech not yet made counts at an estimate from its words, so two sent
@@ -58,8 +63,8 @@ func TestSpeechStopsWhenTheAllowanceIsUsed(t *testing.T) {
 	if got, want := voiceUsed(t, db, ada), 34*msPerCharacter; got != want {
 		t.Errorf("used while being made = %d ms, want %d", got, want)
 	}
-	if _, _, err := speak(ada, "otra", "k3"); !errors.Is(err, ErrAllowanceUsed) {
-		t.Errorf("past the allowance: err = %v, want ErrAllowanceUsed", err)
+	if _, _, err := speak(ada, "otra", "k3"); !errors.Is(err, allowance.ErrTrial) {
+		t.Errorf("past the allowance: err = %v, want allowance.ErrTrial", err)
 	}
 	var jobs int
 	if err := db.QueryRow(ctx, `SELECT count(*) FROM jobs WHERE idempotency_key = 'k3'`).Scan(&jobs); err != nil || jobs != 0 {

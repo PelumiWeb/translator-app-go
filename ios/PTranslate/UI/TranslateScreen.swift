@@ -20,6 +20,7 @@ struct TranslateScreen: View {
                 translation: viewModel.translation,
                 error: viewModel.error,
                 canShareVoice: viewModel.canShareVoice,
+                makingLink: viewModel.makingLink,
                 source: viewModel.source,
                 target: viewModel.target,
                 sourceLanguages: viewModel.sourceLanguages,
@@ -30,7 +31,8 @@ struct TranslateScreen: View {
                 record: viewModel.recordTapped,
                 cancel: viewModel.cancelTapped,
                 startOver: viewModel.startOverTapped,
-                shareVoice: { viewModel.shareVoiceTapped(present: VoiceSharing.present) },
+                shareLink: { viewModel.shareLinkTapped(present: VoiceSharing.present(message:link:)) },
+                shareFile: { viewModel.shareVoiceTapped(present: VoiceSharing.present) },
                 stopSpeaking: viewModel.stopSpeakingTapped,
                 selectSource: { viewModel.sourceSelected($0) },
                 selectTarget: { viewModel.targetSelected($0) },
@@ -52,6 +54,8 @@ struct InterpreterState {
     var error: String?
     /// The translation has been spoken in the user's own voice, which can be shared.
     var canShareVoice = false
+    /// A listening link is being made.
+    var makingLink = false
     var source: Language
     var target: Language
     var sourceLanguages: [Language]
@@ -64,8 +68,10 @@ struct InterpreterActions {
     var cancel: () -> Void = {}
     /// While recording: throw it away and record again.
     var startOver: () -> Void = {}
-    /// Shares the translation spoken in the user's voice.
-    var shareVoice: () -> Void = {}
+    /// Shares the translation spoken in the user's voice, as a link to listen to it.
+    var shareLink: () -> Void = {}
+    /// The same, as an audio file.
+    var shareFile: () -> Void = {}
     var stopSpeaking: () -> Void
     var selectSource: (Language) -> Void
     var selectTarget: (Language) -> Void
@@ -83,6 +89,7 @@ private struct InterpreterContent: View {
     let actions: InterpreterActions
 
     @State private var picking: Side?
+    @State private var sharing = false
     /// Room for half the language pill, which sits on the seam and grows with the text.
     @ScaledMetric(relativeTo: .subheadline) private var seamInset: CGFloat = 44
 
@@ -195,8 +202,8 @@ private struct InterpreterContent: View {
                     .textSelection(.enabled)
             }
             if idle, state.canShareVoice {
-                Button(action: actions.shareVoice) {
-                    Label("Share in your voice", systemImage: "square.and.arrow.up")
+                Button { sharing = true } label: {
+                    Label(state.makingLink ? "Making the link…" : "Share in your voice", systemImage: "square.and.arrow.up")
                         .textRole(.previewStrong)
                         .foregroundStyle(Palette.onGlaze)
                         .padding(.horizontal, 14)
@@ -204,6 +211,13 @@ private struct InterpreterContent: View {
                         .background(Palette.onGlaze.opacity(0.16), in: RoundedRectangle(cornerRadius: 12))
                 }
                 .buttonStyle(.plain)
+                .disabled(state.makingLink)
+                .confirmationDialog("Share in your voice", isPresented: $sharing, titleVisibility: .visible) {
+                    Button("Send a link", action: actions.shareLink)
+                    Button("Send the audio file", action: actions.shareFile)
+                } message: {
+                    Text("Anyone who has the link can listen for 7 days, and sees your name and ID. You can stop it sooner in the You tab, under Listening links.")
+                }
             }
             if let error = state.error {
                 Label {
@@ -294,11 +308,13 @@ private struct InterpreterContent: View {
                 String(localized: "Speaking in the phone's voice"),
                 hasOwnVoice ? String(localized: "Your voice could not be made this time") : String(localized: "Record your voice in the You tab to hear yourself")
             )
-        case .speaking(.phoneAllowanceUsed):
-            return (
-                String(localized: "Speaking in the phone's voice"),
-                String(localized: "Your free week's minutes in your voice are used. Your voice comes back when your subscription starts.")
-            )
+        case .speaking(.phoneAllowanceUsed(let allowance)):
+            let why = switch allowance {
+            case .trial: String(localized: "Your free week's minutes in your voice are used. Your voice comes back when your subscription starts.")
+            case .month: String(localized: "This month's minutes in your voice are used. Your voice comes back when your subscription renews.")
+            case .day: String(localized: "You've used the minutes in your voice that one day allows. Your voice comes back later.")
+            }
+            return (String(localized: "Speaking in the phone's voice"), why)
         case .done: return (String(localized: "Tap to speak again"), String(localized: "You speak \(source). They hear \(target)."))
         case .failed: return (String(localized: "Tap to try again"), nil)
         }

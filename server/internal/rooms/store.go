@@ -14,6 +14,8 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
+
+	"github.com/PelumiWeb/translator-app-go/server/internal/allowance"
 )
 
 // Sentinel errors: callers compare with errors.Is instead of matching text.
@@ -30,13 +32,15 @@ var (
 	// ErrNotReady means a message's words are not ready in that language:
 	// still being translated, or the translation failed.
 	ErrNotReady = errors.New("rooms: not ready in that language")
-	// ErrVoiceLimit and ErrTextLimit mean the sender has sent as much as
-	// Limits allows in the last 24 hours.
+	// ErrVoiceLimit and ErrTextLimit mean the sender has sent as much as one
+	// day allows, in the last 24 hours.
 	ErrVoiceLimit = errors.New("rooms: voice note limit reached")
 	ErrTextLimit  = errors.New("rooms: text message limit reached")
 	// ErrTrialLimit means the sender has sent as much as the free trial
 	// allows (ADR 0034).
 	ErrTrialLimit = errors.New("rooms: the free trial's limit reached")
+	// ErrMonthLimit means the subscription's month is used up (ADR 0041).
+	ErrMonthLimit = errors.New("rooms: the month's limit reached")
 	// ErrBlocked means another member of the room has blocked the sender;
 	// ErrYouBlocked, that the sender has blocked another member. Either way
 	// nothing can be sent into the room until the block is lifted.
@@ -49,22 +53,11 @@ var (
 	ErrNoReport = errors.New("rooms: no such open report")
 )
 
-// Limits caps what one person may send in any 24 hours, so that a few people
-// cannot use up, for everyone, the translation and voice services' allowances
-// (ADR 0029). A zero field means no limit of that kind.
-type Limits struct {
-	VoiceMS int // the total length of their voice notes
-	Texts   int // the number of their text messages
-}
-
-// Allowance is what one person may send over a window of their own, in place
-// of the daily Limits: the free trial's cap, counted from the trial's start
-// (ADR 0034). A zero field means no limit of that kind.
-type Allowance struct {
-	Since   time.Time
-	VoiceMS int
-	Texts   int
-}
+// Limits caps what one person may send in any 24 hours on a server that does
+// not require a subscription, so that a few people cannot use up, for
+// everyone, the translation and voice services' allowances (ADR 0029). Its
+// voice is voice notes alone. A zero field means no limit of that kind.
+type Limits = allowance.Limits
 
 // What a message is, as stored in messages.kind.
 const (
@@ -142,9 +135,9 @@ type NewMessage struct {
 	AudioKey       string
 	DurationMS     int
 	IdempotencyKey string // empty for none
-	// Trial, when set, is the free trial's allowance, in place of the daily
-	// limits.
-	Trial *Allowance
+	// Allowance, when set, is what the sender may send, in the free trial or
+	// with a subscription, in place of the daily Limits.
+	Allowance *allowance.Allowance
 }
 
 // Enqueuer adds the jobs that deliver a message, and those that tell the
@@ -390,9 +383,13 @@ func (s *Store) AddMessage(ctx context.Context, m NewMessage) (message Message, 
 		if len(langs) == 0 {
 			return ErrRoomClosed
 		}
-		// Holding the sender's row makes their sends take turns, so two sent
-		// at once cannot both slip under the limit.
-		if _, err := tx.Exec(ctx, `SELECT 1 FROM users WHERE id = $1 FOR UPDATE`, m.SenderID); err != nil {
+		// Holding the row of whoever's allowance it is makes the sends that
+		// draw on it take turns, so two sent at once cannot both slip under.
+		turn := allowance.Allowance{Payer: m.SenderID}
+		if m.Allowance != nil {
+			turn = *m.Allowance
+		}
+		if err := turn.Lock(ctx, tx); err != nil {
 			return err
 		}
 
@@ -418,7 +415,7 @@ func (s *Store) AddMessage(ctx context.Context, m NewMessage) (message Message, 
 		if err := checkBlocks(ctx, tx, m.RoomID, m.SenderID); err != nil {
 			return err
 		}
-		if err := s.withinLimits(ctx, tx, m.SenderID, m.Kind, m.Trial); err != nil {
+		if err := s.withinLimits(ctx, tx, m); err != nil {
 			return err
 		}
 
@@ -454,7 +451,7 @@ func (s *Store) AddMessage(ctx context.Context, m NewMessage) (message Message, 
 		return notifyMessage(ctx, tx, id)
 	})
 	if errors.Is(err, ErrNoRoom) || errors.Is(err, ErrRoomClosed) || errors.Is(err, ErrVoiceLimit) || errors.Is(err, ErrTextLimit) ||
-		errors.Is(err, ErrTrialLimit) || errors.Is(err, ErrBlocked) || errors.Is(err, ErrYouBlocked) {
+		errors.Is(err, ErrTrialLimit) || errors.Is(err, ErrMonthLimit) || errors.Is(err, ErrBlocked) || errors.Is(err, ErrYouBlocked) {
 		return Message{}, false, err
 	}
 	if err != nil {
@@ -464,47 +461,48 @@ func (s *Store) AddMessage(ctx context.Context, m NewMessage) (message Message, 
 	return message, created, err
 }
 
-// The amounts the limits count, each for one person ($1). The daily ones are
-// over a rolling day, not a calendar one, so a limit means the same in every
-// time zone; now() is when the transaction began, which is a new message's
-// created_at too. The trial's are from its start ($2), and its voice is the
-// voice_use view (migration 0015): voice notes and the interpreter's speech
-// in the person's voice, which the trial counts together (ADR 0034).
+// What the daily limits count for one person ($1), over a rolling day, not a
+// calendar one, so a limit means the same in every time zone; now() is when
+// the transaction began, which is a new message's created_at too.
 const (
 	voiceToday = `SELECT coalesce(sum(duration_ms), 0) FROM messages
 		WHERE sender_id = $1 AND kind = 'voice' AND created_at > now() - interval '24 hours'`
 	textsToday = `SELECT count(*) FROM messages
 		WHERE sender_id = $1 AND kind = 'text' AND created_at > now() - interval '24 hours'`
-	voiceInTrial = `SELECT coalesce(sum(ms), 0) FROM voice_use WHERE user_id = $1 AND created_at >= $2`
-	textsInTrial = `SELECT count(*) FROM messages WHERE sender_id = $1 AND kind = 'text' AND created_at >= $2`
 )
 
-// withinLimits checks what the sender has sent in the last 24 hours, or in
-// the trial when trial is set, counting the message just added.
-func (s *Store) withinLimits(ctx context.Context, tx pgx.Tx, senderID, kind string, trial *Allowance) error {
-	var (
-		limit   int
-		query   string
-		args    = []any{senderID}
-		refusal error
-	)
-	switch {
-	case trial != nil && kind == KindText:
-		limit, query, refusal = trial.Texts, textsInTrial, ErrTrialLimit
-		args = append(args, trial.Since)
-	case trial != nil:
-		limit, query, refusal = trial.VoiceMS, voiceInTrial, ErrTrialLimit
-		args = append(args, trial.Since)
-	case kind == KindText:
+// withinLimits checks what the sender has sent, counting the message just
+// added: against their allowance when they have one, otherwise against the
+// daily limits.
+func (s *Store) withinLimits(ctx context.Context, tx pgx.Tx, m NewMessage) error {
+	if m.Allowance != nil {
+		var err error
+		if m.Kind == KindText {
+			err = m.Allowance.CheckTexts(ctx, tx)
+		} else {
+			err = m.Allowance.CheckVoice(ctx, tx, 0)
+		}
+		switch {
+		case errors.Is(err, allowance.ErrTrial):
+			return ErrTrialLimit
+		case errors.Is(err, allowance.ErrMonth):
+			return ErrMonthLimit
+		case errors.Is(err, allowance.ErrDay) && m.Kind == KindText:
+			return ErrTextLimit
+		case errors.Is(err, allowance.ErrDay):
+			return ErrVoiceLimit
+		}
+		return err
+	}
+	limit, query, refusal := s.limits.VoiceMS, voiceToday, ErrVoiceLimit
+	if m.Kind == KindText {
 		limit, query, refusal = s.limits.Texts, textsToday, ErrTextLimit
-	default:
-		limit, query, refusal = s.limits.VoiceMS, voiceToday, ErrVoiceLimit
 	}
 	if limit == 0 {
 		return nil
 	}
 	var used int
-	if err := tx.QueryRow(ctx, query, args...).Scan(&used); err != nil {
+	if err := tx.QueryRow(ctx, query, m.SenderID).Scan(&used); err != nil {
 		return err
 	}
 	if used > limit {
@@ -516,30 +514,39 @@ func (s *Store) withinLimits(ctx context.Context, tx pgx.Tx, senderID, kind stri
 // Usage is how much of their limits a person has used, for the phone to
 // show. A limit of 0 means there is none of that kind.
 type Usage struct {
-	// Trial is true when it is counted over the free trial, where the
-	// interpreter's speech counts with voice notes. Otherwise it is over the
-	// last 24 hours, and voice notes alone.
-	Trial        bool
-	VoiceMS      int
-	VoiceMSLimit int
-	Texts        int
-	TextsLimit   int
+	// Period is the trial's or the month's use and limits; nil when there is
+	// no such allowance, and only the day counts.
+	Period *Used
+	// Day is the last 24 hours; nil in the trial, which has no daily limit.
+	Day *Used
 }
 
-// Usage adds up what userID has used of the limits that hold for them: the
-// trial's allowance when trial is set, otherwise the daily limits.
-func (s *Store) Usage(ctx context.Context, userID string, trial *Allowance) (Usage, error) {
-	u := Usage{VoiceMSLimit: s.limits.VoiceMS, TextsLimit: s.limits.Texts}
-	voice, texts, args := voiceToday, textsToday, []any{userID}
-	if trial != nil {
-		u = Usage{Trial: true, VoiceMSLimit: trial.VoiceMS, TextsLimit: trial.Texts}
-		voice, texts, args = voiceInTrial, textsInTrial, append(args, trial.Since)
+// Used is what was sent, beside what may be.
+type Used struct {
+	allowance.Use
+	Limit Limits
+}
+
+// Usage adds up what userID has used of the limits that hold for them: their
+// allowance when they have one, otherwise the daily limits.
+func (s *Store) Usage(ctx context.Context, userID string, a *allowance.Allowance) (Usage, error) {
+	if a != nil {
+		period, day, err := a.Used(ctx, s.db)
+		if err != nil {
+			return Usage{}, err
+		}
+		usage := Usage{Period: &Used{Use: period, Limit: a.Period}}
+		if a.Day != (Limits{}) {
+			usage.Day = &Used{Use: day, Limit: a.Day}
+		}
+		return usage, nil
 	}
-	err := s.db.QueryRow(ctx, `SELECT (`+voice+`), (`+texts+`)`, args...).Scan(&u.VoiceMS, &u.Texts)
+	day := Used{Limit: s.limits}
+	err := s.db.QueryRow(ctx, `SELECT (`+voiceToday+`), (`+textsToday+`)`, userID).Scan(&day.VoiceMS, &day.Texts)
 	if err != nil {
 		return Usage{}, fmt.Errorf("adding up what was used: %w", err)
 	}
-	return u, nil
+	return Usage{Day: &day}, nil
 }
 
 // Retry tries again to deliver the renditions of a message that failed. Only

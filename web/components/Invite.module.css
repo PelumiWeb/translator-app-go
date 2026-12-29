@@ -230,6 +230,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px 24px;
+}
+
+.footerRule {
   padding-top: 24px;
   border-top: 1px solid color-mix(in srgb, var(--ground) 16%, transparent);
 }

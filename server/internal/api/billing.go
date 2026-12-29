@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/PelumiWeb/translator-app-go/server/internal/accounts"
+	"github.com/PelumiWeb/translator-app-go/server/internal/allowance"
 	"github.com/PelumiWeb/translator-app-go/server/internal/billing"
 	"github.com/PelumiWeb/translator-app-go/server/internal/rooms"
 )
@@ -18,30 +19,69 @@ type Billing interface {
 	Access(ctx context.Context, userID string) (billing.Access, error)
 	AcceptPurchase(ctx context.Context, userID, signedTransaction, signedRenewalInfo string) (billing.Access, error)
 	HandleNotification(ctx context.Context, signedPayload string) (billing.Notification, error)
+
+	Duo(ctx context.Context, userID string) (billing.Duo, error)
+	Invite(ctx context.Context, payerID, memberID string) error
+	Accept(ctx context.Context, memberID, invitationID string) error
+	Decline(ctx context.Context, memberID, invitationID string) error
+	Leave(ctx context.Context, userID string) error
 }
 
 type subscriptionResponse struct {
 	// Required is false while the server lets everyone send (BILLING off):
 	// the phone then shows no paywall.
-	Required bool           `json:"required"`
-	State    string         `json:"state"`
-	Until    *time.Time     `json:"until,omitempty"`
-	Renews   bool           `json:"renews"`
-	Usage    *usageResponse `json:"usage,omitempty"`
+	Required bool       `json:"required"`
+	State    string     `json:"state"`
+	Until    *time.Time `json:"until,omitempty"`
+	Renews   bool       `json:"renews"`
+	// Plan is "solo" or "duo", while they may send. Guest says that someone
+	// else pays for it: until and renews are then left out, since they are
+	// the payer's business.
+	Plan  string         `json:"plan,omitempty"`
+	Guest bool           `json:"guest,omitempty"`
+	Usage *usageResponse `json:"usage,omitempty"`
 }
 
 // usageResponse is how much of their limits the user has used, for the phone
 // to show. Absent when they may not send at all, and when there are no
 // limits. A limit of 0 means there is none of that kind.
 type usageResponse struct {
-	// Period is "trial", counted from the free trial's start, where the
+	// Period is "trial" or "month", counted from when it began, where the
 	// interpreter's speech counts with voice notes; or "day", the last 24
-	// hours, voice notes alone.
-	Period       string `json:"period"`
-	VoiceMS      int    `json:"voice_ms"`
-	VoiceMSLimit int    `json:"voice_ms_limit"`
-	Texts        int    `json:"texts"`
-	TextsLimit   int    `json:"texts_limit"`
+	// hours, voice notes alone, on a server that needs no subscription.
+	Period string `json:"period"`
+	usedResponse
+	// Day is a subscriber's last 24 hours, beside their month (ADR 0041).
+	Day *usedResponse `json:"day,omitempty"`
+}
+
+type usedResponse struct {
+	VoiceMS      int `json:"voice_ms"`
+	VoiceMSLimit int `json:"voice_ms_limit"`
+	Texts        int `json:"texts"`
+	TextsLimit   int `json:"texts_limit"`
+}
+
+func usedJSON(u rooms.Used) usedResponse {
+	return usedResponse{VoiceMS: u.VoiceMS, VoiceMSLimit: u.Limit.VoiceMS, Texts: u.Texts, TextsLimit: u.Limit.Texts}
+}
+
+func usageJSON(u rooms.Usage, a *allowance.Allowance) *usageResponse {
+	switch {
+	case u.Period == nil && u.Day.Limit == (rooms.Limits{}):
+		return nil
+	case u.Period == nil:
+		return &usageResponse{Period: "day", usedResponse: usedJSON(*u.Day)}
+	}
+	response := &usageResponse{Period: "month", usedResponse: usedJSON(*u.Period)}
+	if a.Trial {
+		response.Period = "trial"
+	}
+	if u.Day != nil {
+		day := usedJSON(*u.Day)
+		response.Day = &day
+	}
+	return response
 }
 
 // handleGetSubscription says where the user stands: none, trial, active,
@@ -131,43 +171,55 @@ func (a *API) writeSubscription(w http.ResponseWriter, r *http.Request, user acc
 	if !access.Until.IsZero() {
 		response.Until = &access.Until
 	}
+	if access.CanSend() {
+		response.Plan = string(access.Plan)
+	}
+	if access.CanSend() && access.Payer != user.ID {
+		response.Guest, response.Until, response.Renews = true, nil, false
+	}
 	// Someone who may not send has no limits to show: the paywall is the answer.
 	if !a.RequireSubscription || access.CanSend() {
-		usage, err := a.Rooms.Usage(r.Context(), user.ID, a.trialAllowance(access))
+		allowed := a.allowance(user, access)
+		usage, err := a.Rooms.Usage(r.Context(), user.ID, allowed)
 		if err != nil {
 			a.Logger.Error("adding up usage", "user_id", user.ID, "error", err)
 			writeError(w, http.StatusInternalServerError, "internal", "could not read the subscription")
 			return
 		}
-		if usage.VoiceMSLimit > 0 || usage.TextsLimit > 0 {
-			response.Usage = &usageResponse{
-				Period:  "day",
-				VoiceMS: usage.VoiceMS, VoiceMSLimit: usage.VoiceMSLimit,
-				Texts: usage.Texts, TextsLimit: usage.TextsLimit,
-			}
-			if usage.Trial {
-				response.Usage.Period = "trial"
-			}
-		}
+		response.Usage = usageJSON(usage, allowed)
 	}
 	writeJSON(w, http.StatusOK, response)
 }
 
-// trialAllowance is the free trial's cap, counted from its start, when the
-// user is in the trial and the server requires a subscription; otherwise
-// nil, and the daily limits hold.
-func (a *API) trialAllowance(access billing.Access) *rooms.Allowance {
-	if !a.RequireSubscription || access.State != billing.StateTrial {
+// allowance is what the user may send when the server requires a
+// subscription and they have one: the free trial's cap, or the month's
+// amount with a limit for each day. Otherwise nil, and the server's daily
+// limits hold.
+func (a *API) allowance(user accounts.User, access billing.Access) *allowance.Allowance {
+	if !a.RequireSubscription || !access.CanSend() {
 		return nil
 	}
-	return &rooms.Allowance{Since: access.Since, VoiceMS: a.TrialLimits.VoiceMS, Texts: a.TrialLimits.Texts}
+	allowed := &allowance.Allowance{
+		UserID: user.ID, Payer: access.Payer, Shares: access.Shares, Since: access.Since,
+	}
+	// Not the state: when the first payment after the trial fails, they are
+	// in the grace period, having paid for no month yet.
+	switch {
+	case access.FreeTrial: // one cap, on a Duo plan's trial too
+		allowed.Trial, allowed.Period = true, a.TrialLimits
+	case access.Plan == billing.PlanDuo:
+		allowed.Period, allowed.Day = a.DuoMonthLimits, a.SubscriberDayLimits
+	default:
+		allowed.Period, allowed.Day = a.MonthLimits, a.SubscriberDayLimits
+	}
+	return allowed
 }
 
 // mayUse answers the request itself when the user may not send, because the
 // server requires a subscription and they have none, and reports whether
-// they may. In the free trial it returns the trial's allowance, for the
-// rooms store to count against.
-func (a *API) mayUse(w http.ResponseWriter, r *http.Request, user accounts.User) (trial *rooms.Allowance, ok bool) {
+// they may. With a subscription it returns what they may send, for the
+// stores to count against.
+func (a *API) mayUse(w http.ResponseWriter, r *http.Request, user accounts.User) (allowed *allowance.Allowance, ok bool) {
 	if !a.RequireSubscription {
 		return nil, true
 	}
@@ -182,5 +234,5 @@ func (a *API) mayUse(w http.ResponseWriter, r *http.Request, user accounts.User)
 		writeError(w, http.StatusPaymentRequired, "subscription_required", "start the free trial, or subscribe, to send")
 		return nil, false
 	}
-	return a.trialAllowance(access), true
+	return a.allowance(user, access), true
 }

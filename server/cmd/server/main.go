@@ -25,6 +25,7 @@ import (
 	"github.com/PelumiWeb/translator-app-go/server/internal/budget"
 	"github.com/PelumiWeb/translator-app-go/server/internal/config"
 	"github.com/PelumiWeb/translator-app-go/server/internal/es256"
+	"github.com/PelumiWeb/translator-app-go/server/internal/links"
 	"github.com/PelumiWeb/translator-app-go/server/internal/models"
 	"github.com/PelumiWeb/translator-app-go/server/internal/provider"
 	"github.com/PelumiWeb/translator-app-go/server/internal/provider/azure"
@@ -44,6 +45,8 @@ const (
 	shutdownTimeout = 30 * time.Second
 	// A 30 second clip of 16 kHz mono 16-bit audio is just under 1 MB.
 	maxUploadBytes = 10 << 20 // 10 MB
+	// An expired link stops working at once; its audio is deleted within this.
+	linkSweepInterval = 10 * time.Minute
 )
 
 // main only reports the error and sets the exit code. The work is in run so
@@ -145,7 +148,8 @@ func run(logger *slog.Logger) error {
 	if *audioToR2 {
 		return kept.copyToR2(ctx, os.Stdout)
 	}
-	voices, messages, reports := kept.voices(), kept.messages(), kept.reports()
+	voices, messages, reports, linkAudio := kept.voices(), kept.messages(), kept.reports(), kept.links()
+	linkStore := links.NewStore(pool)
 
 	if sc.set() {
 		queueStore, accountStore := queue.NewStore(pool), accounts.NewStore(pool)
@@ -156,6 +160,7 @@ func run(logger *slog.Logger) error {
 			reports:  reports,
 			api: &api.API{
 				Logger: logger, Accounts: accountStore, Rooms: roomStore, Voices: voices, Messages: messages,
+				Links: linkStore, LinkAudio: linkAudio,
 			},
 		}, os.Stdout)
 	}
@@ -222,7 +227,9 @@ func run(logger *slog.Logger) error {
 	logger.Info("kept audio", "in", kept.where())
 	logger.Info("daily limits", "voice_minutes", cfg.DailyVoiceMinutes, "text_messages", cfg.DailyTexts)
 	logger.Info("billing", "required", cfg.RequireSubscription,
-		"trial_voice_minutes", cfg.TrialVoiceMinutes, "trial_text_messages", cfg.TrialTexts)
+		"trial_voice_minutes", cfg.TrialVoiceMinutes, "trial_text_messages", cfg.TrialTexts,
+		"solo_voice_minutes", cfg.SoloVoiceMinutes, "solo_text_messages", cfg.SoloTexts,
+		"plan_daily_voice_minutes", cfg.PlanDayVoiceMinutes, "plan_daily_text_messages", cfg.PlanDayTexts)
 
 	accountStore := accounts.NewStore(pool)
 	roomStore := rooms.NewStore(pool, store, rooms.Limits{
@@ -276,6 +283,7 @@ func run(logger *slog.Logger) error {
 			logger.Info("workers started", "count", cfg.Workers)
 			workers.Run(ctx)
 		})
+		background.Go(func() { linkStore.Sweep(ctx, linkAudio, linkSweepInterval, logger) })
 	}
 
 	if !role.runsAPI() {
@@ -345,6 +353,8 @@ func run(logger *slog.Logger) error {
 		Changes:        hub,
 		Messages:       messages,
 		Reports:        reports,
+		Links:          linkStore,
+		LinkAudio:      linkAudio,
 		Waitlist:       waitlist.NewStore(pool),
 		// Purchases are taken and recorded even while sending does not need
 		// one, so a subscription bought before BILLING=on is already known.
@@ -355,6 +365,9 @@ func run(logger *slog.Logger) error {
 		RequireSubscription: cfg.RequireSubscription,
 		AppleTokens:         appleTokens,
 		TrialLimits:         rooms.Limits{VoiceMS: cfg.TrialVoiceMinutes * 60_000, Texts: cfg.TrialTexts},
+		MonthLimits:         rooms.Limits{VoiceMS: cfg.SoloVoiceMinutes * 60_000, Texts: cfg.SoloTexts},
+		DuoMonthLimits:      rooms.Limits{VoiceMS: cfg.DuoVoiceMinutes * 60_000, Texts: cfg.DuoTexts},
+		SubscriberDayLimits: rooms.Limits{VoiceMS: cfg.PlanDayVoiceMinutes * 60_000, Texts: cfg.PlanDayTexts},
 	}
 
 	srv := &http.Server{

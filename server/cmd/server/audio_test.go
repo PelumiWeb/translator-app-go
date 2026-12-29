@@ -11,7 +11,7 @@ import (
 )
 
 func TestR2IsAllOrNothing(t *testing.T) {
-	cfg := config.Config{VoicesDir: t.TempDir(), MessagesDir: t.TempDir(), ReportsDir: t.TempDir()}
+	cfg := config.Config{VoicesDir: t.TempDir(), MessagesDir: t.TempDir(), ReportsDir: t.TempDir(), LinksDir: t.TempDir()}
 	kept, err := openKeptAudio(cfg)
 	if err != nil || kept.inR2 {
 		t.Fatalf("with none set: inR2 = %v, %v; want the disk", kept.inR2, err)
@@ -41,7 +41,7 @@ func TestCopyToR2(t *testing.T) {
 	defer server.Close()
 
 	kept, err := openKeptAudio(config.Config{
-		VoicesDir: t.TempDir(), MessagesDir: t.TempDir(), ReportsDir: t.TempDir(),
+		VoicesDir: t.TempDir(), MessagesDir: t.TempDir(), ReportsDir: t.TempDir(), LinksDir: t.TempDir(),
 		R2AccountID: "account", R2Bucket: "shinar", R2AccessKeyID: "id", R2SecretAccessKey: "secret",
 	})
 	if err != nil {
@@ -59,8 +59,8 @@ func TestCopyToR2(t *testing.T) {
 	objects["/shinar/messages/note.wav"] = "cut sh" // an earlier copy that was interrupted
 
 	for _, want := range []string{
-		"voices    1 copied, 0 already there\nmessages  1 copied, 0 already there\nreports   0 copied, 0 already there\n",
-		"voices    0 copied, 1 already there\nmessages  0 copied, 1 already there\nreports   0 copied, 0 already there\n",
+		"voices    1 copied, 0 already there\nmessages  1 copied, 0 already there\nreports   0 copied, 0 already there\nlinks     0 copied, 0 already there\n",
+		"voices    0 copied, 1 already there\nmessages  0 copied, 1 already there\nreports   0 copied, 0 already there\nlinks     0 copied, 0 already there\n",
 	} {
 		var out strings.Builder
 		if err := kept.copyToR2(t.Context(), &out); err != nil {

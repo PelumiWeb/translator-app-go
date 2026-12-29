@@ -124,6 +124,9 @@ func writeReports(out io.Writer, reports []rooms.Report, files api.AudioStore) e
 		by := r.Reporter
 		if by == "" {
 			by = "an account since deleted"
+			if r.Message != nil && r.Message.Kind == rooms.KindLink {
+				by = "someone who opened the link, with no account"
+			}
 		}
 		fmt.Fprintf(&b, "  by:     %s\n", by)
 		if r.Note != "" {

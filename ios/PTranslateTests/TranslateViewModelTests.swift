@@ -414,7 +414,7 @@ struct TranslateViewModelTests {
             spoken: spoken,
             now: { [clock] in clock.elapsed }
         )
-        spoken.keep(oneSecond, language: Language("fr"))
+        spoken.keep(oneSecond, language: Language("fr"), jobID: "job-1")
         #expect(viewModel.ownVoice?.language == Language("fr"))
 
         await tap(viewModel)
@@ -436,7 +436,7 @@ struct TranslateViewModelTests {
             now: { [clock] in clock.elapsed }
         )
         #expect(!viewModel.canShareVoice, "nothing to share before anything is spoken in the user's voice")
-        spoken.keep(oneSecond, language: Language("fr"))
+        spoken.keep(oneSecond, language: Language("fr"), jobID: "job-1")
         #expect(viewModel.canShareVoice)
 
         var shared: URL?
@@ -448,6 +448,46 @@ struct TranslateViewModelTests {
         defer { try? FileManager.default.removeItem(at: file.deletingLastPathComponent()) }
         #expect(file.pathExtension == "m4a")
         #expect(FileManager.default.fileExists(atPath: file.path(percentEncoded: false)))
+        #expect(viewModel.error == nil)
+    }
+
+    @Test func sharingTwiceMakesOneListeningLink() async {
+        let spoken = SpokenClip()
+        var asked: [String] = []
+        var refusal: BackendError?
+        let viewModel = TranslateViewModel(
+            recorder: FakeRecorder(audio: oneSecond),
+            pipeline: SpeechTranslationPipeline(transcriber: saying("hello"), translator: FakeTranslator(), synthesizer: FakeSynthesizer()),
+            translator: FakeTranslator(),
+            models: models,
+            route: route,
+            speed: speed,
+            requestMicrophone: { true },
+            spoken: spoken,
+            makeLink: { jobID in
+                asked.append(jobID)
+                if let refusal { throw refusal }
+                return ListeningLink(id: "l-1", token: "tok", language: Language("fr"), text: "bonjour", expiresAt: .distantFuture)
+            },
+            now: { [clock] in clock.elapsed }
+        )
+        spoken.keep(oneSecond, language: Language("fr"), jobID: "job-1")
+        var shared: [URL] = []
+
+        refusal = BackendError(message: "gone", retryable: false, code: "speech_not_found")
+        viewModel.shareLinkTapped { shared.append($1) }
+        #expect(viewModel.makingLink)
+        await viewModel.sharing?.value
+        #expect(shared.isEmpty && !viewModel.makingLink)
+        #expect(viewModel.error?.contains("too old") == true)
+
+        refusal = nil
+        for _ in 0..<2 {
+            viewModel.shareLinkTapped { shared.append($1) }
+            await viewModel.sharing?.value
+        }
+        #expect(asked == ["job-1", "job-1"], "the refused one, then one that is shared twice")
+        #expect(shared == Array(repeating: listeningPage(token: "tok", in: Language("fr")), count: 2))
         #expect(viewModel.error == nil)
     }
 

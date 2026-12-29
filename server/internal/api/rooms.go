@@ -15,6 +15,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/PelumiWeb/translator-app-go/server/internal/accounts"
+	"github.com/PelumiWeb/translator-app-go/server/internal/allowance"
 	"github.com/PelumiWeb/translator-app-go/server/internal/rooms"
 )
 
@@ -35,7 +36,8 @@ type RoomStore interface {
 	Unblock(ctx context.Context, blockerID, blockedID string) error
 	Blocked(ctx context.Context, blockerID string) ([]rooms.BlockedPerson, error)
 	AddReport(ctx context.Context, r rooms.NewReport) (reportID string, err error)
-	Usage(ctx context.Context, userID string, trial *rooms.Allowance) (rooms.Usage, error)
+	AddLinkReport(ctx context.Context, r rooms.LinkReport) (reportID string, created bool, err error)
+	Usage(ctx context.Context, userID string, a *allowance.Allowance) (rooms.Usage, error)
 }
 
 // RoomChanges tells a user's open streams that something in their rooms changed.
@@ -244,7 +246,7 @@ func (a *API) handleSendMessage(w http.ResponseWriter, r *http.Request, user acc
 		return
 	}
 	// Before the upload is read, so a refused note's recording is never stored.
-	trial, ok := a.mayUse(w, r, user)
+	allowed, ok := a.mayUse(w, r, user)
 	if !ok {
 		return
 	}
@@ -260,7 +262,7 @@ func (a *API) handleSendMessage(w http.ResponseWriter, r *http.Request, user acc
 	if !ok {
 		return
 	}
-	m.RoomID, m.SenderID, m.IdempotencyKey, m.Trial = roomID, user.ID, idempotencyKey, trial
+	m.RoomID, m.SenderID, m.IdempotencyKey, m.Allowance = roomID, user.ID, idempotencyKey, allowed
 
 	message, created, err := a.Rooms.AddMessage(r.Context(), m)
 	if (err != nil || !created) && m.AudioKey != "" {
@@ -283,6 +285,9 @@ func (a *API) handleSendMessage(w http.ResponseWriter, r *http.Request, user acc
 		return
 	case errors.Is(err, rooms.ErrTrialLimit):
 		writeError(w, http.StatusTooManyRequests, "trial_limit_reached", "you have sent as much as the free trial allows")
+		return
+	case errors.Is(err, rooms.ErrMonthLimit):
+		writeError(w, http.StatusTooManyRequests, "monthly_limit_reached", "you have sent as much as this month includes")
 		return
 	case sendRefused(w, err):
 		return

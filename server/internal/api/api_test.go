@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/PelumiWeb/translator-app-go/server/internal/accounts"
+	"github.com/PelumiWeb/translator-app-go/server/internal/links"
 	"github.com/PelumiWeb/translator-app-go/server/internal/models"
 	"github.com/PelumiWeb/translator-app-go/server/internal/queue"
 )
@@ -60,6 +61,11 @@ func (f *fakeJobs) EnqueueOnce(_ context.Context, sourceLang, audioKey, idempote
 	f.keys[idempotencyKey] = true
 	f.enqueued = append(f.enqueued, sourceLang+" "+audioKey)
 	return testJobID, true, nil
+}
+
+// ShareableSpeech finds nothing: the tests of links use the real store.
+func (f *fakeJobs) ShareableSpeech(context.Context, string, string) (queue.Speech, error) {
+	return queue.Speech{}, queue.ErrJobNotFound
 }
 
 func (f *fakeJobs) EnqueueSynthesis(_ context.Context, req queue.Synthesis, idempotencyKey string) (string, bool, error) {
@@ -181,6 +187,19 @@ const testJobID = "5b1c0c1e-0000-4000-8000-000000000001"
 // endpoints that need someone signed in.
 const testToken = "test-session"
 
+// noLinks is a links store for tests that make none.
+type noLinks struct{}
+
+func (noLinks) Create(context.Context, links.New) (links.Link, string, error) {
+	return links.Link{}, "", errors.New("no links in this test")
+}
+func (noLinks) Working(context.Context, string) ([]links.Link, error) { return nil, nil }
+func (noLinks) Open(context.Context, string) (links.Heard, error) {
+	return links.Heard{}, links.ErrNoLink
+}
+func (noLinks) Stop(context.Context, string, string) (string, error) { return "", links.ErrNoLink }
+func (noLinks) StopAll(context.Context, string) ([]string, error)    { return nil, nil }
+
 func newTestAPI() *API {
 	signedIn := newFakeAccounts()
 	signedIn.users["user-test"] = accounts.User{ID: "user-test", DisplayName: "Test"}
@@ -198,6 +217,8 @@ func newTestAPI() *API {
 		Heartbeat:      time.Hour, // effectively off unless a test lowers it
 		CanSpeak:       true,
 		Accounts:       signedIn,
+		Links:          noLinks{},
+		LinkAudio:      &fakeAudio{},
 	}
 }
 

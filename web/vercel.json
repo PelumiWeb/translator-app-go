@@ -6,6 +6,11 @@
       "source": "/v1/waitlist",
       "destination": "https://shinar-api.southafricanorth.cloudapp.azure.com/v1/waitlist"
     },
+    {
+      "source": "/v1/listen/:path*",
+      "destination": "https://shinar-api.southafricanorth.cloudapp.azure.com/v1/listen/:path*"
+    },
+    { "source": "/n/:lang/:token", "destination": "/n/:lang" },
     { "source": "/i/:lang/:id", "destination": "/i/:lang" },
     { "source": "/add/:id", "destination": "/add" }
   ],
@@ -13,6 +18,13 @@
     {
       "source": "/.well-known/apple-app-site-association",
       "headers": [{ "key": "Content-Type", "value": "application/json" }]
+    },
+    {
+      "source": "/n/:path*",
+      "headers": [
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
     }
   ]
 }

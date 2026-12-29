@@ -26,8 +26,10 @@ export default function Terms() {
         <>
           <h2>Limits</h2>
           <p>
-            Each person can send 10 minutes of voice notes and 100 text messages in any 24 hours. We can change these
-            limits. Sometimes {APP_NAME} may be slow, or stop working for a while.
+            Each month, the Solo plan includes 60 minutes in your voice, for voice notes and the interpreter together,
+            and 500 messages, for one person. The Duo plan includes 120 minutes and 1,000 messages, shared by two
+            people. On both, each person can send up to 5 minutes and 50 messages in any 24 hours. What you don&rsquo;t
+            use doesn&rsquo;t carry over. We can change these limits, and will say so here first. Sometimes {APP_NAME} may be slow, or stop working for a while.
           </p>
         </>
       ) : (
@@ -55,6 +57,22 @@ export default function Terms() {
         the next charge; you keep what you&rsquo;ve paid for until then. Cancel during the free week and you pay
         nothing. Refunds are asked for from Apple. Deleting your {APP_NAME} account doesn&rsquo;t cancel the
         subscription.
+      </p>
+
+      <h2>Sharing a Duo plan</h2>
+      <p>
+        One person buys a Duo plan and pays for it, and can invite one other person by their ID. Once that person
+        accepts, both can send, and they share what each month includes, and the free week if there is one. Either can
+        end the sharing at any time, and blocking the other person, or deleting your account, ends it too. It also ends
+        when the plan does. Whoever leaves keeps their account and messages, and can still read and hear; to send, they
+        need a plan of their own. The second person can change once in each month of the plan.
+      </p>
+
+      <h2>Listening links</h2>
+      <p>
+        You can send something you said with the interpreter as a link. Anyone who has it can hear and read it, and see
+        your name and ID, for 7 days or until you stop it. These rules cover what you send this way too, and anyone who
+        opens a link can report it from the page.
       </p>
 
       <h2>Only your own voice</h2>

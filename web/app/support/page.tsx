@@ -49,6 +49,12 @@ export default function Support() {
         that room until you unblock them, in the room or in Profile, under Blocked people. They aren&rsquo;t told.
       </p>
 
+      <h2>Stopping a listening link</h2>
+      <p>
+        In Profile, open Listening links to see the ones that still work, and stop any of them. A stopped link no longer
+        plays for anyone. Each one ends by itself after 7 days.
+      </p>
+
       <h2>Deleting your voice</h2>
       <p>
         In Profile, under Your voice, choose Delete my voice. It is deleted from our server and your phone, and your

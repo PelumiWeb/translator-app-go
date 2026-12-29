@@ -29,7 +29,7 @@ struct FallbackSpeechSynthesizerTests {
     @Test func saysWhenThePhonesVoiceIsForWantOfMinutes() async throws {
         let voices = Mutex<[SpeechVoice]>([])
         let refused = FallbackSpeechSynthesizer(
-            preferred: FakeSynthesizer(failure: SpeechError(message: "used", allowanceUsed: true)),
+            preferred: FakeSynthesizer(failure: SpeechError(message: "used", allowanceUsed: .month)),
             fallback: FakeSynthesizer(voice: .phone)
         )
         let unreachable = FallbackSpeechSynthesizer(
@@ -41,7 +41,7 @@ struct FallbackSpeechSynthesizerTests {
             try await synthesizer.speak("buenos días", language: Language("es")) { voice in voices.withLock { $0.append(voice) } }
         }
 
-        #expect(voices.withLock { $0 } == [.phoneAllowanceUsed, .phone])
+        #expect(voices.withLock { $0 } == [.phoneAllowanceUsed(.month), .phone])
     }
 
     @Test func reportsTheFallbacksFailureWhenNeitherCanSpeak() async {

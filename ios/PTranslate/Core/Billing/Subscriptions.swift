@@ -8,8 +8,10 @@ import StoreKit
 @MainActor
 @Observable
 final class Subscriptions {
-    /// The one subscription, a month with a week's free trial, as set up in App Store Connect.
-    static let productID = "com.pelumi.shinar.monthly"
+    /// The two plans, each a month with a week's free trial, as set up in App Store Connect: in one subscription
+    /// group, so that a person has one of them at a time, and Duo above Solo, so that going to it is an upgrade.
+    static let soloID = "com.pelumi.shinar.monthly"
+    static let duoID = "com.pelumi.shinar.duo.monthly"
 
     /// Why the last purchase did not count.
     enum Problem: Equatable {

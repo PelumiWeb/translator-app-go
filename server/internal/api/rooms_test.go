@@ -17,6 +17,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/PelumiWeb/translator-app-go/server/internal/accounts"
+	"github.com/PelumiWeb/translator-app-go/server/internal/links"
 	"github.com/PelumiWeb/translator-app-go/server/internal/queue"
 	"github.com/PelumiWeb/translator-app-go/server/internal/rooms"
 	"github.com/PelumiWeb/translator-app-go/server/internal/testdb"
@@ -43,6 +44,7 @@ func newRoomsWorldWithLimits(t *testing.T, people map[string]string, limits room
 	store := accounts.NewStore(db)
 	a := newTestAPI()
 	a.Accounts, a.Voices, a.Messages, a.Reports = store, &fakeAudio{}, &fakeAudio{}, &fakeAudio{}
+	a.Links, a.LinkAudio = links.NewStore(db), &fakeAudio{}
 	a.Rooms = rooms.NewStore(db, queue.NewStore(db), limits)
 
 	ctx, cancel := context.WithCancel(context.Background())

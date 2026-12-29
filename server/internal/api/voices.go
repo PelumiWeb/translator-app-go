@@ -125,6 +125,11 @@ func (a *API) handleVoiceAudio(w http.ResponseWriter, r *http.Request, user acco
 // handleDeleteVoice deletes the user's kept voice. Deleting one that is not
 // there succeeds too: either way, there is no voice afterwards.
 func (a *API) handleDeleteVoice(w http.ResponseWriter, r *http.Request, user accounts.User, _ string) {
+	// Their links go with it: they play that voice to anyone who has them.
+	if err := a.stopLinks(r.Context(), user); err != nil {
+		writeError(w, http.StatusInternalServerError, "internal", "could not delete the voice")
+		return
+	}
 	if err := a.deleteKeptVoice(r.Context(), user); err != nil {
 		writeError(w, http.StatusInternalServerError, "internal", "could not delete the voice")
 		return
@@ -174,14 +179,15 @@ func (a *API) deleteVoiceBlob(ctx context.Context, key string) {
 // key and the words read in it, or answers the request itself and returns
 // false. The voice is the uploaded "voice" file when there is one, read in
 // English (Android's, until milestone 22); otherwise the signed-in user's
-// kept voice, copied, since the job deletes its blob when it ends.
-func (a *API) speechVoice(w http.ResponseWriter, r *http.Request, user accounts.User) (key, transcript string, ok bool) {
+// kept voice, copied, since the job deletes its blob when it ends. own says it
+// is the kept voice: an uploaded one could be anyone's.
+func (a *API) speechVoice(w http.ResponseWriter, r *http.Request, user accounts.User) (key, transcript string, own, ok bool) {
 	var voice io.Reader
 	if file, _, err := r.FormFile("voice"); err == nil {
 		defer file.Close()
 		if !isWAV(file) {
 			writeError(w, http.StatusBadRequest, "unsupported_audio", "the voice sample must be a WAV file")
-			return "", "", false
+			return "", "", false, false
 		}
 		voice = file
 	} else {
@@ -190,27 +196,27 @@ func (a *API) speechVoice(w http.ResponseWriter, r *http.Request, user accounts.
 		case errors.Is(err, accounts.ErrNoVoice):
 			// 409: the request is fine, but the account is not ready for it.
 			writeError(w, http.StatusConflict, "no_voice", "record your voice first")
-			return "", "", false
+			return "", "", false, false
 		case err != nil:
 			a.Logger.Error("reading a voice", "user_id", user.ID, "error", err)
 			writeError(w, http.StatusInternalServerError, "internal", "could not read the voice")
-			return "", "", false
+			return "", "", false, false
 		}
 		file, err := a.Voices.Open(r.Context(), kept.BlobKey)
 		if err != nil {
 			a.Logger.Error("opening a kept voice", "user_id", user.ID, "error", err)
 			writeError(w, http.StatusInternalServerError, "internal", "could not read the voice")
-			return "", "", false
+			return "", "", false, false
 		}
 		defer file.Close()
-		voice, transcript = file, kept.Transcript
+		voice, transcript, own = file, kept.Transcript, true
 	}
 
 	key = rand.Text() + ".wav"
 	if err := a.Audio.Put(r.Context(), key, voice); err != nil {
 		a.Logger.Error("storing voice sample", "error", err)
 		writeError(w, http.StatusInternalServerError, "internal", "could not store the voice sample")
-		return "", "", false
+		return "", "", false, false
 	}
-	return key, transcript, true
+	return key, transcript, own, true
 }

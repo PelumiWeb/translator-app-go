@@ -88,11 +88,14 @@ final class TranslateViewModel {
     @ObservationIgnored private(set) var stopping: Task<Void, Never>?
     /// Making the spoken translation into a file to share.
     @ObservationIgnored private(set) var sharing: Task<Void, Never>?
+    /// The server is making a listening link.
+    private(set) var makingLink = false
 
     @ObservationIgnored private let recorder: any AudioRecorder
     @ObservationIgnored private let pipeline: SpeechTranslationPipeline
     @ObservationIgnored private let translator: any Translator
     @ObservationIgnored private let spoken: SpokenClip
+    @ObservationIgnored private let makeLink: (_ jobID: String) async throws -> ListeningLink
     @ObservationIgnored private let models: any ModelInstaller
     @ObservationIgnored private let routeSetting: RouteSetting
     @ObservationIgnored private let speed: any DeviceSpeed
@@ -116,11 +119,13 @@ final class TranslateViewModel {
         thresholds: FallbackThresholds = FallbackThresholds(),
         requestMicrophone: @escaping () async -> Bool,
         spoken: SpokenClip = SpokenClip(),
+        makeLink: @escaping (_ jobID: String) async throws -> ListeningLink = { _ in throw CancellationError() },
         maxRecording: Duration = .seconds(30),
         now: @escaping () -> Duration = { clockOrigin.duration(to: .now) }
     ) {
         self.recorder = recorder
         self.spoken = spoken
+        self.makeLink = makeLink
         self.pipeline = pipeline
         self.translator = translator
         self.models = models
@@ -165,6 +170,37 @@ final class TranslateViewModel {
             } catch {
                 self.error = String(localized: "Your voice couldn't be shared just now.")
             }
+        }
+    }
+
+    /// Makes a listening link of the translation spoken in the user's voice, or takes the one made before, then hands
+    /// `present` the message that goes with it, in the listener's language, and the page's address.
+    func shareLinkTapped(present: @escaping @MainActor (String, URL) -> Void) {
+        guard let voice = ownVoice, let jobID = spoken.jobID, !makingLink else { return }
+        error = nil
+        makingLink = true
+        sharing?.cancel()
+        sharing = Task {
+            defer { makingLink = false }
+            do {
+                let made = spoken.link.flatMap { $0.expiresAt > .now ? $0 : nil }
+                let link = if let made { made } else { try await makeLink(jobID) }
+                // A new recording may have begun meanwhile, and this is no longer what is on the screen.
+                guard !Task.isCancelled, spoken.jobID == jobID, let token = link.token else { return }
+                spoken.link = link
+                present(listeningMessage(in: voice.language), listeningPage(token: token, in: voice.language))
+            } catch is CancellationError {
+            } catch {
+                self.error = Self.linkRefusal((error as? BackendError)?.code)
+            }
+        }
+    }
+
+    private static func linkRefusal(_ code: String?) -> String {
+        switch code {
+        case "speech_not_found": String(localized: "This is too old for a link now. Say it again, or send the audio file.")
+        case "link_limit_reached": String(localized: "You've made as many links as one day allows. Send the audio file instead, or try again tomorrow.")
+        default: String(localized: "The link couldn't be made just now. Try again, or send the audio file.")
         }
     }
 

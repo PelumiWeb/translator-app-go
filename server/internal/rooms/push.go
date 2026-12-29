@@ -73,7 +73,7 @@ func (d *Deliverer) NotifyReport(ctx context.Context, reportID string) error {
 	if err != nil {
 		return err
 	}
-	what := map[string]string{KindVoice: "A voice note", KindText: "A message"}[kind]
+	what := map[string]string{KindVoice: "A voice note", KindText: "A message", KindLink: "A listening link"}[kind]
 	if what == "" {
 		what = "Someone"
 	}

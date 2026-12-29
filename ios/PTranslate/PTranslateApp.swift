@@ -30,7 +30,8 @@ struct PTranslateApp: App {
                 onDeviceAvailable: container.onDeviceTranscription,
                 thresholds: container.thresholds,
                 requestMicrophone: requestMicrophone,
-                spoken: container.spokenClip
+                spoken: container.spokenClip,
+                makeLink: { [links = container.links] in try await links.create(jobID: $0) }
             )
         )
         _voiceSetup = State(

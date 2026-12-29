@@ -1,6 +1,7 @@
 # ADR 0034: Paid from the start: a subscription with a free trial, checked by our server
 
-Status: accepted, 2026-11-23
+Status: accepted, 2026-11-23. What a subscriber may send is now ADR 0041,
+and a second plan, for two, is ADR 0043.
 
 ## Context
 

@@ -11,6 +11,7 @@ import (
 
 	"github.com/PelumiWeb/translator-app-go/server/internal/accounts"
 	"github.com/PelumiWeb/translator-app-go/server/internal/api"
+	"github.com/PelumiWeb/translator-app-go/server/internal/links"
 	"github.com/PelumiWeb/translator-app-go/server/internal/queue"
 	"github.com/PelumiWeb/translator-app-go/server/internal/rooms"
 	"github.com/PelumiWeb/translator-app-go/server/internal/storage"
@@ -84,6 +85,7 @@ func TestDeletingAnAccountAsksFirst(t *testing.T) {
 		api: &api.API{
 			Logger:   slog.New(slog.NewTextHandler(io.Discard, nil)),
 			Accounts: accountStore, Rooms: roomStore, Voices: files(), Messages: files(),
+			Links: links.NewStore(db), LinkAudio: files(),
 		},
 	}
 	_, user, _, err := accountStore.SignIn(ctx, accounts.ProviderApple, "sub-1", "", "Rosa")

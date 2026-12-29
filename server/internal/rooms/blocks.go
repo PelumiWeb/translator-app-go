@@ -49,6 +49,14 @@ func block(ctx context.Context, tx pgx.Tx, blockerID, blockedID string) error {
 	if err != nil {
 		return err
 	}
+	// Whoever pays, two people who have blocked each other share no Duo plan
+	// (ADR 0043).
+	if _, err := tx.Exec(ctx, `
+		UPDATE duo_seats SET left_at = now()
+		WHERE left_at IS NULL AND ((payer_id = $1 AND member_id = $2) OR (payer_id = $2 AND member_id = $1))`, blockerID, blockedID,
+	); err != nil {
+		return err
+	}
 	return notifyBlocker(ctx, tx, blockerID, blockedID)
 }
 

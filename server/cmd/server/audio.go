@@ -12,8 +12,8 @@ import (
 	"github.com/PelumiWeb/translator-app-go/server/internal/storage"
 )
 
-// keptAudio is the audio that has to outlive the machine: voices, messages
-// and the copies in reports, in R2 when it is set up and otherwise on this
+// keptAudio is the audio that has to outlive the machine: voices, messages,
+// the copies in reports and what listening links play, in R2 when it is set up and otherwise on this
 // machine's disk. The audio of jobs is not among it: it is gone within the
 // hour, and always on disk.
 type keptAudio struct {
@@ -41,6 +41,7 @@ func openKeptAudio(cfg config.Config) (keptAudio, error) {
 	kept := keptAudio{inR2: set == 4}
 	for _, f := range []struct{ name, dir string }{
 		{"voices", cfg.VoicesDir}, {"messages", cfg.MessagesDir}, {"reports", cfg.ReportsDir},
+		{"links", cfg.LinksDir},
 	} {
 		local, err := storage.NewLocal(f.dir)
 		if err != nil {
@@ -60,6 +61,7 @@ func openKeptAudio(cfg config.Config) (keptAudio, error) {
 func (k keptAudio) voices() api.AudioStore   { return k.store(0) }
 func (k keptAudio) messages() api.AudioStore { return k.store(1) }
 func (k keptAudio) reports() api.AudioStore  { return k.store(2) }
+func (k keptAudio) links() api.AudioStore    { return k.store(3) }
 
 func (k keptAudio) store(i int) api.AudioStore {
 	if k.inR2 {

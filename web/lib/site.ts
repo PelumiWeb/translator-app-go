@@ -18,7 +18,7 @@ export const PROMISE_LINE = "Talk to anyone. You speak your language. They hear 
 // price is the United States'; Apple sets it elsewhere.
 export const ON_THE_APP_STORE: boolean = false;
 export const HERO_NOTE = ON_THE_APP_STORE
-  ? "Hearing is free. To send, 7 days free, then $4.99 a month."
+  ? "Hearing is free. To send, 7 days free, then from $4.99 a month."
   : "Free while we test. On iPhone, by invitation.";
 
 // The site's address, the domain bought on 2026-12-27. Link previews need it:
@@ -251,12 +251,12 @@ export const FAQ: Question[] = [
   {
     question: "Does it cost anything?",
     answer: ON_THE_APP_STORE
-      ? "Reading and hearing what you’re sent is always free. To send, you try it free for 7 days, then it’s $4.99 a month in the United States; the app shows the price in your currency before you agree. The free week includes 10 minutes in your voice and 50 messages. Cancel in your Apple account’s settings at least 24 hours before it ends, and you pay nothing."
+      ? "Reading and hearing what you’re sent is always free. To send, you try it free for 7 days, then choose a plan: Solo, for one person, is $4.99 a month in the United States, with 60 minutes in your voice and 500 messages. Duo, for two people who share it, is $8.99, with 120 minutes and 1,000 messages between them. The app shows the price in your currency before you agree. The free week includes 10 minutes and 50 messages. Cancel in your Apple account’s settings at least 24 hours before it ends, and you pay nothing."
       : "No. It’s free while we test.",
   },
   {
     question: "Why does the other person need it too?",
-    answer: `${APP_NAME} turns your note into their language on its way to them, so they need ${APP_NAME} to hear it. You need it to hear their reply in yours. Join with the person you want to talk to.`,
+    answer: `${APP_NAME} turns your note into their language on its way to them, so they need ${APP_NAME} to hear it. You need it to hear their reply in yours. Join with the person you want to talk to. To let someone hear you before they join, say something in Face to face and send it as a listening link: it plays in their browser, in your voice, for 7 days.`,
   },
   {
     question: "Why does a note take a few seconds?",
@@ -280,7 +280,9 @@ export const FAQ: Question[] = [
   },
   {
     question: "I reached the limit",
-    answer: `Each person can send 10 minutes of voice notes and 100 text messages in any 24 hours. On iPhone, Profile shows how much you’ve sent. Past that, your note waits on its card, and you can send it later. During testing, translation also runs on a small monthly allowance shared by every tester. If it runs out, translation stops for everyone until the next month. It’s a test, and we’re watching it.`,
+    answer: ON_THE_APP_STORE
+      ? "Each month, Solo includes 60 minutes in your voice, for voice notes and the interpreter together, and 500 messages. Duo includes 120 minutes and 1,000 messages, shared by two people. On both, each person can send up to 5 minutes and 50 messages in any 24 hours. Profile shows how much you’ve used, and when the month starts again. Past a limit, your note waits on its card, and you can send it later. Reading and hearing what you’re sent never stops."
+      : `Each person can send 10 minutes of voice notes and 100 text messages in any 24 hours. On iPhone, Profile shows how much you’ve sent. Past that, your note waits on its card, and you can send it later. During testing, translation also runs on a small monthly allowance shared by every tester. If it runs out, translation stops for everyone until the next month. It’s a test, and we’re watching it.`,
   },
   {
     question: "How do I leave?",

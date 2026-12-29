@@ -81,8 +81,16 @@ export default function Privacy() {
         can stay in the server&rsquo;s records, not linked to your account.
       </p>
       <p>
-        During the free week, we keep how long each piece of the interpreter&rsquo;s speech in your voice was, and
-        when, to count the minutes the free week includes. Not its words.
+        During the free week, and while you subscribe, we keep how long each piece of the interpreter&rsquo;s speech in
+        your voice was, and when, to count the minutes that are included. Not its words.
+      </p>
+
+      <h2>Listening links</h2>
+      <p>
+        When you send something you said with the interpreter as a link, we keep its words and the speech in your voice
+        for 7 days, or until you stop it, in Profile under Listening links. Anyone who has the link can hear it, read
+        it, and see your name and ID, without an account. We don&rsquo;t keep who opens it. Someone who opens it can
+        report it: we then keep a copy until we have looked into the report.
       </p>
 
       <h2>Notifications</h2>
@@ -99,6 +107,10 @@ export default function Privacy() {
         renews, and Apple&rsquo;s ID for the purchase, so we know you may send. We never see your card or bank details:
         Apple keeps those. The record of a subscription stays while Apple keeps it going, even if you delete your
         account, so that whoever restores it next can use it.
+      </p>
+      <p>
+        If you share a Duo plan, we keep who shares it, and from when until when. The other person sees your name, your
+        ID and how much of the month the two of you have used, never what you said.
       </p>
 
       <h2>The waitlist</h2>
@@ -167,7 +179,9 @@ export default function Privacy() {
         <li>A reported message: with its report, until we have looked into it.</li>
         <li>A subscription&rsquo;s record: as the record of what was paid, after it ends too.</li>
         <li>Recordings and copies of your voice sent for the interpreter: until the work is done. Its speech: an hour.</li>
-        <li>How long the interpreter&rsquo;s speech was, in the free week: until you delete your account.</li>
+        <li>A listening link, with its words and speech: 7 days, or until you stop it, or delete your voice or your account.</li>
+        <li>Who shared a Duo plan, and when: until the person who pays for it deletes their account.</li>
+        <li>How long the interpreter&rsquo;s speech was, in the free week or a subscription: until you delete your account.</li>
         <li>The waitlist: until {APP_NAME} is out and we&rsquo;ve told you, or until you ask.</li>
         <li>Deleted data can stay in the database&rsquo;s automatic backups for up to 35 days, until they are replaced.</li>
       </ul>

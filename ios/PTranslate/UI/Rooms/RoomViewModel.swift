@@ -553,6 +553,7 @@ final class RoomViewModel {
         case "you_blocked": String(localized: "You've blocked this person. Unblock them to send a message.")
         case "subscription_required": String(localized: "Start your free week, or subscribe, to send. Your note is kept here to send then.")
         // The cap counts voice notes and messages apart: the other kind may still go.
+        case "monthly_limit_reached": String(localized: "You've sent as much as this month includes. You can send more when your subscription renews.")
         case "trial_limit_reached": String(localized: "You've sent as much as the free week allows. Your subscription starts when the week ends.")
         default: nil
         }

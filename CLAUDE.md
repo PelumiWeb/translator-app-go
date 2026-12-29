@@ -10,7 +10,8 @@ sharing a language. Each person
 signs up with their name and their voice; what they say reaches the other side
 in the listener's language and the speaker's voice, in voice notes and text
 messages. On the App Store it is paid: a free trial with a cap, then a
-subscription, and no free use (2026-11-21). Calls are dropped for now.
+subscription, Solo for one person or Duo for two who share it (ADR 0043),
+and no free use (2026-11-21). Calls are dropped for now.
 `docs/plan.md` has the order (milestones 13 onwards) and
 `docs/architecture.md` section 9 the direction.
 
@@ -127,13 +128,15 @@ internal/queue       job store (Postgres), worker pool, event listener and bus
 internal/provider    Provider, Synthesizer and Translator interfaces, fakes, Whisper on Groq (groq/), Fish Audio (fish/), Google Cloud Translation (google/), Azure AI Translator (azure/)
 internal/accounts    users, identities, sessions, handles, kept voices
 internal/auth        Apple and Google identity token checks
+internal/allowance   what a trial or a month's subscription includes, and counting what is used of it (ADR 0041)
+internal/links       listening links: something said, for anyone with the link to hear (ADR 0042)
 internal/rooms       rooms, messages, renditions; blocks and reports; the deliverer, its push notifications, and the change hub
 internal/push        sending notifications through APNs and FCM
 internal/models      manifest and model file serving
 internal/storage     audio blob storage: this machine's disk, or Cloudflare R2
 internal/waitlist    the website's waitlist for TestFlight invitations
 internal/budget      what each paid engine is sent in a month, and the budget it stops at
-internal/billing     subscriptions: Apple's signed records checked, what each person may send, the App Store Server API
+internal/billing     subscriptions: Apple's signed records checked, what each person may send, the Duo plan's second seat (ADR 0043), the App Store Server API
 migrations/          plain SQL, embedded in the binary
 ```
 
@@ -240,8 +243,9 @@ migrations/          plain SQL, embedded in the binary
 - Its one form, the waitlist, posts to `/v1/waitlist` on the name that served
   the page (ADR 0030); Vercel passes it on to the server (`web/vercel.json`,
   ADR 0031). No CORS, no server address in the page.
-- The invitation pages (`/i/<language>/<ID>`, ADR 0038) are the one part in
-  the 21 languages of the iPhone app, their words in `web/lib/invite.ts`;
+- The invitation pages (`/i/<language>/<ID>`, ADR 0038) and the listening
+  pages (`/n/<language>/<token>`, ADR 0042) are the parts in the 21 languages
+  of the iPhone app, their words in `web/lib/invite.ts` and `listen.ts`;
   where they repeat the app's words, change both. The site's address is
   `SITE_URL` there and the `SITE_HOST` build setting on the iPhone, which
   Universal Links depend on; change them together.

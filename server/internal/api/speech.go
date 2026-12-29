@@ -7,6 +7,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/PelumiWeb/translator-app-go/server/internal/accounts"
+	"github.com/PelumiWeb/translator-app-go/server/internal/allowance"
 	"github.com/PelumiWeb/translator-app-go/server/internal/queue"
 )
 
@@ -31,7 +32,7 @@ type createSpeechResponse struct {
 //
 // The job works on its own copy of the voice and deletes it when it ends.
 func (a *API) handleCreateSpeech(w http.ResponseWriter, r *http.Request, user accounts.User, _ string) {
-	trial, ok := a.mayUse(w, r, user)
+	allowed, ok := a.mayUse(w, r, user)
 	if !ok {
 		return
 	}
@@ -78,24 +79,26 @@ func (a *API) handleCreateSpeech(w http.ResponseWriter, r *http.Request, user ac
 		return
 	}
 
-	key, voiceText, ok := a.speechVoice(w, r, user)
+	key, voiceText, own, ok := a.speechVoice(w, r, user)
 	if !ok {
 		return
 	}
 
 	req := queue.Synthesis{TargetLang: lang, Text: text, VoiceKey: key, VoiceText: voiceText}
-	// In the free trial, the interpreter's speech in the user's voice counts
-	// against its minutes, with their voice notes (ADR 0034, addendum). Only
-	// then is it recorded whose it was: nothing else needs to know.
-	if trial != nil && trial.VoiceMS > 0 {
-		req.UserID = user.ID
-		req.Allowance = &queue.Allowance{Since: trial.Since, MS: trial.VoiceMS}
+	if own {
+		req.ShareableBy = user.ID
+	}
+	// The interpreter's speech in the user's voice counts against what they
+	// may send, with their voice notes (ADR 0041). Only then is it recorded
+	// whose it was: nothing else needs to know.
+	if allowed != nil {
+		req.UserID, req.Allowance = user.ID, allowed
 	}
 	id, created, err := a.Jobs.EnqueueSynthesis(r.Context(), req, idempotencyKey)
-	if errors.Is(err, queue.ErrAllowanceUsed) {
+	if code, message := speechRefusal(err); code != "" {
 		a.deleteAudio(r.Context(), key)
-		// 429, as for a note past the cap. The phone speaks in its own voice instead.
-		writeError(w, http.StatusTooManyRequests, "trial_limit_reached", "you have used the free trial's minutes in your voice")
+		// 429, as for a note past the limit. The phone speaks in its own voice instead.
+		writeError(w, http.StatusTooManyRequests, code, message)
 		return
 	}
 	if err != nil {
@@ -124,6 +127,20 @@ func (a *API) handleCreateSpeech(w http.ResponseWriter, r *http.Request, user ac
 		EventsURL: "/v1/jobs/" + id + "/events",
 		AudioURL:  "/v1/jobs/" + id + "/audio",
 	})
+}
+
+// speechRefusal says which limit stopped a request to speak; "" when err is
+// not about a limit.
+func speechRefusal(err error) (code, message string) {
+	switch {
+	case errors.Is(err, allowance.ErrTrial):
+		return "trial_limit_reached", "you have used the free trial's minutes in your voice"
+	case errors.Is(err, allowance.ErrMonth):
+		return "monthly_limit_reached", "you have used this month's minutes in your voice"
+	case errors.Is(err, allowance.ErrDay):
+		return "voice_limit_reached", "you have used the minutes in your voice that one day allows"
+	}
+	return "", ""
 }
 
 // handleJobAudio sends the audio a synthesis job produced.

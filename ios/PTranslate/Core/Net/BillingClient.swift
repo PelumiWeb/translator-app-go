@@ -17,26 +17,58 @@ struct Standing: Decodable, Equatable, Sendable {
         }
     }
 
-    /// How much of their limits the user has used. A limit of 0 means there is none of that kind.
+    enum Plan: String, Decodable, Sendable {
+        case solo
+        /// For two people, who share what it includes (ADR 0043).
+        case duo
+    }
+
+    /// How much of their limits the user has used: over the free trial, the month, or the last 24 hours.
     struct Usage: Decodable, Equatable, Sendable {
         enum Period: String, Decodable, Sendable {
             /// Counted from the free trial's start; Face to face's speech in the user's voice counts with voice notes.
             case trial
-            /// The last 24 hours, voice notes alone.
+            /// Counted from the subscription's last renewal, Face to face with it (ADR 0041).
+            case month
+            /// The last 24 hours, voice notes alone, on a server that needs no subscription.
             case day
         }
 
+        /// What was sent, beside what may be. A limit of 0 means there is none of that kind.
+        struct Amount: Decodable, Equatable, Sendable {
+            let voiceMS: Int
+            let voiceMSLimit: Int
+            let texts: Int
+            let textsLimit: Int
+
+            enum CodingKeys: String, CodingKey {
+                case texts
+                case voiceMS = "voice_ms"
+                case voiceMSLimit = "voice_ms_limit"
+                case textsLimit = "texts_limit"
+            }
+        }
+
         let period: Period
-        let voiceMS: Int
-        let voiceMSLimit: Int
-        let texts: Int
-        let textsLimit: Int
+        let amount: Amount
+        /// A subscriber's last 24 hours, which have a limit of their own within the month.
+        let day: Amount?
+
+        init(period: Period, amount: Amount, day: Amount? = nil) {
+            self.period = period
+            self.amount = amount
+            self.day = day
+        }
+
+        init(from decoder: any Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            period = try container.decode(Period.self, forKey: .period)
+            amount = try Amount(from: decoder) // beside the period, not inside it
+            day = try container.decodeIfPresent(Amount.self, forKey: .day)
+        }
 
         enum CodingKeys: String, CodingKey {
-            case period, texts
-            case voiceMS = "voice_ms"
-            case voiceMSLimit = "voice_ms_limit"
-            case textsLimit = "texts_limit"
+            case period, day
         }
     }
 
@@ -48,13 +80,19 @@ struct Standing: Decodable, Equatable, Sendable {
     let renews: Bool
     /// Nil when the user may not send at all, when there are no limits, and from a server that does not say.
     let usage: Usage?
+    /// Nil when the user may not send, and from a server that does not say.
+    let plan: Plan?
+    /// Someone else pays for the plan: when it renews is then left out.
+    let guest: Bool
 
-    init(required: Bool, state: State, until: Date? = nil, renews: Bool = false, usage: Usage? = nil) {
+    init(required: Bool, state: State, until: Date? = nil, renews: Bool = false, usage: Usage? = nil, plan: Plan? = nil, guest: Bool = false) {
         self.required = required
         self.state = state
         self.until = until
         self.renews = renews
         self.usage = usage
+        self.plan = plan
+        self.guest = guest
     }
 
     init(from decoder: any Decoder) throws {
@@ -65,14 +103,19 @@ struct Standing: Decodable, Equatable, Sendable {
         renews = try container.decodeIfPresent(Bool.self, forKey: .renews) ?? false
         // A period from a newer server leaves the usage out rather than failing the whole answer.
         usage = try? container.decodeIfPresent(Usage.self, forKey: .usage)
+        plan = try? container.decodeIfPresent(Plan.self, forKey: .plan)
+        guest = try container.decodeIfPresent(Bool.self, forKey: .guest) ?? false
     }
 
     enum CodingKeys: String, CodingKey {
-        case required, state, until, renews, usage
+        case required, state, until, renews, usage, plan, guest
     }
 
     /// Subscribed, in the trial, or in the grace period.
     var subscribed: Bool { state == .trial || state == .active || state == .grace }
+
+    /// When the month's amount starts again from nothing: at the renewal. Nil when there is none to come.
+    var startsAgain: Date? { state == .active && renews ? until : nil }
 
     /// Whether the user may send: always, while the server does not require a subscription.
     var canSend: Bool { !required || subscribed }
@@ -97,5 +140,29 @@ final class BillingClient: Sendable {
         var body = ["signed_transaction": signedTransaction]
         if let signedRenewalInfo { body["signed_renewal_info"] = signedRenewalInfo }
         return try await rest.send("POST", "/v1/me/subscription/apple", json: body)
+    }
+
+    // The Duo plan's second place. Each answers with where the user then stands.
+
+    func duo() async throws -> Duo {
+        try await rest.get("/v1/me/duo")
+    }
+
+    /// Throws with code "duo_required", "user_not_found", "cannot_invite_self", "seat_taken" or "seat_changed".
+    func inviteToDuo(handle: String) async throws -> Duo {
+        try await rest.send("POST", "/v1/me/duo/seat", json: ["handle": handle])
+    }
+
+    /// Throws with code "invitation_not_found", "own_duo", "in_another_duo" or "seat_changed".
+    func acceptDuo(invitationID: String) async throws -> Duo {
+        try rest.decode(try await rest.send(await rest.request("/v1/me/duo/invitations/\(invitationID)/accept", method: "POST")))
+    }
+
+    func declineDuo(invitationID: String) async throws -> Duo {
+        try rest.decode(try await rest.send(await rest.request("/v1/me/duo/invitations/\(invitationID)", method: "DELETE")))
+    }
+
+    func leaveDuo() async throws -> Duo {
+        try rest.decode(try await rest.send(await rest.request("/v1/me/duo/seat", method: "DELETE")))
     }
 }

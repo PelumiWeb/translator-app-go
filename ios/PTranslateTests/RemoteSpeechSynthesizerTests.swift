@@ -52,7 +52,10 @@ struct RemoteSpeechSynthesizerTests {
         RemoteSpeechSynthesizer(
             backend: BackendClient(baseURL: server.baseURL, session: server.session),
             hasVoice: { hasVoice },
-            keep: { [kept] audio, language in kept.add(audio, language) },
+            keep: { [kept] audio, language, jobID in
+                #expect(jobID == "job-1")
+                kept.add(audio, language)
+            },
             play: { [speaker] in speaker.play($0) },
             stopPlaying: { [speaker] in speaker.stop() },
             maxAttempts: 3,
@@ -166,13 +169,13 @@ struct RemoteSpeechSynthesizerTests {
         #expect(server.requestCount == 1)
     }
 
-    @Test func minutesUsedUpAreSaidApartAndNotAskedAgain() async {
-        server.enqueue(.json(
-            status: 429,
-            body: #"{"error":{"code":"trial_limit_reached","message":"you have used the free trial's minutes in your voice"}}"#
-        ))
+    @Test(arguments: [
+        ("trial_limit_reached", VoiceAllowance.trial), ("monthly_limit_reached", .month), ("voice_limit_reached", .day),
+    ])
+    func minutesUsedUpAreSaidApartAndNotAskedAgain(code: String, allowance: VoiceAllowance) async {
+        server.enqueue(.json(status: 429, body: #"{"error":{"code":"\#(code)","message":"used up"}}"#))
 
-        await #expect(throws: SpeechError(message: "you have used the free trial's minutes in your voice", allowanceUsed: true)) {
+        await #expect(throws: SpeechError(message: "used up", allowanceUsed: allowance)) {
             try await speak(with: synthesizer)
         }
         #expect(server.requestCount == 1)

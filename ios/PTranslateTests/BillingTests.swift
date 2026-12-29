@@ -1,6 +1,5 @@
 import Foundation
 import StoreKit
-import StoreKitTest
 import Testing
 @testable import PTranslate
 
@@ -24,31 +23,54 @@ struct BillingTests {
 
         #expect(standing.required && standing.state == .trial && standing.renews)
         #expect(standing.until == Date(timeIntervalSince1970: 1_796_029_200))
-        #expect(standing.usage == Standing.Usage(period: .trial, voiceMS: 200_000, voiceMSLimit: 600_000, texts: 12, textsLimit: 50))
+        #expect(standing.usage == Standing.Usage(period: .trial, amount: .init(voiceMS: 200_000, voiceMSLimit: 600_000, texts: 12, textsLimit: 50)))
         #expect(standing.subscribed && standing.canSend)
         #expect(server.requests.first?.path == "/v1/me/subscription")
     }
 
     @Test func usageOfAKindFromANewerServerIsLeftOutRatherThanFailingTheAnswer() async throws {
         server.enqueue(.json(status: 200, body: """
-            {"required":true,"state":"active","usage":{"period":"month","voice_ms":1,"voice_ms_limit":2,"texts":0,"texts_limit":0}}
+            {"required":true,"state":"active","usage":{"period":"year","voice_ms":1,"voice_ms_limit":2,"texts":0,"texts_limit":0}}
             """))
         let standing = try await client.standing()
         #expect(standing.state == .active && standing.usage == nil)
     }
 
+    @Test func aSubscribersMonthAndDayAreRead() async throws {
+        server.enqueue(.json(status: 200, body: """
+            {"required":true,"state":"active","until":"2026-11-30T09:00:00Z","renews":true,
+             "usage":{"period":"month","voice_ms":1200000,"voice_ms_limit":3600000,"texts":80,"texts_limit":500,
+                      "day":{"voice_ms":60000,"voice_ms_limit":300000,"texts":4,"texts_limit":50}}}
+            """))
+
+        let standing = try await client.standing()
+
+        #expect(standing.usage == Standing.Usage(
+            period: .month,
+            amount: .init(voiceMS: 1_200_000, voiceMSLimit: 3_600_000, texts: 80, textsLimit: 500),
+            day: .init(voiceMS: 60_000, voiceMSLimit: 300_000, texts: 4, textsLimit: 50)
+        ))
+        #expect(standing.startsAgain == Date(timeIntervalSince1970: 1_796_029_200))
+    }
+
+    @Test func theMonthStartsAgainOnlyAtARenewal() {
+        let until = Date(timeIntervalSince1970: 1_796_029_200)
+        #expect(Standing(required: true, state: .active, until: until, renews: false).startsAgain == nil)
+        #expect(Standing(required: true, state: .grace, until: until, renews: true).startsAgain == nil)
+    }
+
     @Test func whatIsUsedInWords() {
         let locale = Locale(identifier: "en_US")
-        let trial = usageLines(Standing.Usage(period: .trial, voiceMS: 200_500, voiceMSLimit: 600_000, texts: 12, textsLimit: 50), locale: locale)
+        let trial = usageLines(.init(voiceMS: 200_500, voiceMSLimit: 600_000, texts: 12, textsLimit: 50), faceToFace: true, locale: locale)
         #expect(trial == [
             UsageLine(title: "Voice notes and Face to face", value: "3 min, 20 sec of 10 min", spoken: "3 minutes, 20 seconds of 10 minutes", fraction: 200_500.0 / 600_000),
             UsageLine(title: "Messages", value: "12 of 50", spoken: "12 of 50", fraction: 12.0 / 50),
         ])
         // Over the day, voice notes alone; nothing used yet; and a limit that is not there is not shown.
-        let day = usageLines(Standing.Usage(period: .day, voiceMS: 0, voiceMSLimit: 600_000, texts: 3, textsLimit: 0), locale: locale)
+        let day = usageLines(.init(voiceMS: 0, voiceMSLimit: 600_000, texts: 3, textsLimit: 0), faceToFace: false, locale: locale)
         #expect(day == [UsageLine(title: "Voice notes", value: "0 min of 10 min", spoken: "0 minutes of 10 minutes", fraction: 0)])
         // The last piece of speech can go a little past: the words stop at the limit.
-        let past = usageLines(Standing.Usage(period: .trial, voiceMS: 610_000, voiceMSLimit: 600_000, texts: 0, textsLimit: 0), locale: locale)
+        let past = usageLines(.init(voiceMS: 610_000, voiceMSLimit: 600_000, texts: 0, textsLimit: 0), faceToFace: true, locale: locale)
         #expect(past.first?.value == "10 min of 10 min")
     }
 
@@ -108,10 +130,12 @@ struct BillingTests {
         #expect(planLine(Standing(required: true, state: .active, until: until, renews: false), locale: locale) == "Subscribed · ends 30 Nov")
         #expect(planLine(Standing(required: true, state: .grace), locale: locale) == "Payment failed · Apple is retrying")
         #expect(planLine(Standing(required: true, state: .expired), locale: locale) == "Ended")
+        #expect(planLine(Standing(required: true, state: .active, plan: .duo, guest: true), locale: locale) == "Shared with you")
     }
 
     @Test func aRefusalForWantOfASubscriptionSaysSo() {
         #expect(RoomViewModel.refusal("subscription_required") == "Start your free week, or subscribe, to send. Your note is kept here to send then.")
+        #expect(RoomViewModel.refusal("monthly_limit_reached") == "You've sent as much as this month includes. You can send more when your subscription renews.")
         #expect(RoomViewModel.refusal("trial_limit_reached") == "You've sent as much as the free week allows. Your subscription starts when the week ends.")
     }
 
@@ -134,24 +158,52 @@ struct BillingTests {
         #expect(Subscriptions.Outcome.problem(.unchecked).message == Subscriptions.Problem.unchecked.words)
     }
 
-    /// The StoreKit configuration file sells what App Store Connect sells: one monthly plan, its first week free.
-    @Test @MainActor func thePlanIsAMonthWithAFreeWeek() async throws {
+    /// The StoreKit configuration file sells what App Store Connect sells: two monthly plans in one group, Duo above Solo,
+    /// each with its first week free. Read
+    /// as a file, not sold through an SKTestSession: on the iOS 26.4 simulator the session fails to save its
+    /// configuration, and StoreKit then answers from App Store Connect instead.
+    @Test @MainActor func thePlansAreAMonthWithAFreeWeek() throws {
         let file = try #require(Bundle(for: TestBundleMarker.self).url(forResource: "Shinar", withExtension: "storekit"))
-        let session = try SKTestSession(contentsOf: file)
-        session.disableDialogs = true
-        defer { session.resetToDefaultState() }
+        let configuration = try JSONDecoder().decode(StoreKitConfiguration.self, from: Data(contentsOf: file))
 
-        let products = try await Product.products(for: [Subscriptions.productID])
+        // One group, so that a person has one of them at a time; level 1 is the higher.
+        #expect(configuration.subscriptionGroups.count == 1)
+        let plans = configuration.subscriptionGroups.flatMap(\.subscriptions)
+        #expect(plans.map(\.productID) == [Subscriptions.soloID, Subscriptions.duoID])
+        #expect(plans.map(\.displayPrice) == ["4.99", "8.99"])
+        #expect(plans.map(\.groupNumber) == [2, 1])
+        // The second place is the server's to give: Family Sharing would give Apple's family the plan as well.
+        #expect(plans.allSatisfy { !$0.familyShareable })
+        for plan in plans {
+            #expect(plan.recurringSubscriptionPeriod == "P1M")
+            let offer = try #require(plan.introductoryOffer)
+            #expect(offer.paymentMode == "free")
+            #expect(offer.subscriptionPeriod == "P1W" && offer.numberOfPeriods == 1)
+        }
+    }
+}
 
-        let plan = try #require(products.first)
-        let subscription = try #require(plan.subscription)
-        #expect(plan.displayPrice.contains("4.99"))
-        #expect(subscription.subscriptionPeriod == .monthly)
-        let offer = try #require(subscription.introductoryOffer)
-        #expect(offer.paymentMode == .freeTrial)
-        // StoreKit may write the week as 7 days.
-        let week = (offer.period.unit == .week && offer.period.value == 1) || (offer.period.unit == .day && offer.period.value == 7)
-        #expect(week, "the free trial is \(offer.period)")
+/// The parts of Xcode's StoreKit configuration file that say what is sold.
+private struct StoreKitConfiguration: Decodable {
+    let subscriptionGroups: [Group]
+
+    struct Group: Decodable {
+        let subscriptions: [Plan]
+    }
+
+    struct Plan: Decodable {
+        let productID: String
+        let displayPrice: String
+        let groupNumber: Int
+        let familyShareable: Bool
+        let recurringSubscriptionPeriod: String
+        let introductoryOffer: Offer?
+    }
+
+    struct Offer: Decodable {
+        let paymentMode: String
+        let subscriptionPeriod: String
+        let numberOfPeriods: Int
     }
 }
 

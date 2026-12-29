@@ -1,7 +1,7 @@
 import StoreKit
 import SwiftUI
 
-/// The paywall: Apple's own subscription view for the one plan, which shows the price, the free week and how it
+/// The paywall: Apple's own subscription view for the two plans, which shows each one's price, the free week and how it
 /// renews in the person's currency, with Restore and the terms, as App Review asks (Guideline 3.1.2). Shinar's words
 /// go above it. Not designed yet: built from Glaze's type and colours.
 struct PaywallSheet: View {
@@ -10,7 +10,7 @@ struct PaywallSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        SubscriptionStoreView(productIDs: [Subscriptions.productID]) {
+        SubscriptionStoreView(productIDs: [Subscriptions.soloID, Subscriptions.duoID]) {
             PaywallHeader(problem: subscriptions.problem)
         }
         .subscriptionStoreControlStyle(.buttons)
@@ -50,6 +50,10 @@ private struct PaywallHeader: View {
                 Text("Send voice notes and messages to anyone. They hear them in their language, in your voice.")
                 // The cap is the server's (TRIAL_VOICE_MINUTES and TRIAL_TEXT_MESSAGES); change the two together.
                 Text("Your free week includes 10 minutes in your voice, for voice notes and Face to face, and 50 messages.")
+                // What a month includes is the server's too (SOLO_, DUO_ and PLAN_DAILY_ settings, ADRs 0041 and 0043).
+                Text("After it, Solo includes 60 minutes and 500 messages a month, for one person.")
+                Text("Duo is for two people. They share the free week, then 120 minutes and 1,000 messages a month.")
+                Text("On both plans, each person can send up to 5 minutes and 50 messages a day.")
                 Text("Reading and hearing what you're sent is always free.")
             }
             .textRole(.body).foregroundStyle(Palette.ink2)
@@ -146,9 +150,19 @@ struct LockedInterpreter: View {
     }
 }
 
+extension Standing.Plan {
+    var words: String {
+        switch self {
+        case .solo: String(localized: "Solo · for one")
+        case .duo: String(localized: "Duo · for two")
+        }
+    }
+}
+
 /// The plan, as Profile shows it in one line.
 func planLine(_ standing: Standing, now: Date = .now, locale: Locale = .current) -> String {
     let day = { (date: Date) in date.formatted(Date.FormatStyle(locale: locale).day().month(.abbreviated)) }
+    if standing.guest { return String(localized: "Shared with you") }
     switch standing.state {
     case .none: return String(localized: "Not subscribed")
     case .trial: return standing.until.map { String(localized: "Free week · until \(day($0))") } ?? String(localized: "Free week")

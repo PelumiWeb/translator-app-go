@@ -14,6 +14,7 @@ type Config struct {
 	VoicesDir   string // users' kept voice samples, apart from job audio
 	MessagesDir string // the audio of room messages
 	ReportsDir  string // copies of reported recordings, until each report is closed
+	LinksDir    string // what listening links play (ADR 0042)
 	ModelsDir   string
 
 	// Cloudflare R2 (ADR 0040), for voices, messages and reports in place of
@@ -99,8 +100,8 @@ type Config struct {
 	AppleSignInKeyFile string
 	AppleSignInKeyID   string
 
-	// What one person may send in any 24 hours (ADR 0029): minutes of voice
-	// notes, and text messages.
+	// What one person may send in any 24 hours while no subscription is
+	// required (ADR 0029): minutes of voice notes, and text messages.
 	DailyVoiceMinutes int
 	DailyTexts        int
 
@@ -122,6 +123,14 @@ type Config struct {
 	RequireSubscription bool
 	TrialVoiceMinutes   int
 	TrialTexts          int
+	// What a month's subscription includes, and how much of it can go in any
+	// 24 hours (ADR 0041).
+	SoloVoiceMinutes    int
+	SoloTexts           int
+	DuoVoiceMinutes     int // for the plan's two people together (ADR 0043)
+	DuoTexts            int
+	PlanDayVoiceMinutes int
+	PlanDayTexts        int
 }
 
 // Load is called once from main. Nothing else in the server reads the
@@ -136,6 +145,7 @@ func Load() Config {
 		VoicesDir:   env("VOICES_DIR", "data/voices"),
 		MessagesDir: env("MESSAGES_DIR", "data/messages"),
 		ReportsDir:  env("REPORTS_DIR", "data/reports"),
+		LinksDir:    env("LINKS_DIR", "data/links"),
 		ModelsDir:   env("MODELS_DIR", "data/models"),
 
 		R2AccountID:       env("R2_ACCOUNT_ID", ""),
@@ -187,6 +197,12 @@ func Load() Config {
 		RequireSubscription: env("BILLING", "") == "on",
 		TrialVoiceMinutes:   envInt("TRIAL_VOICE_MINUTES", 10),
 		TrialTexts:          envInt("TRIAL_TEXT_MESSAGES", 50),
+		SoloVoiceMinutes:    envInt("SOLO_VOICE_MINUTES", 60),
+		SoloTexts:           envInt("SOLO_TEXT_MESSAGES", 500),
+		DuoVoiceMinutes:     envInt("DUO_VOICE_MINUTES", 120),
+		DuoTexts:            envInt("DUO_TEXT_MESSAGES", 1000),
+		PlanDayVoiceMinutes: envInt("PLAN_DAILY_VOICE_MINUTES", 5),
+		PlanDayTexts:        envInt("PLAN_DAILY_TEXT_MESSAGES", 50),
 	}
 }
 

@@ -110,6 +110,48 @@ func (s *Store) AddReport(ctx context.Context, r NewReport) (reportID string, er
 	return reportID, nil
 }
 
+// KindLink is reports.message_kind for a listening link (ADR 0042).
+const KindLink = "link"
+
+// LinkReport is a report about a listening link, from someone who opened it
+// and has no account.
+type LinkReport struct {
+	LinkID   string
+	SenderID string
+	Lang     string
+	Text     string
+	AudioKey string // the report's own copy of the audio
+	Reason   string
+}
+
+// AddLinkReport records a report about a listening link, and queues the
+// notice that tells the owner. While one about the same link is open, another
+// adds nothing, and created is false.
+func (s *Store) AddLinkReport(ctx context.Context, r LinkReport) (reportID string, created bool, err error) {
+	err = pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
+		err := tx.QueryRow(ctx, `
+			INSERT INTO reports (reported_id, reported, reason, link_id, message_kind, message_lang, transcript, audio_key)
+			SELECT u.id, trim(coalesce('@' || u.handle, '') || ' ' || u.display_name), $2, $3, $4, $5, $6, $7
+			FROM users u WHERE u.id = $1
+			ON CONFLICT (link_id) WHERE closed_at IS NULL DO NOTHING
+			RETURNING id`,
+			r.SenderID, r.Reason, r.LinkID, KindLink, r.Lang, r.Text, r.AudioKey,
+		).Scan(&reportID)
+		if errors.Is(err, pgx.ErrNoRows) {
+			return nil // reported before, or the account went meanwhile
+		}
+		if err != nil {
+			return err
+		}
+		created = true
+		return s.jobs.EnqueueReportNotice(ctx, tx, reportID)
+	})
+	if err != nil {
+		return "", false, fmt.Errorf("adding a report about a link: %w", err)
+	}
+	return reportID, created, nil
+}
+
 // OpenReports lists the reports not yet closed, the oldest first: the order
 // to answer them in.
 func (s *Store) OpenReports(ctx context.Context) ([]Report, error) {
@@ -130,7 +172,7 @@ func (s *Store) OpenReports(ctx context.Context) ([]Report, error) {
 		var m ReportedMessage
 		err := row.Scan(&r.ID, &r.ReporterID, &r.Reporter, &r.ReportedID, &r.Reported, &r.Reason, &r.Note,
 			&m.ID, &m.Kind, &m.Lang, &m.Transcript, &m.Translation, &m.AudioKey, &r.CreatedAt)
-		if m.ID != "" {
+		if m.Kind != "" { // a message, or a link, which has no message's ID
 			r.Message = &m
 		}
 		return r, err

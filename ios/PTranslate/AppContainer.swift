@@ -40,8 +40,13 @@ final class AppContainer {
     let account: Account
 
     let rooms: RoomsClient
+    /// Listening links: what was said face to face, for someone without the app (ADR 0042).
+    let links: LinksClient
     /// The subscription: where the user stands, and every purchase passed on to the server (ADR 0034).
     let subscriptions: Subscriptions
+
+    /// The Duo plan's second place: who shares it, and invitations to one (ADR 0043).
+    let duo: DuoPlan
 
     /// One stream of room changes for every screen that shows rooms.
     let roomFeed: RoomFeed
@@ -110,8 +115,12 @@ final class AppContainer {
         }
         let rooms = RoomsClient(rest: rest)
         self.rooms = rooms
-        let subscriptions = Subscriptions(client: BillingClient(rest: rest)) { [weak account] in account?.profile?.id }
+        links = LinksClient(rest: rest)
+        let billing = BillingClient(rest: rest)
+        let subscriptions = Subscriptions(client: billing) { [weak account] in account?.profile?.id }
         self.subscriptions = subscriptions
+        let duo = DuoPlan(client: billing) { await subscriptions.refresh() }
+        self.duo = duo
         subscriptions.listen()
         // Whoever signs in, what their Apple account holds goes to the server, and they hear where they stand.
         followSubscription = Task { [weak account] in
@@ -119,7 +128,13 @@ final class AppContainer {
             while let account, !Task.isCancelled {
                 if account.token != signedIn {
                     signedIn = account.token
-                    if signedIn == nil { subscriptions.signedOut() } else { await subscriptions.sync() }
+                    if signedIn == nil {
+                        subscriptions.signedOut()
+                        duo.signedOut()
+                    } else {
+                        await subscriptions.sync()
+                        await duo.refresh()
+                    }
                 }
                 await nextChange { _ = account.session }
             }
@@ -173,7 +188,7 @@ final class AppContainer {
             preferred: RemoteSpeechSynthesizer(
                 backend: backend,
                 hasVoice: { @MainActor in voice.state.duration != nil },
-                keep: { @MainActor audio, language in spokenClip.keep(audio, language: language) },
+                keep: { @MainActor audio, language, jobID in spokenClip.keep(audio, language: language, jobID: jobID) },
                 play: { @MainActor audio in try await player.play(audio) },
                 stopPlaying: { @MainActor in player.stop() }
             ),

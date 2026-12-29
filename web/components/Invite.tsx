@@ -1,8 +1,8 @@
 import { INVITE, INVITE_LANGUAGES, withName } from "@/lib/invite";
-import { APP_NAME, APP_STORE_URL } from "@/lib/site";
+import { APP_STORE_URL } from "@/lib/site";
 import { ButtonLink } from "./Glaze";
+import { InviteFooter } from "./InviteFooter";
 import { FollowBrowserLanguage, InvitedBy, LanguageLinks, LastStep, OpenInApp } from "./InviteParts";
-import { Lockup } from "./Lockup";
 import { SiteHeader } from "./SiteHeader";
 import s from "./Invite.module.css";
 
@@ -60,34 +60,14 @@ export function Invite({ lang, followBrowser = false }: { lang: string; followBr
         </section>
       </main>
 
-      <footer className={s.footer}>
-        <div className={`container ${s.footerInner}`}>
-          <nav aria-labelledby="read-in">
-            <p id="read-in" className={s.readIn}>
-              {words.readIn}
-            </p>
-            <LanguageLinks current={lang} languages={INVITE_LANGUAGES} />
-          </nav>
-          <div className={s.footerEnd}>
-            <a href="/" hrefLang="en" className={s.home} aria-label={APP_NAME}>
-              <Lockup size="small" />
-            </a>
-            <ul className={s.links}>
-              {[
-                { href: "/support", label: words.help },
-                { href: "/privacy", label: words.privacy },
-                { href: "/terms", label: words.terms },
-              ].map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} hrefLang="en" className={s.link}>
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </footer>
+      <InviteFooter words={words}>
+        <nav aria-labelledby="read-in">
+          <p id="read-in" className={s.readIn}>
+            {words.readIn}
+          </p>
+          <LanguageLinks current={lang} languages={INVITE_LANGUAGES} />
+        </nav>
+      </InviteFooter>
     </div>
   );
 }

@@ -1,0 +1,116 @@
+/* A listening link: one white card on the invitation's glaze slab, with who
+   said it, the play brick and the words, large. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 100%;
+}
+
+.card {
+  --focus: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 620px;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 28px;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+/* As tall as a short note, so little moves when it arrives. */
+.loading {
+  justify-content: center;
+  min-height: 240px;
+  color: var(--ink2);
+}
+
+.from {
+  font-size: 17px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.fromLabel,
+.handle {
+  color: var(--ink2);
+}
+
+.name {
+  font-weight: 700;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.play {
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+}
+
+.words {
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.until {
+  font-size: 15px;
+  color: var(--ink2);
+}
+
+.problem {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.button {
+  height: auto;
+  min-height: 56px;
+  padding-block: 14px;
+  white-space: normal;
+}
+
+.reply {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 100%;
+}
+
+.replyText {
+  max-width: 44ch;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--surface-strong);
+}
+
+.report {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--surface-strong);
+  font-size: 15px;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.reported {
+  max-width: 44ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--surface-strong);
+}

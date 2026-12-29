@@ -1,6 +1,7 @@
 # ADR 0029: Daily limits on what each person sends
 
-Status: accepted, 2026-11-19
+Status: accepted, 2026-11-19. Since ADR 0041 (2026-12-29) these limits hold only while
+`BILLING` is off; subscribers have a month's allowance with a daily limit of its own.
 
 ## Context
 

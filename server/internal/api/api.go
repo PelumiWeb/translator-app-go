@@ -29,6 +29,7 @@ type JobStore interface {
 	EnqueueOnce(ctx context.Context, sourceLang, audioKey, idempotencyKey string) (id string, created bool, err error)
 	EnqueueSynthesis(ctx context.Context, req queue.Synthesis, idempotencyKey string) (id string, created bool, err error)
 	ResultAudio(ctx context.Context, jobID string) (key string, err error)
+	ShareableSpeech(ctx context.Context, jobID, userID string) (queue.Speech, error)
 	Status(ctx context.Context, jobID string) (string, error)
 	Events(ctx context.Context, jobID string, afterSeq int) ([]queue.Event, error)
 }
@@ -79,6 +80,11 @@ type API struct {
 	// is closed (ADR 0035).
 	Reports AudioStore
 
+	// Links keeps listening links, and LinkAudio each one's copy of the
+	// speech, until it expires or is stopped (ADR 0042).
+	Links     LinkStore
+	LinkAudio AudioStore
+
 	// Wake nudges an idle worker after a job is enqueued.
 	Wake func()
 	// Stopping is closed when the server begins to shut down. Event streams
@@ -106,6 +112,13 @@ type API struct {
 	RequireSubscription bool
 	// TrialLimits is the free trial's cap, counted over the whole trial.
 	TrialLimits rooms.Limits
+	// MonthLimits is what a month's subscription includes, and
+	// SubscriberDayLimits how much of it can go in any 24 hours (ADR 0041).
+	MonthLimits         rooms.Limits
+	SubscriberDayLimits rooms.Limits
+	// DuoMonthLimits is what a Duo plan's month includes, for its two people
+	// together (ADR 0043). The day's limit is each person's own.
+	DuoMonthLimits rooms.Limits
 }
 
 // Handler builds the routes. Since Go 1.22 the standard ServeMux matches on
@@ -148,7 +161,19 @@ func (a *API) Handler() http.Handler {
 	mux.HandleFunc("DELETE /v1/blocks/{id}", a.signedIn(a.handleUnblock))
 	mux.HandleFunc("GET /v1/me/blocks", a.signedIn(a.handleListBlocked))
 	mux.HandleFunc("POST /v1/reports", a.signedIn(a.handleReport))
+	mux.HandleFunc("POST /v1/listening-links", a.signedIn(a.handleCreateLink))
+	mux.HandleFunc("GET /v1/me/listening-links", a.signedIn(a.handleListLinks))
+	mux.HandleFunc("DELETE /v1/listening-links/{id}", a.signedIn(a.handleStopLink))
+	// From the website, by whoever has the link: its token is the proof.
+	mux.HandleFunc("GET /v1/listen/{token}", a.handleListen)
+	mux.HandleFunc("GET /v1/listen/{token}/audio", a.handleListenAudio)
+	mux.HandleFunc("POST /v1/listen/{token}/report", a.handleReportLink)
 	mux.HandleFunc("GET /v1/me/subscription", a.signedIn(a.handleGetSubscription))
+	mux.HandleFunc("GET /v1/me/duo", a.signedIn(a.duo(a.handleGetDuo)))
+	mux.HandleFunc("POST /v1/me/duo/seat", a.signedIn(a.duo(a.handleInviteToDuo)))
+	mux.HandleFunc("DELETE /v1/me/duo/seat", a.signedIn(a.duo(a.handleLeaveDuo)))
+	mux.HandleFunc("POST /v1/me/duo/invitations/{id}/accept", a.signedIn(a.duo(a.handleAcceptDuo)))
+	mux.HandleFunc("DELETE /v1/me/duo/invitations/{id}", a.signedIn(a.duo(a.handleDeclineDuo)))
 	mux.HandleFunc("POST /v1/me/subscription/apple", a.signedIn(a.handleApplePurchase))
 	// From Apple, with no sign-in: the payload's signature is the proof.
 	mux.HandleFunc("POST /v1/billing/apple/notifications", a.handleAppleNotification)

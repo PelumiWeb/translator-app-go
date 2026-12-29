@@ -17,7 +17,9 @@ changed again, for the App Store (below). The order of work, as of
 2026-11-21:
 
 1. Milestone 16, its first part: block and report
-2. Milestone 21: paying for Shinar, after a free trial
+2. Milestone 21: paying for Shinar, after a free trial; then milestones 23
+   (a month's allowance), 24 (listening links) and 25 (the Duo plan), added
+   on 2026-12-29, before the launch
 3. Milestone 18, the rest: the App Store
 4. Then, in an order to agree after the launch: milestone 12 (voice notes
    shared in from other apps), milestone 20 (group rooms), the rest of
@@ -2191,13 +2193,75 @@ with `/.well-known/assetlinks.json`, reading `/i/` and `/add/` links in the
 scanner, which today refuses an iPhone's new codes, and a Google Play
 button on the page, with the iPhone's test cases), what is used on Profile
 (21.4: the bricks for the daily limits; the trial's minutes with the
-paywall, and Face to face saying why it speaks in the phone's voice), compressed audio on
+paywall, and Face to face saying why it speaks in the phone's voice; the month and the day of milestone
+23, `monthly_limit_reached` with it), listening links (milestone 24), the Duo
+plan's invitations and sharing (milestone 25), compressed audio on
 both phones (18.13, ADR 0040: AAC, once Android can play it), and the paywall
 and subscriptions through Google Play Billing (a dependency to approve), with
 the server checking purchases with Google (the Play Developer API, and
 notifications through Cloud Pub/Sub). Then Google Play itself: a developer
 account ($25), the closed test that new personal accounts must run (at least
 12 testers for 14 days) before they can publish, and the listing.
+
+---
+
+## [~] Milestone 23: A month's allowance
+
+Added on 2026-12-29, from the owner's growth handoff (its part A), before the
+launch. ADR 0041.
+
+- [x] 23.1 Server: `internal/allowance` counts for the rooms and the speech
+  queue: 60 minutes and 500 messages a period of Apple's, 5 minutes and 50
+  messages in any 24 hours. No migration. `usage` gives the month and the day
+- [x] 23.2 iPhone: Profile shows both, with when the month starts again; a
+  refused note, message or Face to face says which limit it was
+- [x] 23.3 The paywall, terms, privacy pages, website and listing say the amounts
+- [ ] The owner: raise `BUDGET_FISH_USD` as subscribers come
+- Verify: `make server-test`; `make ios-test`. A real month needs a Sandbox
+  purchase
+
+---
+
+## [~] Milestone 24: Listening links
+
+The handoff's part B. ADR 0042.
+
+- [x] 24.1 Server: links made from speech in the kept voice, stopped, expired
+  and reported; the public endpoints. Migration 0017, `LINKS_DIR`
+- [x] 24.2 iPhone: Send a link beside the audio file in Face to face's share;
+  Listening links in the You tab, to stop them
+- [x] 24.3 Website: the page `/n/<language>/<token>` in 21 languages, checked at
+  five widths and right to left
+- [ ] 24.4 Check it live once the hosted server is back: the audio's redirect to
+  R2 through Vercel, in Safari on an iPhone
+- Verify: `make server-test`; `make ios-test`; `make web-preview` with
+  `make server-run`
+
+---
+
+## [~] Milestone 25: The Duo plan
+
+The handoff's part C. ADR 0043.
+
+- [x] 25.1 Server: the second product, the seat and its invitations, one month
+  shared by both. Migration 0018, `DUO_VOICE_MINUTES`, `DUO_TEXT_MESSAGES`
+- [x] 25.2 iPhone: both plans on the paywall; inviting, accepting, leaving; an
+  invitation in the You tab with a badge
+- [x] 25.3 The terms, privacy pages, website and listing say both plans
+- [ ] 25.4 The owner, in App Store Connect: the product
+  `com.pelumi.shinar.duo.monthly` at $8.99 with the 7-day trial, in the group
+  "Shinar", level 1, with Solo at level 2; Family Sharing off; multiseat
+  purchases off for **both** products
+- [ ] 25.5 In the Sandbox, with two accounts: one purchase lets both send and
+  both see one usage; Solo to Duo and back; cancel; refund
+- Verify: `make server-test`; `make ios-test`
+
+---
+
+## [ ] Milestone 26: Hands-free, by listening for speech
+
+The handoff's part D, not started. The non-goal on hands-free in `CLAUDE.md`
+stands until the owner lifts it.
 
 ---
 
@@ -2235,6 +2299,13 @@ server (ADR 0016). Sign-in by email, Sign in with Apple, or Sign in with
 Google. The order of work above, with milestone 12 dropped. The owner now
 has a paid Apple Developer account, which answers the App Group question of
 milestone 11 and makes push notifications possible on iOS.
+
+Decided on 2026-12-29: what the growth handoff asks for before the launch is a
+month's allowance, listening links and the Duo plan (milestones 23 to 25).
+Solo is 60 minutes and 500 messages a month at $4.99; Duo is 120 and 1,000,
+shared, at $8.99; 5 minutes and 50 messages a day for each person. Links show
+the sender's name and ID and work for 7 days. Hands-free waits. Counting
+active pairs (the handoff's part E) was offered and is not agreed.
 
 Still open:
 

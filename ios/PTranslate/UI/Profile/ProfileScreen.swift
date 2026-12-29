@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Where the profile leads.
 enum ProfileDestination: Hashable {
-    case name, handle, language, privacy, blocked, advanced, recordVoice
+    case name, handle, language, privacy, blocked, links, duo, advanced, recordVoice
 }
 
 /// You: who the user is and how their people hear them, under the slab; then their voice, what is kept of it, the
@@ -13,6 +13,7 @@ struct ProfileScreen: View {
     let viewModel: ProfileViewModel
     let translate: TranslateViewModel
     let subscriptions: Subscriptions
+    let duo: DuoPlan
 
     @State private var confirmingVoice = false
     @State private var confirmingAccount = false
@@ -29,6 +30,16 @@ struct ProfileScreen: View {
                     if let problem = viewModel.problem {
                         Notice(text: problem)
                     }
+                    ForEach(duo.duo?.invitations ?? []) { invitation in
+                        DuoInvitationCard(
+                            invitation: invitation,
+                            paysAlready: subscriptions.standing.map { $0.renews && !$0.guest } ?? false,
+                            plan: duo
+                        )
+                    }
+                    if duo.duo?.invitations.isEmpty == false, let problem = duo.problem {
+                        Notice(text: problem)
+                    }
                     if viewModel.hasVoice {
                         voice
                     }
@@ -42,11 +53,13 @@ struct ProfileScreen: View {
                     if let standing = subscriptions.standing, standing.required || standing.state != .none {
                         plan(standing)
                     }
-                    if let usage = subscriptions.standing?.usage {
-                        UsageCard(usage: usage)
+                    if let standing = subscriptions.standing, let usage = standing.usage {
+                        UsageCard(usage: usage, startsAgain: standing.startsAgain, shared: duo.duo?.joined == true)
                     }
                     group("Privacy") {
                         row("What we keep, and why", to: .privacy)
+                        CardDivider()
+                        row("Listening links", to: .links)
                         CardDivider()
                         row("Blocked people", to: .blocked)
                     }
@@ -83,7 +96,10 @@ struct ProfileScreen: View {
         .disabled(viewModel.busy)
         .task { await viewModel.refresh() }
         // What is used changes with every note sent, so it is asked for each time the tab opens.
-        .task { await subscriptions.refresh() }
+        .task {
+            await subscriptions.refresh()
+            await duo.refresh()
+        }
         .onChange(of: viewModel.playingVoice) { _, playing in playStarted = playing ? .now : nil }
         .paywall(isPresented: $paywall, subscriptions: subscriptions)
         .manageSubscriptionsSheet(isPresented: $managing)
@@ -206,16 +222,27 @@ struct ProfileScreen: View {
 
     private func plan(_ standing: Standing) -> some View {
         group("Plan") {
-            CardRow(title: "Your plan", value: planLine(standing), chevron: false)
+            CardRow(title: "Your plan", value: planLine(standing), detail: standing.plan.map(\.words), chevron: false)
             CardDivider()
-            if standing.subscribed {
+            if standing.plan == .duo {
+                NavigationLink(value: ProfileDestination.duo) {
+                    CardRow(title: "Your Duo plan", value: duo.duo?.with?.shownName)
+                }
+                CardDivider()
+            } else if standing.plan == .solo {
+                // Apple's own view of the two plans: Duo is an upgrade there, at once.
+                Button { paywall = true } label: { CardRow(title: "Share with one other person", chevron: false, tint: Palette.link) }
+                CardDivider()
+            }
+            if standing.subscribed, !standing.guest {
                 Button { managing = true } label: { CardRow(title: "Manage subscription", chevron: false, tint: Palette.link) }
-            } else {
+                CardDivider()
+            } else if !standing.subscribed {
                 Button { paywall = true } label: {
                     CardRow(title: standing.state == .none ? "Start your free week" : "Subscribe", chevron: false, tint: Palette.link)
                 }
+                CardDivider()
             }
-            CardDivider()
             Button {
                 restoring = true
                 Task {
@@ -251,7 +278,7 @@ struct ProfileScreen: View {
     /// Apple asks apps to say that deleting an account does not cancel a subscription, and how to cancel it.
     private var deleteWarning: String {
         let everything = String(localized: "Everything goes: your profile, your voice, and everything you said in your rooms. This can't be undone.")
-        guard subscriptions.standing?.subscribed == true else { return everything }
+        guard let standing = subscriptions.standing, standing.subscribed, !standing.guest else { return everything }
         return everything + " " + String(localized: "Your subscription is not cancelled with it: Apple keeps charging until you cancel it, under Manage subscription above, or in Settings, under your name, then Subscriptions.")
     }
 

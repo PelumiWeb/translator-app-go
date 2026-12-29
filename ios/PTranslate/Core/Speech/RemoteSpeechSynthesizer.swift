@@ -9,7 +9,7 @@ import Foundation
 struct RemoteSpeechSynthesizer: SpeechSynthesizer {
     private let backend: BackendClient
     private let hasVoice: @Sendable () async -> Bool
-    private let keep: @Sendable (PCMAudio, Language) async -> Void
+    private let keep: @Sendable (PCMAudio, Language, _ jobID: String) async -> Void
     private let play: @Sendable (PCMAudio) async throws -> Void
     private let stopPlaying: @Sendable () async -> Void
     private let maxAttempts: Int
@@ -20,8 +20,8 @@ struct RemoteSpeechSynthesizer: SpeechSynthesizer {
     ///
     /// - Parameters:
     ///   - hasVoice: whether the user has recorded their voice; with none, nothing is asked of the server.
-    ///   - keep: given each translation spoken in the user's voice, and its language, before it plays, so it can be
-    ///     shared.
+    ///   - keep: given each translation spoken in the user's voice, its language and the job that made it, before it
+    ///     plays, so it can be shared.
     ///   - play: plays audio and returns when it has finished or was stopped.
     ///   - stopPlaying: stops what `play` is playing.
     ///   - maxAttempts: how many times in a row a step may fail before giving up.
@@ -29,7 +29,7 @@ struct RemoteSpeechSynthesizer: SpeechSynthesizer {
     init(
         backend: BackendClient,
         hasVoice: @escaping @Sendable () async -> Bool,
-        keep: @escaping @Sendable (PCMAudio, Language) async -> Void = { _, _ in },
+        keep: @escaping @Sendable (PCMAudio, Language, _ jobID: String) async -> Void = { _, _, _ in },
         play: @escaping @Sendable (PCMAudio) async throws -> Void,
         stopPlaying: @escaping @Sendable () async -> Void,
         maxAttempts: Int = 5,
@@ -50,18 +50,20 @@ struct RemoteSpeechSynthesizer: SpeechSynthesizer {
         }
 
         let wav: Data
+        let jobID: String
         do {
             // The same key on every attempt, as for an upload to transcribe.
             let idempotencyKey = UUID().uuidString
             let job = try await retrying(maxAttempts: maxAttempts, retryDelay: retryDelay) {
                 try await backend.createSpeech(text: text, language: language, idempotencyKey: idempotencyKey)
             }
+            jobID = job.id
             try await backend.followJob(job.id, maxAttempts: maxAttempts, retryDelay: retryDelay) { _ in }
             wav = try await retrying(maxAttempts: maxAttempts, retryDelay: retryDelay) {
                 try await backend.speechAudio(job.audioURL)
             }
         } catch let error as BackendError {
-            throw SpeechError(message: error.message, allowanceUsed: error.code == "trial_limit_reached")
+            throw SpeechError(message: error.message, allowanceUsed: VoiceAllowance(refusal: error.code))
         } catch is CancellationError {
             return // the caller stopped listening, which for speaking is the same as being stopped
         } catch {
@@ -74,7 +76,7 @@ struct RemoteSpeechSynthesizer: SpeechSynthesizer {
         } catch {
             throw SpeechError(message: String(localized: "The server sent audio that cannot be played"))
         }
-        await keep(audio, language)
+        await keep(audio, language, jobID)
         onStart(.own)
         do {
             try await play(audio)
