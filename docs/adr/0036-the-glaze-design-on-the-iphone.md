@@ -93,7 +93,7 @@ enough.
   same tokens as the apps"; it now matches Android's, not the iPhone's, until
   the owner asks for the site in Glaze.
 - The app icon is still Pearl's petrol and mint: a Glaze icon is the owner's
-  choice. The launch mark and the in-app mark are drawn in Glaze's gold and
+  choice (made on 2026-12-30: ADR 0045). The launch mark and the in-app mark are drawn in Glaze's gold and
   blue.
 - The words "Profile", "Interpreter" and "Rooms" left the iPhone's tabs.
   Three sentences that pointed to Profile or Settings now point to the You

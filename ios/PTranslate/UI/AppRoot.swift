@@ -152,6 +152,13 @@ private struct MainTabs: View {
         .task {
             await offerThePlansOnce()
         }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            switch phase {
+            case .background: container.roomFeed.pause()
+            case .active: container.roomFeed.resume()
+            default: break
+            }
+        }
         .onChange(of: scenePhase) { _, phase in
             // Back from Settings, where a subscription can be cancelled, or from buying elsewhere.
             guard phase == .active, container.account.token != nil else { return }

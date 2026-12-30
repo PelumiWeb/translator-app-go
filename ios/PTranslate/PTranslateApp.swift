@@ -10,7 +10,7 @@ struct PTranslateApp: App {
     @State private var voiceSetup: VoiceSetupViewModel
     /// An ID from an invitation, a QR code or a shinar://add link that opened the app, waiting to be offered.
     @State private var addHandle: String?
-    /// The launch screen's mark, still showing until the app is ready to be seen.
+    /// The launch screen's picture, still showing until the app is ready to be seen.
     @State private var covering = true
     /// The intro plays once, on the way to the welcome; anyone already signed in goes straight in.
     private let playsIntro: Bool
@@ -58,7 +58,7 @@ struct PTranslateApp: App {
                 if covering {
                     LaunchCover(playsIntro: playsIntro) {
                         UserDefaults.standard.set(true, forKey: Self.introSeen)
-                        withAnimation(.easeInOut(duration: 0.25)) { covering = false }
+                        withAnimation(LaunchCover.fade) { covering = false }
                     }
                     .transition(.opacity)
                     .zIndex(1)

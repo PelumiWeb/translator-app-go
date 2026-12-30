@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The app's name and logo (docs/design/pearl, "Logo and splash").
+/// The app's name and logo (docs/design/glaze/mark).
 enum Brand {
     /// From the display name, `APP_NAME` in the project's build settings: the one place the name is written, since
     /// it waits on a trademark check (ADR 0021).
@@ -11,29 +11,35 @@ enum Brand {
     static let website = URL(string: "https://" + (Bundle.main.object(forInfoDictionaryKey: "SiteHost") as? String ?? ""))!
 }
 
-/// The mark: two voices, gold for them on the left and glaze for you on the right, overlapping above a horizon line. The intro moves the circles `apart` (in the logo's units), fades the overlap (`lens`) and sends a ripple
-/// out from each (`ripple`, 0 to 1); at rest it is the logo.
-struct ShinarMark: View, Animatable {
-    var apart: Double = 0
-    var lens: Double = 1
-    var ripple: Double = 0
-
-    var animatableData: AnimatablePair<Double, AnimatablePair<Double, Double>> {
-        get { AnimatablePair(apart, AnimatablePair(lens, ripple)) }
-        set {
-            apart = newValue.first
-            lens = newValue.second.first
-            ripple = newValue.second.second
-        }
-    }
+/// The mark: an S laid in ten bricks, the first voice on top and the second below. In the screen's colours unless told
+/// it is on glaze. Sized by its height, keeping its proportions.
+struct ShinarMark: View {
+    var first = Palette.markFirst
+    var second = Palette.markSecond
 
     var body: some View {
+        ZStack {
+            ForEach(MarkBrick.all.indices, id: \.self) { index in
+                MarkBrickShape(brick: MarkBrick.all[index], viewBox: MarkBrick.tightViewBox)
+                    .fill(index < MarkBrick.firstVoiceCount ? first : second)
+            }
+        }
+        .aspectRatio(MarkBrick.tightViewBox.width / MarkBrick.tightViewBox.height, contentMode: .fit)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Two people talking: gold for them on the left and glaze for you on the right, overlapping above a horizon line.
+/// An illustration for the welcome and the empty Chats screen, not the logo.
+struct TwoVoices: View {
+    var body: some View {
         Canvas { canvas, size in
-            // The logo's viewBox is 108 by 50 units, from (6, 16).
+            // The drawing's viewBox is 108 by 50 units, from (6, 16).
             let unit = size.width / 108
             func point(_ x: Double, _ y: Double) -> CGPoint { CGPoint(x: (x - 6) * unit, y: (y - 16) * unit) }
-            func circle(_ center: CGPoint, _ radius: Double) -> Path {
-                Path(ellipseIn: CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2))
+            func circle(_ center: CGPoint) -> Path {
+                let radius = 22 * unit
+                return Path(ellipseIn: CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2))
             }
 
             var line = Path()
@@ -41,23 +47,12 @@ struct ShinarMark: View, Animatable {
             line.addLine(to: point(112, 62))
             canvas.stroke(line, with: .color(Palette.ink2), style: StrokeStyle(lineWidth: 2.5 * unit, lineCap: .round))
 
-            let radius = 22 * unit
-            let left = point(46 - apart, 40)
-            let right = point(74 + apart, 40)
-            canvas.fill(circle(left, radius), with: .color(Palette.gold))
-            canvas.fill(circle(right, radius), with: .color(Palette.bubbleMine))
-            if lens > 0 {
-                var overlap = canvas
-                overlap.clip(to: circle(left, radius))
-                overlap.fill(circle(right, radius), with: .color(Palette.onGlaze2.opacity(lens)))
-            }
-            if ripple > 0 && ripple < 1 {
-                var rings = canvas
-                rings.opacity = 0.6 * (1 - ripple)
-                let grown = radius * (1 + 0.6 * ripple)
-                rings.stroke(circle(left, grown), with: .color(Palette.gold), lineWidth: 1.25 * unit)
-                rings.stroke(circle(right, grown), with: .color(Palette.bubbleMine), lineWidth: 1.25 * unit)
-            }
+            let left = circle(point(46, 40))
+            let right = circle(point(74, 40))
+            canvas.fill(left, with: .color(Palette.gold))
+            canvas.fill(right, with: .color(Palette.bubbleMine))
+            canvas.clip(to: left)
+            canvas.fill(right, with: .color(Palette.onGlaze2))
         }
         .aspectRatio(108 / 50, contentMode: .fit)
         .accessibilityHidden(true)
@@ -67,25 +62,26 @@ struct ShinarMark: View, Animatable {
 /// The name as the logo writes it: lowercase, Funnel Display, tracked in.
 struct Wordmark: View {
     let size: CGFloat
+    var color = Palette.ink
 
     var body: some View {
         Text(Brand.name.lowercased())
             .font(.display(size, relativeTo: .title))
-            .tracking(-0.04 * size)
-            .foregroundStyle(Palette.ink)
+            .tracking(-0.02 * size)
+            .foregroundStyle(color)
             .accessibilityLabel(Brand.name)
     }
 }
 
 /// The mark and the name side by side, as at the top of the welcome.
 struct Lockup: View {
-    var markWidth: CGFloat = 40
-    var nameSize: CGFloat = 20
+    /// Grows with the name beside it.
+    @ScaledMetric(relativeTo: .title) private var markHeight = 32
 
     var body: some View {
-        HStack(spacing: markWidth * 0.15) {
-            ShinarMark().frame(width: markWidth)
-            Wordmark(size: nameSize)
+        HStack(spacing: 10) {
+            ShinarMark().frame(height: markHeight)
+            Wordmark(size: 22)
         }
         .accessibilityElement(children: .combine)
     }

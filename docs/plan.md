@@ -1782,6 +1782,37 @@ request)
   iPhone, Add someone, choose Español, Send an invite to Notes or WhatsApp
   and read the message
 
+**Checkpoint 18.21: the S mark** (built 2026-12-30, at the owner's request;
+iPhone only)
+- The owner's handoff: `docs/design/glaze/mark/`. ADR 0045
+- The app icon, light, dark and tinted, its S two thirds of the height
+  (`render-icon.swift`); the launch screen, the S and the
+  name on glaze; the first-launch intro, which lays the ten bricks; the
+  mark in the welcome's header. The two circles stay on the welcome and the
+  empty Chats screen, as an illustration
+- Tests: the mark's geometry. iOS 276 tests, all pass
+- Checked on the simulator, in a debug build: the first launch frame by
+  frame, a later launch, dark, the largest text size, Reduce Motion. The
+  simulator draws the launch screen's blue a little stronger than the app's
+  (`#004CB7`, not `#1A4BB0`), so the hand-over shows a slight change of
+  colour there: to be looked at on an iPhone. Not yet checked: a release
+  build, and the dark and tinted icons on a home screen
+- Verify: `make ios-test`; `make ios-device` after deleting the app, to see
+  the intro, then open it again; on the home screen, Edit, Customize, for
+  the dark and tinted icons
+
+**Checkpoint 18.22: "Connection lost" only when it is** (built 2026-12-30,
+after the owner saw it more and more; iPhone only)
+- iOS cuts the rooms' stream in the background, which counted as a failure:
+  coming back showed the notice and could wait 30 seconds to try again.
+  `RoomFeed` now closes the stream in the background and connects at once on
+  the way back
+- A drop shorter than 3 seconds shows nothing. On Chats the notice pushes the
+  screen down instead of covering it
+- Tests: a short drop, a longer one, coming back. iOS 279 tests, all pass
+- Verify: `make ios-test`; `make ios-device IOS_BACKEND=...`, leave the app
+  for a few minutes and come back; then turn on Airplane Mode for 10 seconds
+
 **Checkpoint 18.12: paid engines, within a monthly budget** (the server
 built 2026-12-27)
 - Paying people cannot be cut off by a free allowance that everyone shares.
@@ -2203,7 +2234,11 @@ the voice passage in the person's language with its words sent as
 app's words in 20 languages (18.16: Android's `strings.xml` per language),
 copy, sharing in your own voice and the interpreter's cancel and start over
 (18.17), the Glaze design with light and dark, the microphone's level and
-the lit words (18.18, ADR 0036, with Tabler icons), Add someone saying why
+the lit words (18.18, ADR 0036, with Tabler icons), the S mark (18.21, ADR
+0045: the launcher icons, the splash, the first-launch intro and the welcome's
+header, from the Android files and timings in `docs/design/glaze/mark/`, with
+the smaller S), the rooms' stream closed in the background and a short drop
+left unsaid (18.22), Add someone saying why
 what was typed cannot be an ID (18.18), invitations in the listener's
 language (18.20, ADR 0038: the choice of language, the message in it from
 Android's own translations, the website's links in the QR code, App Links

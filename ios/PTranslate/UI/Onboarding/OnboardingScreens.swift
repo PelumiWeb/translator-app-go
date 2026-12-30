@@ -12,7 +12,7 @@ struct WelcomeScreen: View {
         VStack(alignment: .leading, spacing: 0) {
             Lockup()
             Spacer()
-            ShinarMark().frame(width: 200).frame(maxWidth: .infinity)
+            TwoVoices().frame(width: 200).frame(maxWidth: .infinity)
             Spacer()
             // The promise of the app, the website and the marketing alike (ADR 0033).
             Text("Break the language barrier. Be heard in your own voice.")

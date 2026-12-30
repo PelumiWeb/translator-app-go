@@ -75,6 +75,20 @@ sheet's top 30.
 Waveforms are bricks, not bars: 7 by 5 pt, 2 pt apart, radius 1.5, one to
 five to a column.
 
+## The mark
+
+An S laid in ten bricks, the first voice on top and the second below (ADR
+0045). Its geometry, files and the first-launch intro are in `mark/`; on the
+iPhone it is `ShinarMark`. The website and Android still have the two circles.
+
+- On glaze: `gold` over white. On the ground: `markFirst` over `markSecond`,
+  `#1A4BB0` over `#0D2A6B` in light and `#F2B23A` over `#FCE7B5` in dark.
+  Never gold and white on a light ground.
+- Beside the name: the mark 32 pt tall, a 10 pt gap, "shinar" in Funnel
+  Display 700 at 22 pt. No line under it, no container.
+- The two circles on the welcome and the empty Chats screen (`TwoVoices`) are
+  an illustration of two people talking, not the logo.
+
 ## Behaviour
 
 - One authored motion per screen: playback lights the words and glazes the

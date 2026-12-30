@@ -47,6 +47,11 @@ enum Palette {
     /// Bricks not yet played.
     static let brickIdle = dynamic(light: 0xC3CFE6, dark: 0x33457A)
 
+    /// The mark's two voices on the screen's ground: cobalt over ink by day, gold over pale gold at night. On glaze
+    /// they are `gold` over `onGlaze` instead.
+    static let markFirst = dynamic(light: 0x1A4BB0, dark: 0xF2B23A)
+    static let markSecond = dynamic(light: 0x0D2A6B, dark: 0xFCE7B5)
+
     /// A note's play brick: ink with a gold glyph by day, gold with a dark glyph at night.
     static let playBrick = dynamic(light: 0x0D2A6B, dark: 0xF2B23A)
     static let onPlayBrick = dynamic(light: 0xF2B23A, dark: 0x0B1633)

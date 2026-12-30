@@ -38,9 +38,10 @@ struct RoomsScreen: View {
                 }
             }
             .frame(maxHeight: .infinity)
-            .overlay(alignment: .top) {
+            // Above what is on the screen, not over it.
+            .safeAreaInset(edge: .top, spacing: 0) {
                 if !viewModel.connected {
-                    Toast(text: "Connection lost. Reconnecting…").padding(.top, 8)
+                    Toast(text: "Connection lost. Reconnecting…").padding(.vertical, 8)
                 }
             }
         }
@@ -215,7 +216,7 @@ private struct EmptyRooms: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                ShinarMark().frame(width: 150).padding(.top, 40)
+                TwoVoices().frame(width: 150).padding(.top, 40)
                 Text("No one here yet.").textRole(.section).foregroundStyle(Palette.ink).padding(.top, 28)
                 Text("Add someone by their ID or QR code. You'll hear them in \(me?.lang?.localName ?? "your language"), in their own voice.")
                     .textRole(.body).foregroundStyle(Palette.ink2)

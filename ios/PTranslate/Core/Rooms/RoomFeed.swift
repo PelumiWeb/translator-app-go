@@ -2,11 +2,13 @@ import Foundation
 import Observation
 
 /// The stream of changes to the user's rooms, kept open while any screen listens and reopened when it drops,
-/// waiting longer after each failure. One connection serves every screen.
+/// waiting longer after each failure. One connection serves every screen. It is closed while the app is in the
+/// background, where iOS would cut it anyway, and opened afresh on the way back.
 @MainActor
 @Observable
 final class RoomFeed {
-    /// False while the stream is down and being reopened, for the "Reconnecting" notice.
+    /// False once the stream has been down for a few seconds, for the "Reconnecting" notice. A shorter drop passes
+    /// without a word: nothing is lost, since the screens fetch again when it is back.
     private(set) var connected = true
 
     @ObservationIgnored private let rooms: RoomsClient
@@ -14,6 +16,11 @@ final class RoomFeed {
     @ObservationIgnored private var listeners: [UUID: AsyncStream<RoomChange>.Continuation] = [:]
     /// Owned by the feed: started with the first listener, cancelled after the last.
     @ObservationIgnored private var connection: Task<Void, Never>?
+    /// Owned by the feed: waits out a short drop before the notice.
+    @ObservationIgnored private var notice: Task<Void, Never>?
+    @ObservationIgnored private var paused = false
+
+    private static let quietDrop = Duration.seconds(3)
 
     init(rooms: RoomsClient, sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }) {
         self.rooms = rooms
@@ -28,16 +35,48 @@ final class RoomFeed {
             Task { @MainActor in self?.stopListening(id) }
         }
         listeners[id] = continuation
-        if connection == nil { connect() }
+        if connection == nil && !paused { connect() }
         return stream
+    }
+
+    /// The app went to the background.
+    func pause() {
+        paused = true
+        disconnect()
+    }
+
+    /// The app is back: connect at once, whatever the wait had grown to.
+    func resume() {
+        guard paused else { return }
+        paused = false
+        if !listeners.isEmpty { connect() }
     }
 
     private func stopListening(_ id: UUID) {
         listeners[id] = nil
-        if listeners.isEmpty {
-            connection?.cancel()
-            connection = nil
+        if listeners.isEmpty { disconnect() }
+    }
+
+    private func disconnect() {
+        connection?.cancel()
+        connection = nil
+        notice?.cancel()
+        notice = nil
+    }
+
+    private func dropped() {
+        guard connected, notice == nil else { return }
+        notice = Task { [weak self, sleep] in
+            do { try await sleep(Self.quietDrop) } catch { return }
+            guard !Task.isCancelled else { return }
+            self?.connected = false
         }
+    }
+
+    private func restored() {
+        notice?.cancel()
+        notice = nil
+        connected = true
     }
 
     private func connect() {
@@ -48,7 +87,7 @@ final class RoomFeed {
                     for try await change in try await rooms.changes() {
                         if change == .ready {
                             attempt = 0
-                            self?.connected = true
+                            self?.restored()
                         }
                         self?.broadcast(change)
                     }
@@ -57,7 +96,9 @@ final class RoomFeed {
                 } catch {
                     // Reopened below, like a stream the server closed.
                 }
-                self?.connected = false
+                // Closed by the feed itself, not dropped.
+                guard !Task.isCancelled else { return }
+                self?.dropped()
                 do {
                     try await sleep(.milliseconds(min(30_000, 1000 << min(attempt, 5))))
                 } catch {
