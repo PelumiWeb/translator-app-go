@@ -5,11 +5,12 @@ import Testing
 @testable import PTranslate
 
 /// Runs the phone's real speech synthesizer, which works in the simulator too. The tests speak aloud briefly.
+/// The time limits are long because a simulator that has just started can take minutes to load its first voice.
 @Suite(.serialized)
 struct SystemSpeechSynthesizerTests {
     private let synthesizer = SystemSpeechSynthesizer()
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.timeLimit(.minutes(5)))
     func speaksAndReturnsWhenFinished() async throws {
         let started = Mutex<[SpeechVoice]>([])
 
@@ -19,19 +20,19 @@ struct SystemSpeechSynthesizerTests {
         #expect(started.withLock { $0 } == [.phone], "reported as started once, in the phone's voice")
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.timeLimit(.minutes(5)))
     func stopEndsALongUtteranceEarly() async throws {
         let long = String(repeating: "This sentence is repeated many times. ", count: 40) // about a minute of speech
-        let clock = ContinuousClock()
-        let started = clock.now
+        let (starts, start) = AsyncStream<Void>.makeStream()
 
-        async let speaking: Void = synthesizer.speak(long, language: .english)
-        try await Task.sleep(for: .milliseconds(1_500))
+        async let speaking: Void = synthesizer.speak(long, language: .english, onStart: { _ in start.finish() })
+        for await _ in starts {} // until it can be heard
+        let stopped = ContinuousClock.now
         synthesizer.stop()
         try await speaking
 
-        let elapsed = clock.now - started
-        #expect(elapsed < .seconds(15), "speaking took \(elapsed); stop did not cut it short")
+        let elapsed = ContinuousClock.now - stopped
+        #expect(elapsed < .seconds(15), "speaking went on for \(elapsed) after stop")
     }
 
     @Test func aLanguageWithNoVoiceIsReported() async {

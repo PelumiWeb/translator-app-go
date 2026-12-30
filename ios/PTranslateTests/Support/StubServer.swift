@@ -170,11 +170,12 @@ private final class StubProtocol: URLProtocol, @unchecked Sendable {
 
     /// Fails a moment after the body was sent, as a real connection does: bytes arrive, then the line drops.
     /// Failing at once is not the same: `URLSession.AsyncBytes` discards bytes it holds but has not handed over
-    /// when an error arrives, so the client would see none of them. The failure is delivered on the thread that
+    /// when an error arrives, so the client would see none of them. A second is long enough for a slow build machine to
+    /// hand them over. The failure is delivered on the thread that
     /// started loading, which is where a URLProtocol must talk to its client.
     private func failSoon(_ code: URLError.Code) {
         nonisolated(unsafe) let loop = CFRunLoopGetCurrent()
-        DispatchQueue.global().asyncAfter(deadline: .now() + .milliseconds(200)) {
+        DispatchQueue.global().asyncAfter(deadline: .now() + .seconds(1)) {
             CFRunLoopPerformBlock(loop, CFRunLoopMode.commonModes.rawValue) { self.fail(code) }
             CFRunLoopWakeUp(loop)
         }

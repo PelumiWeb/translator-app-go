@@ -249,11 +249,14 @@ ios-build: ios-whisper ios-mlkit ## Build the iOS app for the simulator
 # from the result bundle afterwards. The exit status is xcodebuild's.
 IOS_RESULTS := ios/build/test-results.xcresult
 
+# One test at a time: run together, they starve each other on GitHub's small
+# Macs, and tests that wait for something fail there and nowhere else.
 .PHONY: ios-test
 ios-test: ios-whisper ios-mlkit ## Run the iOS tests on the simulator and print the counts
 	@rm -rf $(IOS_RESULTS)
 	@echo "xcodebuild test on $(IOS_SIM)"
 	@xcodebuild test -project $(IOS_PROJECT) -scheme PTranslate -destination '$(IOS_DEST)' -quiet \
+		-parallel-testing-enabled NO \
 		-resultBundlePath $(IOS_RESULTS); \
 	status=$$?; \
 	if [ -d $(IOS_RESULTS) ]; then \
