@@ -42,13 +42,25 @@ func newBillingWorld(t *testing.T) billingWorld {
 	return billingWorld{store: NewStore(db), accounts: accounts.NewStore(db)}
 }
 
-func (w billingWorld) user(t *testing.T, name string) string {
+// signsUp makes an account, whose free week begins now.
+func (w billingWorld) signsUp(t *testing.T, name string) string {
 	t.Helper()
 	_, u, _, err := w.accounts.SignIn(context.Background(), accounts.ProviderApple, name, "", name)
 	if err != nil {
 		t.Fatal(err)
 	}
 	return u.ID
+}
+
+// user makes an account whose free week is long over, for what only a
+// subscription decides.
+func (w billingWorld) user(t *testing.T, name string) string {
+	t.Helper()
+	id := w.signsUp(t, name)
+	if _, err := w.store.db.Exec(context.Background(), `UPDATE users SET free_week_started_at = '2026-01-01' WHERE id = $1`, id); err != nil {
+		t.Fatal(err)
+	}
+	return id
 }
 
 func (w billingWorld) access(t *testing.T, userID string, at time.Time) Access {

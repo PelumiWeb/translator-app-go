@@ -18,7 +18,7 @@ export const PROMISE_LINE = "Talk to anyone. You speak your language. They hear 
 // price is the United States'; Apple sets it elsewhere.
 export const ON_THE_APP_STORE: boolean = false;
 export const HERO_NOTE = ON_THE_APP_STORE
-  ? "Hearing is free. To send, 7 days free, then from $4.99 a month."
+  ? "Hearing is free. Sending is free for 7 days, then from $4.99 a month."
   : "Free while we test. On iPhone, by invitation.";
 
 // The site's address, the domain bought on 2026-12-27. Link previews need it:
@@ -251,7 +251,7 @@ export const FAQ: Question[] = [
   {
     question: "Does it cost anything?",
     answer: ON_THE_APP_STORE
-      ? "Reading and hearing what you’re sent is always free. To send, you try it free for 7 days, then choose a plan: Solo, for one person, is $4.99 a month in the United States, with 60 minutes in your voice and 500 messages. Duo, for two people who share it, is $8.99, with 120 minutes and 1,000 messages between them. The app shows the price in your currency before you agree. The free week includes 10 minutes and 50 messages. Cancel in your Apple account’s settings at least 24 hours before it ends, and you pay nothing."
+      ? "Reading and hearing what you’re sent is always free. Sending is free for your first 7 days, with 10 minutes in your voice and 50 messages, and you don’t give any payment details. Then choose a plan: Solo, for one person, is $4.99 a month in the United States, with 60 minutes in your voice and 500 messages. Duo, for two people who share it, is $8.99, with 120 minutes and 1,000 messages between them. The app shows the price in your currency before you agree. It renews each month until you cancel, in your Apple account’s settings."
       : "No. It’s free while we test.",
   },
   {

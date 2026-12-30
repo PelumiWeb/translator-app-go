@@ -80,7 +80,7 @@ final class RoomViewModel {
     var reporting: ReportTarget?
     /// A report was sent: the screen says thank you, and when it will be looked at.
     var reportSent = false
-    /// The server refused a send for want of a subscription: the screen opens the paywall.
+    /// The server refused a send because the free week is over or used up: the screen opens the paywall.
     var needsSubscription = false
 
     var myLanguage: String? { account.profile?.language }
@@ -478,7 +478,7 @@ final class RoomViewModel {
     private func notSent(_ id: String, _ error: any Error) {
         updatePending(id) { $0.stage = .failed }
         let code = (error as? BackendError)?.code
-        if code == "subscription_required" { needsSubscription = true }
+        if code == "subscription_required" || code == "trial_limit_reached" { needsSubscription = true }
         if let refusal = Self.refusal(code) {
             problem = refusal
         }
@@ -551,10 +551,10 @@ final class RoomViewModel {
         case "text_limit_reached": String(localized: "You've sent as many messages as one day allows. You can send more later, or send a voice note.")
         // The person blocked gets "cannot_send", and only the failed card: they are not told why.
         case "you_blocked": String(localized: "You've blocked this person. Unblock them to send a message.")
-        case "subscription_required": String(localized: "Start your free week, or subscribe, to send. Your note is kept here to send then.")
+        case "subscription_required": String(localized: "Subscribe to send. Your note is kept here to send then.")
         // The cap counts voice notes and messages apart: the other kind may still go.
         case "monthly_limit_reached": String(localized: "You've sent as much as this month includes. You can send more when your subscription renews.")
-        case "trial_limit_reached": String(localized: "You've sent as much as the free week allows. Your subscription starts when the week ends.")
+        case "trial_limit_reached": String(localized: "You've sent as much as your free week includes. Subscribe to keep sending.")
         default: nil
         }
     }

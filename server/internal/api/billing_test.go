@@ -298,3 +298,51 @@ func TestAnAppStoreNotification(t *testing.T) {
 		})
 	}
 }
+
+// Someone new sends with nothing bought, until the cap or the week's end
+// (ADR 0044).
+func TestAFreeWeekWithNothingBought(t *testing.T) {
+	w := newRoomsWorld(t, map[string]string{"ada": "en", "rosa": "es"})
+	w.api.Billing = &billing.Service{Store: billing.NewStore(w.db)}
+	w.api.TrialLimits = rooms.Limits{VoiceMS: 600_000, Texts: 2}
+	room := w.open(t, "ada", "rosa")
+	standing := func() (got subscriptionResponse) {
+		t.Helper()
+		if err := json.Unmarshal(w.do(http.MethodGet, "/v1/me/subscription", "ada", "").Body.Bytes(), &got); err != nil {
+			t.Fatal(err)
+		}
+		return got
+	}
+	send := func() (int, string) {
+		rec := serve(w.api, jsonRequest(http.MethodPost, "/v1/rooms/"+room+"/messages", w.tokens["ada"], `{"text":"hello"}`))
+		return rec.Code, rec.Body.String()
+	}
+
+	if got := standing(); got.Required || got.State != "none" || got.Until != nil {
+		t.Errorf("while everyone may send: %+v, want nothing said of a free week", got)
+	}
+
+	w.api.RequireSubscription = true
+	for i := range 2 {
+		if status, body := send(); status != http.StatusCreated {
+			t.Fatalf("message %d: status %d, body %s; want 201", i+1, status, body)
+		}
+	}
+	if status, body := send(); status != http.StatusTooManyRequests || !strings.Contains(body, "trial_limit_reached") {
+		t.Errorf("past the cap: status %d, body %s; want 429 trial_limit_reached", status, body)
+	}
+	got := standing()
+	if want := (usageResponse{Period: "trial", usedResponse: usedResponse{VoiceMSLimit: 600_000, Texts: 2, TextsLimit: 2}}); got.Usage == nil || *got.Usage != want {
+		t.Errorf("usage = %+v, want %+v", got.Usage, want)
+	}
+	if got.State != "trial" || got.Until == nil || got.Renews || got.Plan != "" {
+		t.Errorf("subscription = %+v, want the free week, of no plan", got)
+	}
+
+	if _, err := w.db.Exec(context.Background(), `UPDATE users SET free_week_started_at = now() - interval '8 days'`); err != nil {
+		t.Fatal(err)
+	}
+	if status, body := send(); status != http.StatusPaymentRequired {
+		t.Errorf("after the week: status %d, body %s; want 402", status, body)
+	}
+}

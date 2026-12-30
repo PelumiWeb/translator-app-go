@@ -379,130 +379,6 @@
         }
       }
     },
-    "After it, Solo includes 60 minutes and 500 messages a month, for one person." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "بعده، تشمل Solo 60 دقيقة و500 رسالة في الشهر، لشخص واحد."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Danach enthält Solo 60 Minuten und 500 Nachrichten im Monat, für eine Person."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Después, Solo incluye 60 minutos y 500 mensajes al mes, para una persona."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ensuite, Solo comprend 60 minutes et 500 messages par mois, pour une personne."
-          }
-        },
-        "ha" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bayansa, Solo ya ƙunshi mintuna 60 da saƙonni 500 a wata, na mutum ɗaya."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "उसके बाद, Solo में एक व्यक्ति के लिए महीने में 60 मिनट और 500 संदेश शामिल हैं।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Setelah itu, Solo mencakup 60 menit dan 500 pesan sebulan, untuk satu orang."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dopo, Solo include 60 minuti e 500 messaggi al mese, per una persona."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "その後、Soloには1人分として毎月60分とメッセージ500件が含まれます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "그 후 Solo에는 한 사람 기준으로 매달 60분과 메시지 500개가 포함돼요."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Daarna bevat Solo 60 minuten en 500 berichten per maand, voor één persoon."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Potem Solo obejmuje 60 minut i 500 wiadomości miesięcznie, dla jednej osoby."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Depois, o Solo inclui 60 minutos e 500 mensagens por mês, para uma pessoa."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "После неё Solo включает 60 минут и 500 сообщений в месяц для одного человека."
-          }
-        },
-        "sw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Baada yake, Solo inajumuisha dakika 60 na ujumbe 500 kwa mwezi, kwa mtu mmoja."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sonrasında Solo, bir kişi için ayda 60 dakika ve 500 mesaj içerir."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Після нього Solo містить 60 хвилин і 500 повідомлень на місяць для однієї людини."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sau đó, Solo gồm 60 phút và 500 tin nhắn mỗi tháng, cho một người."
-          }
-        },
-        "yo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lẹ́yìn rẹ̀, Solo ní ìṣẹ́jú 60 àti ìfiranṣẹ́ 500 lóṣù, fún ẹnìkan."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "之后，Solo 每月包含 60 分钟和 500 条消息，供一人使用。"
-          }
-        }
-      }
-    },
     "Anyone who has one of these links can listen until it ends. Stop one, and it no longer works." : {
       "localizations" : {
         "ar" : {
@@ -999,126 +875,126 @@
         }
       }
     },
-    "Duo is for two people. They share the free week, then 120 minutes and 1,000 messages a month." : {
+    "Duo is for two people, who share 120 minutes and 1,000 messages a month." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "خطة Duo لشخصين. يتشاركان الأسبوع المجاني، ثم 120 دقيقة و1000 رسالة في الشهر."
+            "value" : "خطة Duo لشخصين يتشاركان 120 دقيقة و1000 رسالة في الشهر."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duo ist für zwei. Sie teilen sich die Gratiswoche, dann 120 Minuten und 1.000 Nachrichten im Monat."
+            "value" : "Duo ist für zwei, die sich 120 Minuten und 1.000 Nachrichten im Monat teilen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duo es para dos personas. Comparten la semana gratis y, después, 120 minutos y 1000 mensajes al mes."
+            "value" : "Duo es para dos personas, que comparten 120 minutos y 1000 mensajes al mes."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duo est pour deux personnes. Elles partagent la semaine gratuite, puis 120 minutes et 1 000 messages par mois."
+            "value" : "Duo est pour deux personnes, qui partagent 120 minutes et 1 000 messages par mois."
           }
         },
         "ha" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duo na mutum biyu ne. Suna raba makon kyauta, sannan mintuna 120 da saƙonni 1,000 a wata."
+            "value" : "Duo na mutum biyu ne, waɗanda ke raba mintuna 120 da saƙonni 1,000 a wata."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duo दो लोगों के लिए है। वे मुफ़्त हफ़्ता, और फिर महीने में 120 मिनट और 1,000 संदेश साझा करते हैं।"
+            "value" : "Duo दो लोगों के लिए है, जो महीने में 120 मिनट और 1,000 संदेश साझा करते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duo untuk dua orang. Mereka berbagi minggu gratis, lalu 120 menit dan 1.000 pesan sebulan."
+            "value" : "Duo untuk dua orang, yang berbagi 120 menit dan 1.000 pesan sebulan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duo è per due persone. Condividono la settimana gratuita, poi 120 minuti e 1.000 messaggi al mese."
+            "value" : "Duo è per due persone, che condividono 120 minuti e 1.000 messaggi al mese."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duoは2人用です。無料の1週間と、その後の毎月120分、メッセージ1,000件を2人で分け合います。"
+            "value" : "Duoは2人用で、毎月120分とメッセージ1,000件を2人で分け合います。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duo는 두 사람용이에요. 무료 1주일과 그 후 매달 120분, 메시지 1,000개를 함께 써요."
+            "value" : "Duo는 두 사람용이고, 매달 120분과 메시지 1,000개를 함께 써요."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duo is voor twee mensen. Zij delen de gratis week, en daarna 120 minuten en 1.000 berichten per maand."
+            "value" : "Duo is voor twee mensen, die 120 minuten en 1.000 berichten per maand delen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duo jest dla dwóch osób. Dzielą darmowy tydzień, a potem 120 minut i 1000 wiadomości miesięcznie."
+            "value" : "Duo jest dla dwóch osób, które dzielą 120 minut i 1000 wiadomości miesięcznie."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Duo é para duas pessoas. Elas dividem a semana grátis e, depois, 120 minutos e 1.000 mensagens por mês."
+            "value" : "O Duo é para duas pessoas, que dividem 120 minutos e 1.000 mensagens por mês."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duo для двоих. Они делят бесплатную неделю, а затем 120 минут и 1000 сообщений в месяц."
+            "value" : "Duo для двоих: они делят 120 минут и 1000 сообщений в месяц."
           }
         },
         "sw" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duo ni ya watu wawili. Wanagawana wiki ya bure, kisha dakika 120 na ujumbe 1,000 kwa mwezi."
+            "value" : "Duo ni ya watu wawili, wanaogawana dakika 120 na ujumbe 1,000 kwa mwezi."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duo iki kişiliktir. Ücretsiz haftayı, sonra ayda 120 dakika ve 1.000 mesajı paylaşırlar."
+            "value" : "Duo iki kişiliktir; ayda 120 dakika ve 1.000 mesajı paylaşırlar."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duo для двох. Вони ділять безкоштовний тиждень, а потім 120 хвилин і 1000 повідомлень на місяць."
+            "value" : "Duo для двох: вони ділять 120 хвилин і 1000 повідомлень на місяць."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duo dành cho hai người. Họ dùng chung tuần miễn phí, rồi 120 phút và 1.000 tin nhắn mỗi tháng."
+            "value" : "Duo dành cho hai người, dùng chung 120 phút và 1.000 tin nhắn mỗi tháng."
           }
         },
         "yo" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duo wà fún ẹni méjì. Wọ́n jọ ń pín ọ̀sẹ̀ ọ̀fẹ́, lẹ́yìn náà ìṣẹ́jú 120 àti ìfiranṣẹ́ 1,000 lóṣù."
+            "value" : "Duo wà fún ẹni méjì, tí wọ́n jọ ń pín ìṣẹ́jú 120 àti ìfiranṣẹ́ 1,000 lóṣù."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duo 供两人使用。两人共用免费周，之后每月共用 120 分钟和 1,000 条消息。"
+            "value" : "Duo 供两人使用，每月共用 120 分钟和 1,000 条消息。"
           }
         }
       }
@@ -1367,6 +1243,130 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在免费试用周和订阅期间，我们会保存面对面用你的声音说出的每段话的时长和时间，用来计算包含的分钟数。不保存说的内容。"
+          }
+        }
+      }
+    },
+    "Each person has one free week. If you delete your account, we keep only a code made from your Apple or Google sign-in, so that a new account doesn't start another. It doesn't say who you are." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لكل شخص أسبوع مجاني واحد. إذا حذفت حسابك، نحتفظ فقط برمز مشتق من تسجيل دخولك عبر Apple أو Google، حتى لا يبدأ حساب جديد أسبوعًا آخر. لا يكشف الرمز من أنت."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jede Person hat eine Gratiswoche. Wenn du dein Konto löschst, behalten wir nur einen Code, der aus deiner Anmeldung bei Apple oder Google gebildet ist, damit ein neues Konto keine weitere beginnt. Er verrät nicht, wer du bist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada persona tiene una semana gratis. Si eliminas tu cuenta, solo guardamos un código creado a partir de tu inicio de sesión con Apple o Google, para que una cuenta nueva no empiece otra. No dice quién eres."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque personne a une semaine gratuite. Si vous supprimez votre compte, nous ne gardons qu'un code créé à partir de votre connexion Apple ou Google, pour qu'un nouveau compte n'en commence pas une autre. Il ne dit pas qui vous êtes."
+          }
+        },
+        "ha" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kowane mutum yana da makon kyauta ɗaya. Idan kun goge asusunku, muna adana lamba kawai da aka yi daga shigarku ta Apple ko Google, don kada sabon asusu ya fara wani. Ba ta faɗin ko ku wane ne."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर व्यक्ति को एक मुफ़्त हफ़्ता मिलता है। अगर आप अपना खाता हटाते हैं, तो हम सिर्फ़ आपके Apple या Google साइन-इन से बना एक कोड रखते हैं, ताकि नया खाता दूसरा हफ़्ता शुरू न करे। वह यह नहीं बताता कि आप कौन हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setiap orang mendapat satu minggu gratis. Jika kamu menghapus akunmu, kami hanya menyimpan kode yang dibuat dari login Apple atau Google-mu, agar akun baru tidak memulai minggu gratis lagi. Kode itu tidak menunjukkan siapa kamu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ogni persona ha una settimana gratuita. Se elimini il tuo account, conserviamo solo un codice creato dal tuo accesso con Apple o Google, perché un nuovo account non ne inizi un'altra. Non dice chi sei."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無料の1週間は1人1回です。アカウントを削除すると、新しいアカウントでもう一度始まらないように、AppleまたはGoogleのサインインから作ったコードだけを保管します。あなたが誰かはわかりません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무료 1주는 한 사람에게 한 번이에요. 계정을 삭제하면, 새 계정으로 다시 시작되지 않도록 Apple 또는 Google 로그인으로 만든 코드만 보관해요. 그 코드로는 누구인지 알 수 없어요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iedereen heeft één gratis week. Als je je account verwijdert, bewaren we alleen een code die van je Apple- of Google-login is gemaakt, zodat een nieuw account er geen tweede begint. Die zegt niet wie je bent."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Każda osoba ma jeden darmowy tydzień. Jeśli usuniesz konto, zachowamy tylko kod utworzony z twojego logowania przez Apple lub Google, aby nowe konto nie zaczęło kolejnego. Nie mówi on, kim jesteś."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada pessoa tem uma semana grátis. Se você apagar sua conta, guardamos só um código criado a partir do seu login com a Apple ou o Google, para que uma conta nova não comece outra. Ele não diz quem você é."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У каждого человека одна бесплатная неделя. Если вы удалите аккаунт, мы сохраним только код, созданный из вашего входа через Apple или Google, чтобы новый аккаунт не начал ещё одну. Он не говорит, кто вы."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kila mtu ana wiki moja ya bure. Ukifuta akaunti yako, tunahifadhi tu msimbo uliotengenezwa kutokana na kuingia kwako kwa Apple au Google, ili akaunti mpya isianze nyingine. Hausemi wewe ni nani."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her kişinin bir ücretsiz haftası vardır. Hesabını silersen, yeni bir hesap ikincisini başlatmasın diye yalnızca Apple veya Google girişinden oluşturulan bir kodu saklarız. Kim olduğunu söylemez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кожна людина має один безкоштовний тиждень. Якщо ви видалите обліковий запис, ми збережемо лише код, створений із вашого входу через Apple або Google, щоб новий обліковий запис не почав ще один. Він не говорить, хто ви."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mỗi người có một tuần miễn phí. Nếu bạn xóa tài khoản, chúng tôi chỉ giữ một mã tạo từ lần đăng nhập Apple hoặc Google của bạn, để tài khoản mới không bắt đầu thêm tuần nữa. Mã đó không cho biết bạn là ai."
+          }
+        },
+        "yo" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ẹnì kọ̀ọ̀kan ní ọ̀sẹ̀ ọ̀fẹ́ kan. Tí o bá pa àkáǹtì rẹ rẹ́, kóòdù kan ṣoṣo tí a ṣe láti inú ìwọlé Apple tàbí Google rẹ ni a ń tọ́jú, kí àkáǹtì tuntun má baà bẹ̀rẹ̀ òmíràn. Kò sọ ẹni tí o jẹ́."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每人有一个免费试用周。如果你删除账号，我们只保留一个由你的 Apple 或 Google 登录生成的代码，以免新账号再次开始免费试用周。它不会显示你是谁。"
           }
         }
       }
@@ -3361,6 +3361,130 @@
         }
       }
     },
+    "See the plans" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض الخطط"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abos ansehen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver los planes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir les offres"
+          }
+        },
+        "ha" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duba tsare-tsaren"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्लान देखें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lihat paket"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vedi i piani"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プランを見る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요금제 보기"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekijk de abonnementen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobacz plany"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver os planos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Посмотреть тарифы"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tazama mipango"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planları gör"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переглянути тарифи"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem các gói"
+          }
+        },
+        "yo" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wo àwọn ètò náà"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看方案"
+          }
+        }
+      }
+    },
     "Send a link" : {
       "localizations" : {
         "ar" : {
@@ -4731,6 +4855,130 @@
         }
       }
     },
+    "Solo includes 60 minutes in your voice and 500 messages a month, for one person." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشمل Solo 60 دقيقة بصوتك و500 رسالة في الشهر، لشخص واحد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo enthält 60 Minuten mit deiner Stimme und 500 Nachrichten im Monat, für eine Person."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo incluye 60 minutos con tu voz y 500 mensajes al mes, para una persona."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo comprend 60 minutes avec votre voix et 500 messages par mois, pour une personne."
+          }
+        },
+        "ha" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo ya ƙunshi mintuna 60 da muryarku da saƙonni 500 a wata, na mutum ɗaya."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo में एक व्यक्ति के लिए महीने में आपकी आवाज़ में 60 मिनट और 500 संदेश शामिल हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo mencakup 60 menit dengan suaramu dan 500 pesan sebulan, untuk satu orang."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo include 60 minuti con la tua voce e 500 messaggi al mese, per una persona."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soloには1人分として、毎月あなたの声60分とメッセージ500件が含まれます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo에는 한 사람 기준으로 매달 내 목소리 60분과 메시지 500개가 포함돼요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo bevat 60 minuten met je stem en 500 berichten per maand, voor één persoon."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo obejmuje 60 minut twoim głosem i 500 wiadomości miesięcznie, dla jednej osoby."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Solo inclui 60 minutos com a sua voz e 500 mensagens por mês, para uma pessoa."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo включает 60 минут вашим голосом и 500 сообщений в месяц для одного человека."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo inajumuisha dakika 60 kwa sauti yako na ujumbe 500 kwa mwezi, kwa mtu mmoja."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo, bir kişi için ayda kendi sesinle 60 dakika ve 500 mesaj içerir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo містить 60 хвилин вашим голосом і 500 повідомлень на місяць для однієї людини."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo gồm 60 phút bằng giọng của bạn và 500 tin nhắn mỗi tháng, cho một người."
+          }
+        },
+        "yo" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo ní ìṣẹ́jú 60 ní ohùn rẹ àti ìfiranṣẹ́ 500 lóṣù, fún ẹnìkan."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo 每月包含 60 分钟你的声音和 500 条消息，供一人使用。"
+          }
+        }
+      }
+    },
     "Solo · for one" : {
       "localizations" : {
         "ar" : {
@@ -5099,6 +5347,254 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 重新从零开始计算。"
+          }
+        }
+      }
+    },
+    "Subscribe to keep sending" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اشترك لمواصلة الإرسال"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonniere, um weiter zu senden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suscríbete para seguir enviando"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnez-vous pour continuer à envoyer"
+          }
+        },
+        "ha" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yi rajista don ci gaba da aikawa"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "भेजते रहने के लिए सदस्यता लें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berlangganan untuk terus mengirim"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbonati per continuare a inviare"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "送信を続けるには登録してください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계속 보내려면 구독하세요"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neem een abonnement om te blijven versturen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wykup subskrypcję, aby dalej wysyłać"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assine para continuar enviando"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оформите подписку, чтобы продолжать отправлять"
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jisajili ili uendelee kutuma"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göndermeye devam etmek için abone ol"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оформіть підписку, щоб надсилати далі"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đăng ký để tiếp tục gửi"
+          }
+        },
+        "yo" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forúkọ sílẹ̀ láti máa fi ránṣẹ́ nìṣó"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "订阅后即可继续发送"
+          }
+        }
+      }
+    },
+    "Subscribe to send. Your note is kept here to send then." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اشترك لترسل. رسالتك محفوظة هنا لتُرسَل حينها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließe ein Abo ab, um zu senden. Deine Nachricht wird hier aufbewahrt und dann gesendet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suscríbete para enviar. Tu nota se queda aquí para enviarla entonces."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnez-vous pour envoyer. Votre note est gardée ici pour être envoyée ensuite."
+          }
+        },
+        "ha" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yi rajista don aikawa. An adana saƙonku a nan don a aika shi a lokacin."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "भेजने के लिए सदस्यता लें। आपका नोट तब भेजने के लिए यहीं रखा है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berlangganan untuk mengirim. Pesanmu disimpan di sini untuk dikirim nanti."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbonati per inviare. La tua nota resta qui per essere inviata allora."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "送信するには登録してください。メッセージはここに残り、そのときに送信できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보내려면 구독하세요. 메시지는 그때 보낼 수 있도록 여기 남아 있어요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neem een abonnement om te versturen. Je bericht blijft hier om dan te versturen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wykup subskrypcję, aby wysyłać. Twoja wiadomość czeka tu, żeby ją wtedy wysłać."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assine para enviar. Sua nota fica guardada aqui para ser enviada depois."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оформите подписку, чтобы отправлять. Ваше сообщение сохранится здесь, чтобы отправить его тогда."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jisajili ili utume. Ujumbe wako umehifadhiwa hapa ili utumwe wakati huo."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göndermek için abone ol. Notun o zaman gönderilmek üzere burada saklanıyor."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оформіть підписку, щоб надсилати. Ваше повідомлення збережеться тут, щоб надіслати його тоді."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đăng ký để gửi. Tin nhắn của bạn được giữ ở đây để gửi khi đó."
+          }
+        },
+        "yo" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forúkọ sílẹ̀ láti fi ránṣẹ́. A ń pa ìfiranṣẹ́ rẹ mọ́ síbí láti fi ránṣẹ́ nígbà náà."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "订阅后即可发送。你的语音会保留在这里，届时再发送。"
           }
         }
       }
@@ -6091,6 +6587,130 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "本月用你的声音说话的分钟数已用完。订阅续订后会恢复你的声音。"
+          }
+        }
+      }
+    },
+    "Two people, one phone, each speaking their own language. Both plans include it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شخصان، هاتف واحد، وكل منهما يتكلم بلغته. متاح في الخطتين."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zwei Menschen, ein Telefon, jeder in seiner eigenen Sprache. In beiden Abos enthalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dos personas, un teléfono, cada una hablando su idioma. Está incluido en los dos planes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deux personnes, un téléphone, chacune parlant sa propre langue. Inclus dans les deux offres."
+          }
+        },
+        "ha" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mutane biyu, waya ɗaya, kowa yana magana da harshensa. Yana cikin duka tsare-tsaren biyu."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दो लोग, एक फ़ोन, हर कोई अपनी भाषा में। यह दोनों प्लान में शामिल है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dua orang, satu ponsel, masing-masing berbicara dalam bahasanya sendiri. Termasuk dalam kedua paket."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Due persone, un telefono, ognuna nella propria lingua. È inclusa in entrambi i piani."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2人で1台の電話を使い、それぞれ自分の言語で話せます。どちらのプランにも含まれます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "두 사람이 한 휴대폰으로, 각자 자기 언어로 말해요. 두 요금제에 모두 포함돼요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twee mensen, één telefoon, ieder in de eigen taal. Inbegrepen in beide abonnementen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dwie osoby, jeden telefon, każda mówi w swoim języku. W obu planach."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duas pessoas, um telefone, cada uma falando seu próprio idioma. Está incluído nos dois planos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Два человека, один телефон, и каждый говорит на своём языке. Входит в оба тарифа."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watu wawili, simu moja, kila mmoja akizungumza lugha yake. Imo katika mipango yote miwili."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İki kişi, tek telefon, herkes kendi dilinde. İki plana da dahildir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Двоє людей, один телефон, і кожен говорить своєю мовою. Входить в обидва тарифи."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai người, một điện thoại, mỗi người nói ngôn ngữ của mình. Có trong cả hai gói."
+          }
+        },
+        "yo" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ènìyàn méjì, fóònù kan, ẹnì kọ̀ọ̀kan ń sọ èdè tirẹ̀. Ó wà nínú ètò méjèèjì."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "两个人，一部手机，各说各的语言。两种方案都包含。"
           }
         }
       }
@@ -32582,130 +33202,6 @@
         }
       }
     },
-    "See the plan" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "عرض الخطة"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plan ansehen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ver el plan"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voir l'offre"
-          }
-        },
-        "ha" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Duba tsarin"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "प्लान देखें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lihat paketnya"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vedi il piano"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "プランを見る"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "요금제 보기"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bekijk het abonnement"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zobacz plan"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ver o plano"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Посмотреть тариф"
-          }
-        },
-        "sw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tazama mpango"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Planı gör"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Переглянути тариф"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Xem gói"
-          }
-        },
-        "yo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wo ètò náà"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "查看方案"
-          }
-        }
-      }
-    },
     "Selected" : {
       "localizations" : {
         "ar" : {
@@ -33074,130 +33570,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "发送邀请"
-          }
-        }
-      }
-    },
-    "Send voice notes and messages in your voice. Unless you cancel, it becomes the monthly subscription when the week ends." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أرسل رسائل صوتية ونصية بصوتك. ما لم تُلغِ، يصبح الاشتراك الشهري عند انتهاء الأسبوع."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sende Sprach- und Textnachrichten mit deiner Stimme. Wenn du nicht kündigst, wird daraus am Ende der Woche das Monatsabo."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Envía notas de voz y mensajes con tu voz. Si no cancelas, se convierte en la suscripción mensual cuando termine la semana."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Envoyez des notes vocales et des messages avec votre voix. Sauf si vous annulez, cela devient l'abonnement mensuel à la fin de la semaine."
-          }
-        },
-        "ha" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aika saƙonnin murya da saƙonni da muryarku. Sai dai idan kun soke, zai zama rajistar wata-wata idan makon ya ƙare."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अपनी आवाज़ में वॉइस नोट और संदेश भेजें। अगर आप रद्द नहीं करते, तो हफ़्ता खत्म होने पर यह मासिक सदस्यता बन जाता है।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kirim pesan suara dan pesan dengan suaramu. Kecuali kamu membatalkan, ini menjadi langganan bulanan saat minggu ini berakhir."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Invia note vocali e messaggi con la tua voce. Se non annulli, alla fine della settimana diventa l'abbonamento mensile."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "あなたの声でボイスメッセージとメッセージを送れます。キャンセルしない限り、1週間が終わると月額サブスクリプションになります。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "내 목소리로 음성 메시지와 메시지를 보내세요. 취소하지 않으면 1주가 끝날 때 월간 구독으로 바뀝니다."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verstuur spraak- en tekstberichten met je stem. Tenzij je opzegt, wordt het aan het eind van de week het maandabonnement."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wysyłaj wiadomości głosowe i tekstowe swoim głosem. Jeśli nie anulujesz, po tygodniu zmieni się to w subskrypcję miesięczną."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Envie notas de voz e mensagens com a sua voz. Se não cancelar, vira a assinatura mensal quando a semana terminar."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отправляйте голосовые и текстовые сообщения своим голосом. Если не отменить, по окончании недели начнётся ежемесячная подписка."
-          }
-        },
-        "sw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tuma ujumbe wa sauti na ujumbe kwa sauti yako. Usipoghairi, unakuwa usajili wa kila mwezi wiki inapoisha."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kendi sesinle sesli mesajlar ve mesajlar gönder. İptal etmezsen hafta bitince aylık aboneliğe dönüşür."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Надсилайте голосові та текстові повідомлення своїм голосом. Якщо не скасувати, після тижня почнеться щомісячна підписка."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gửi tin nhắn thoại và tin nhắn bằng giọng của bạn. Trừ khi bạn hủy, gói sẽ chuyển thành đăng ký hằng tháng khi hết tuần."
-          }
-        },
-        "yo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fi àwọn ìfiranṣẹ́ ohùn àti ìfiranṣẹ́ ránṣẹ́ ní ohùn rẹ. Àyàfi tí o bá fagilé, yóò di ìforúkọsílẹ̀ oṣooṣù nígbà tí ọ̀sẹ̀ náà bá parí."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用你的声音发送语音消息和文字消息。除非你取消，否则本周结束后将转为按月订阅。"
           }
         }
       }
@@ -37421,378 +37793,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "开始录音"
-          }
-        }
-      }
-    },
-    "Start your free week" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ابدأ أسبوعك المجاني"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gratiswoche starten"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empieza tu semana gratis"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Commencer votre semaine gratuite"
-          }
-        },
-        "ha" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fara makon kyautarku"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अपना मुफ़्त हफ़्ता शुरू करें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mulai minggu gratismu"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inizia la settimana gratuita"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無料の1週間を始める"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "무료 1주 시작하기"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Begin je gratis week"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rozpocznij darmowy tydzień"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Começar sua semana grátis"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Начать бесплатную неделю"
-          }
-        },
-        "sw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anza wiki yako ya bure"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ücretsiz haftanı başlat"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Почати безкоштовний тиждень"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bắt đầu tuần miễn phí"
-          }
-        },
-        "yo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bẹ̀rẹ̀ ọ̀sẹ̀ ọ̀fẹ́ rẹ"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "开始免费试用周"
-          }
-        }
-      }
-    },
-    "Start your free week to send" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ابدأ أسبوعك المجاني لترسل"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Starte deine Gratiswoche, um zu senden"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empieza tu semana gratis para enviar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Commencez votre semaine gratuite pour envoyer"
-          }
-        },
-        "ha" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fara makon kyautarku don aikawa"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "भेजने के लिए अपना मुफ़्त हफ़्ता शुरू करें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mulai minggu gratismu untuk mengirim"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inizia la settimana gratuita per inviare"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "送信するには無料の1週間を始めてください"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "보내려면 무료 1주를 시작하세요"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Begin je gratis week om te versturen"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rozpocznij darmowy tydzień, aby wysyłać"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comece sua semana grátis para enviar"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Начните бесплатную неделю, чтобы отправлять"
-          }
-        },
-        "sw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anza wiki yako ya bure ili utume"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Göndermek için ücretsiz haftanı başlat"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Почніть безкоштовний тиждень, щоб надсилати"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bắt đầu tuần miễn phí để gửi"
-          }
-        },
-        "yo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bẹ̀rẹ̀ ọ̀sẹ̀ ọ̀fẹ́ rẹ láti fi ránṣẹ́"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "开始免费试用周即可发送"
-          }
-        }
-      }
-    },
-    "Start your free week, or subscribe, to send. Your note is kept here to send then." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ابدأ أسبوعك المجاني أو اشترك لترسل. رسالتك محفوظة هنا لتُرسَل حينها."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Starte deine Gratiswoche oder schließe ein Abo ab, um zu senden. Deine Nachricht wird hier aufbewahrt und dann gesendet."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empieza tu semana gratis o suscríbete para enviar. Tu nota se queda aquí para enviarla entonces."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Commencez votre semaine gratuite, ou abonnez-vous, pour envoyer. Votre note est gardée ici pour être envoyée ensuite."
-          }
-        },
-        "ha" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fara makon kyautarku, ko ku yi rajista, don aikawa. An adana saƙonku a nan don a aika shi a lokacin."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "भेजने के लिए अपना मुफ़्त हफ़्ता शुरू करें, या सदस्यता लें। आपका नोट तब भेजने के लिए यहीं रखा है।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mulai minggu gratismu, atau berlangganan, untuk mengirim. Pesanmu disimpan di sini untuk dikirim nanti."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inizia la settimana gratuita, o abbonati, per inviare. La tua nota resta qui per essere inviata allora."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "送信するには無料の1週間を始めるか、登録してください。メッセージはここに残り、そのときに送信されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "보내려면 무료 1주를 시작하거나 구독하세요. 메시지는 그때 보낼 수 있도록 여기 남아 있어요."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Begin je gratis week, of neem een abonnement, om te versturen. Je bericht blijft hier om dan te versturen."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rozpocznij darmowy tydzień lub wykup subskrypcję, aby wysyłać. Twoja wiadomość czeka tu, żeby ją wtedy wysłać."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comece sua semana grátis ou assine para enviar. Sua nota fica guardada aqui para ser enviada depois."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Начните бесплатную неделю или оформите подписку, чтобы отправлять. Ваше сообщение сохранится здесь, чтобы отправить его тогда."
-          }
-        },
-        "sw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anza wiki yako ya bure, au jisajili, ili utume. Ujumbe wako umehifadhiwa hapa ili utumwe wakati huo."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Göndermek için ücretsiz haftanı başlat ya da abone ol. Notun o zaman gönderilmek üzere burada saklanıyor."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Почніть безкоштовний тиждень або оформіть підписку, щоб надсилати. Ваше повідомлення збережеться тут, щоб надіслати його тоді."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bắt đầu tuần miễn phí, hoặc đăng ký, để gửi. Tin nhắn của bạn được giữ ở đây để gửi khi đó."
-          }
-        },
-        "yo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bẹ̀rẹ̀ ọ̀sẹ̀ ọ̀fẹ́ rẹ, tàbí forúkọ sílẹ̀, láti fi ránṣẹ́. A ń pa ìfiranṣẹ́ rẹ mọ́ síbí láti fi ránṣẹ́ nígbà náà."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "开始免费试用周或订阅后即可发送。你的语音会保留在这里，届时再发送。"
           }
         }
       }
@@ -48993,130 +48993,6 @@
     "Turn speech into text" : {
 
     },
-    "Two people, one phone, each speaking their own language. It comes with your free week, and with the subscription after it." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "شخصان، هاتف واحد، وكل منهما يتكلم بلغته. متاح مع أسبوعك المجاني، ثم مع الاشتراك."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zwei Menschen, ein Telefon, jeder in seiner eigenen Sprache. Inklusive in deiner Gratiswoche und danach im Abo."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dos personas, un teléfono, cada una hablando su idioma. Viene con tu semana gratis y con la suscripción después."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deux personnes, un téléphone, chacune parlant sa propre langue. Inclus dans votre semaine gratuite, puis dans l'abonnement."
-          }
-        },
-        "ha" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mutane biyu, waya ɗaya, kowa yana magana da harshensa. Yana zuwa tare da makon kyautarku, da kuma rajista bayansa."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "दो लोग, एक फ़ोन, हर कोई अपनी भाषा में। यह आपके मुफ़्त हफ़्ते के साथ आता है, और उसके बाद सदस्यता के साथ।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dua orang, satu ponsel, masing-masing berbicara dalam bahasanya sendiri. Termasuk dalam minggu gratismu, lalu dalam langganan sesudahnya."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Due persone, un telefono, ognuna nella propria lingua. È inclusa nella settimana gratuita e poi nell'abbonamento."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "2人で1台の電話を使い、それぞれ自分の言語で話せます。無料の1週間と、その後のサブスクリプションで使えます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "두 사람이 한 휴대폰으로, 각자 자기 언어로 말해요. 무료 1주와 그 이후의 구독에 포함돼요."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Twee mensen, één telefoon, ieder in de eigen taal. Inbegrepen in je gratis week, en daarna in het abonnement."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dwie osoby, jeden telefon, każda mówi w swoim języku. W ramach darmowego tygodnia, a potem subskrypcji."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Duas pessoas, um telefone, cada uma falando seu próprio idioma. Vem com sua semana grátis e com a assinatura depois."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Два человека, один телефон, и каждый говорит на своём языке. Входит в бесплатную неделю и затем в подписку."
-          }
-        },
-        "sw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Watu wawili, simu moja, kila mmoja akizungumza lugha yake. Inakuja na wiki yako ya bure, na na usajili baadaye."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "İki kişi, tek telefon, herkes kendi dilinde. Ücretsiz haftanla, sonra da abonelikle birlikte gelir."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Двоє людей, один телефон, і кожен говорить своєю мовою. Входить у безкоштовний тиждень, а потім у підписку."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hai người, một điện thoại, mỗi người nói ngôn ngữ của mình. Có trong tuần miễn phí của bạn, và trong gói đăng ký sau đó."
-          }
-        },
-        "yo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ènìyàn méjì, fóònù kan, ẹnì kọ̀ọ̀kan ń sọ èdè tirẹ̀. Ó wà pẹ̀lú ọ̀sẹ̀ ọ̀fẹ́ rẹ, àti pẹ̀lú ìforúkọsílẹ̀ lẹ́yìn rẹ̀."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "两个人，一部手机，各说各的语言。免费试用周内可用，之后随订阅提供。"
-          }
-        }
-      }
-    },
     "Unblock" : {
       "localizations" : {
         "ar" : {
@@ -55324,6 +55200,130 @@
         }
       }
     },
+    "You've sent as much as your free week includes. Subscribe to keep sending." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أرسلت كل ما يشمله أسبوعك المجاني. اشترك لمواصلة الإرسال."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast alles gesendet, was deine Gratiswoche enthält. Schließe ein Abo ab, um weiter zu senden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has enviado todo lo que incluye tu semana gratis. Suscríbete para seguir enviando."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez envoyé tout ce que comprend votre semaine gratuite. Abonnez-vous pour continuer à envoyer."
+          }
+        },
+        "ha" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun aika duk abin da makon kyautarku ya ƙunsa. Yi rajista don ci gaba da aikawa."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके मुफ़्त हफ़्ते में जितना शामिल था, आप उतना भेज चुके हैं। भेजते रहने के लिए सदस्यता लें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamu sudah mengirim sebanyak yang termasuk dalam minggu gratismu. Berlangganan untuk terus mengirim."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai inviato tutto ciò che include la settimana gratuita. Abbonati per continuare a inviare."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無料の1週間に含まれる分をすべて送信しました。送信を続けるには登録してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무료 1주에 포함된 만큼 모두 보냈어요. 계속 보내려면 구독하세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je hebt alles verstuurd wat je gratis week bevat. Neem een abonnement om te blijven versturen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wysłano już wszystko, co obejmuje darmowy tydzień. Wykup subskrypcję, aby dalej wysyłać."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você enviou tudo o que sua semana grátis inclui. Assine para continuar enviando."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы отправили всё, что включает бесплатная неделя. Оформите подписку, чтобы продолжать отправлять."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umetuma kiasi chote kilichomo katika wiki yako ya bure. Jisajili ili uendelee kutuma."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz haftanın içerdiği kadarını gönderdin. Göndermeye devam etmek için abone ol."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ви надіслали все, що включає безкоштовний тиждень. Оформіть підписку, щоб надсилати далі."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn đã gửi hết số lượng có trong tuần miễn phí. Đăng ký để tiếp tục gửi."
+          }
+        },
+        "yo" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ti fi gbogbo ohun tí ó wà nínú ọ̀sẹ̀ ọ̀fẹ́ rẹ ránṣẹ́. Forúkọ sílẹ̀ láti máa fi ránṣẹ́ nìṣó."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免费试用周包含的数量已全部发送。订阅后即可继续发送。"
+          }
+        }
+      }
+    },
     "You've used the minutes in your voice that one day allows. Your voice comes back later." : {
       "localizations" : {
         "ar" : {
@@ -55826,254 +55826,6 @@
         }
       }
     },
-    "Your free week includes 10 minutes in your voice, for voice notes and Face to face, and 50 messages." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يشمل أسبوعك المجاني 10 دقائق بصوتك للرسائل الصوتية و«وجهًا لوجه»، و50 رسالة نصية."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deine Gratiswoche umfasst 10 Minuten mit deiner Stimme, für Sprachnachrichten und Gegenüber, und 50 Textnachrichten."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu semana gratis incluye 10 minutos con tu voz, para notas de voz y Cara a cara, y 50 mensajes."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre semaine gratuite comprend 10 minutes avec votre voix, pour les notes vocales et Face à face, et 50 messages."
-          }
-        },
-        "ha" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Makon kyautarku ya haɗa da minti 10 da muryarku, don saƙonnin murya da Fuska da fuska, da saƙonni 50."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपके मुफ़्त हफ़्ते में आपकी आवाज़ में 10 मिनट, वॉइस नोट और आमने-सामने के लिए, और 50 संदेश शामिल हैं।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Minggu gratismu mencakup 10 menit dengan suaramu, untuk pesan suara dan Tatap muka, serta 50 pesan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La settimana gratuita include 10 minuti con la tua voce, per note vocali e Faccia a faccia, e 50 messaggi."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無料の1週間には、ボイスメッセージと対面で使えるあなたの声10分と、メッセージ50件が含まれます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "무료 1주에는 음성 메시지와 대면에 쓸 수 있는 내 목소리 10분과 메시지 50개가 포함돼요."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Je gratis week bevat 10 minuten met je stem, voor spraakberichten en Oog in oog, en 50 tekstberichten."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Darmowy tydzień obejmuje 10 minut twoim głosem, na wiadomości głosowe i Twarzą w twarz, oraz 50 wiadomości tekstowych."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sua semana grátis inclui 10 minutos com a sua voz, para notas de voz e Cara a cara, e 50 mensagens."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Бесплатная неделя включает 10 минут вашим голосом, для голосовых сообщений и «Лицом к лицу», и 50 текстовых сообщений."
-          }
-        },
-        "sw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wiki yako ya bure inajumuisha dakika 10 kwa sauti yako, kwa ujumbe wa sauti na Ana kwa ana, na ujumbe 50."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ücretsiz haftan, sesli mesajlar ve Yüz yüze için kendi sesinle 10 dakika ve 50 mesaj içerir."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Безкоштовний тиждень включає 10 хвилин вашим голосом, для голосових повідомлень і «Віч-на-віч», і 50 текстових повідомлень."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tuần miễn phí gồm 10 phút bằng giọng của bạn, cho tin nhắn thoại và Trực tiếp, cùng 50 tin nhắn."
-          }
-        },
-        "yo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ọ̀sẹ̀ ọ̀fẹ́ rẹ ní ìṣẹ́jú 10 ní ohùn rẹ, fún ìfiranṣẹ́ ohùn àti Ojú sí ojú, àti ìfiranṣẹ́ 50 nínú."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "免费试用周包含 10 分钟你的声音（用于语音消息和面对面）和 50 条文字消息。"
-          }
-        }
-      }
-    },
-    "Your free week's minutes in your voice are used. Your voice comes back when your subscription starts." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "استخدمت دقائق أسبوعك المجاني بصوتك. سيعود صوتك عند بدء اشتراكك."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Minuten deiner Gratiswoche mit deiner Stimme sind aufgebraucht. Deine Stimme ist wieder da, wenn dein Abo beginnt."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Has usado los minutos con tu voz de tu semana gratis. Tu voz vuelve cuando empiece tu suscripción."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les minutes avec votre voix de votre semaine gratuite sont utilisées. Votre voix revient au début de votre abonnement."
-          }
-        },
-        "ha" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kun yi amfani da mintunan makon kyautarku da muryarku. Muryarku za ta dawo idan rajistarku ta fara."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपके मुफ़्त हफ़्ते के आपकी आवाज़ वाले मिनट खत्म हो गए हैं। सदस्यता शुरू होने पर आपकी आवाज़ लौट आएगी।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Menit dengan suaramu di minggu gratis sudah habis. Suaramu kembali saat langgananmu dimulai."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hai usato i minuti con la tua voce della settimana gratuita. La tua voce torna quando inizia l'abbonamento."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無料の1週間で使えるあなたの声の時間を使い切りました。サブスクリプションが始まると、あなたの声に戻ります。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "무료 1주 동안 쓸 수 있는 내 목소리 시간을 모두 썼어요. 구독이 시작되면 내 목소리가 돌아와요."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "De minuten met je stem uit je gratis week zijn op. Je stem komt terug als je abonnement begint."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Minuty twoim głosem z darmowego tygodnia się skończyły. Twój głos wróci, gdy zacznie się subskrypcja."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você usou os minutos com a sua voz da semana grátis. Sua voz volta quando sua assinatura começar."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Минуты вашим голосом в бесплатной неделе закончились. Ваш голос вернётся, когда начнётся подписка."
-          }
-        },
-        "sw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Umetumia dakika za sauti yako za wiki ya bure. Sauti yako itarudi usajili wako utakapoanza."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ücretsiz haftandaki kendi sesinle konuşma dakikaların bitti. Aboneliğin başlayınca sesin geri gelir."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Хвилини вашим голосом у безкоштовному тижні закінчилися. Ваш голос повернеться, коли почнеться підписка."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bạn đã dùng hết số phút bằng giọng của mình trong tuần miễn phí. Giọng của bạn sẽ trở lại khi gói đăng ký bắt đầu."
-          }
-        },
-        "yo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O ti lo ìṣẹ́jú ohùn rẹ tí ọ̀sẹ̀ ọ̀fẹ́ fún ọ. Ohùn rẹ yóò padà nígbà tí ìforúkọsílẹ̀ rẹ bá bẹ̀rẹ̀."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "免费试用周中用你声音的分钟数已用完。订阅开始后，你的声音就会回来。"
-          }
-        }
-      }
-    },
     "You're subscribed" : {
       "localizations" : {
         "ar" : {
@@ -56570,130 +56322,6 @@
         }
       }
     },
-    "You've sent as much as the free week allows. Your subscription starts when the week ends." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أرسلت كل ما يسمح به الأسبوع المجاني. يبدأ اشتراكك عند انتهاء الأسبوع."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Du hast so viel gesendet, wie die Gratiswoche erlaubt. Dein Abo beginnt, wenn die Woche endet."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Has enviado todo lo que permite la semana gratis. Tu suscripción empieza cuando termine la semana."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vous avez envoyé tout ce que permet la semaine gratuite. Votre abonnement commence à la fin de la semaine."
-          }
-        },
-        "ha" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kun aika iyakar abin da makon kyauta ke bari. Rajistarku za ta fara idan makon ya ƙare."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "मुफ़्त हफ़्ते में जितना भेजा जा सकता है, आपने उतना भेज दिया है। हफ़्ता खत्म होने पर आपकी सदस्यता शुरू होगी।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kamu sudah mengirim sebanyak yang diizinkan minggu gratis. Langgananmu dimulai saat minggu ini berakhir."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hai inviato tutto ciò che la settimana gratuita consente. L'abbonamento inizia quando finisce la settimana."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無料の1週間で送れる上限に達しました。1週間が終わるとサブスクリプションが始まります。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "무료 1주에 보낼 수 있는 만큼 모두 보냈어요. 1주가 끝나면 구독이 시작돼요."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Je hebt zoveel verstuurd als de gratis week toestaat. Je abonnement begint als de week voorbij is."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wysłałeś tyle, ile pozwala darmowy tydzień. Subskrypcja zacznie się po jego końcu."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você já enviou tudo o que a semana grátis permite. Sua assinatura começa quando a semana terminar."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вы отправили всё, что позволяет бесплатная неделя. Подписка начнётся, когда неделя закончится."
-          }
-        },
-        "sw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Umetuma kiasi chote ambacho wiki ya bure inaruhusu. Usajili wako unaanza wiki inapoisha."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ücretsiz haftanın izin verdiği kadar gönderdin. Aboneliğin hafta bitince başlar."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ви надіслали все, що дозволяє безкоштовний тиждень. Підписка почнеться, коли тиждень закінчиться."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bạn đã gửi hết mức tuần miễn phí cho phép. Gói đăng ký của bạn bắt đầu khi hết tuần."
-          }
-        },
-        "yo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O ti fi gbogbo ohun tí ọ̀sẹ̀ ọ̀fẹ́ gbà ránṣẹ́. Ìforúkọsílẹ̀ rẹ yóò bẹ̀rẹ̀ nígbà tí ọ̀sẹ̀ náà bá parí."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你已用完免费试用周的额度。订阅将在本周结束时开始。"
-          }
-        }
-      }
-    },
     "Your account" : {
       "localizations" : {
         "ar" : {
@@ -56942,126 +56570,374 @@
         }
       }
     },
-    "Your free week has started" : {
+    "Your free week" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "بدأ أسبوعك المجاني"
+            "value" : "أسبوعك المجاني"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine Gratiswoche hat begonnen"
+            "value" : "Deine Gratiswoche"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu semana gratis ha empezado"
+            "value" : "Tu semana gratis"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Votre semaine gratuite a commencé"
+            "value" : "Votre semaine gratuite"
           }
         },
         "ha" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Makon kyautarku ya fara"
+            "value" : "Makon kyautarku"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आपका मुफ़्त हफ़्ता शुरू हो गया है"
+            "value" : "आपका मुफ़्त हफ़्ता"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Minggu gratismu sudah dimulai"
+            "value" : "Minggu gratismu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La tua settimana gratuita è iniziata"
+            "value" : "La tua settimana gratuita"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "無料の1週間が始まりました"
+            "value" : "無料の1週間"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "무료 1주가 시작되었어요"
+            "value" : "무료 1주"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je gratis week is begonnen"
+            "value" : "Je gratis week"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Twój darmowy tydzień się zaczął"
+            "value" : "Twój darmowy tydzień"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sua semana grátis começou"
+            "value" : "Sua semana grátis"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ваша бесплатная неделя началась"
+            "value" : "Ваша бесплатная неделя"
           }
         },
         "sw" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wiki yako ya bure imeanza"
+            "value" : "Wiki yako ya bure"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ücretsiz haftan başladı"
+            "value" : "Ücretsiz haftan"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ваш безкоштовний тиждень почався"
+            "value" : "Ваш безкоштовний тиждень"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tuần miễn phí của bạn đã bắt đầu"
+            "value" : "Tuần miễn phí của bạn"
           }
         },
         "yo" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ọ̀sẹ̀ ọ̀fẹ́ rẹ ti bẹ̀rẹ̀"
+            "value" : "Ọ̀sẹ̀ ọ̀fẹ́ rẹ"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你的免费试用周已开始"
+            "value" : "你的免费试用周"
+          }
+        }
+      }
+    },
+    "Your free week is used up. Choose a plan to keep sending." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انتهى أسبوعك المجاني. اختر خطة لمواصلة الإرسال."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Gratiswoche ist aufgebraucht. Wähle ein Abo, um weiter zu senden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu semana gratis se ha acabado. Elige un plan para seguir enviando."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre semaine gratuite est épuisée. Choisissez une offre pour continuer à envoyer."
+          }
+        },
+        "ha" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makon kyautarku ya ƙare. Zaɓi tsari don ci gaba da aikawa."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका मुफ़्त हफ़्ता खत्म हो गया है। भेजते रहने के लिए प्लान चुनें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minggu gratismu sudah habis. Pilih paket untuk terus mengirim."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua settimana gratuita è finita. Scegli un piano per continuare a inviare."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無料の1週間を使い切りました。送信を続けるにはプランを選んでください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무료 1주를 모두 썼어요. 계속 보내려면 요금제를 선택하세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je gratis week is op. Kies een abonnement om te blijven versturen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój darmowy tydzień się skończył. Wybierz plan, aby dalej wysyłać."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua semana grátis acabou. Escolha um plano para continuar enviando."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваша бесплатная неделя закончилась. Выберите тариф, чтобы продолжать отправлять."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiki yako ya bure imeisha. Chagua mpango ili uendelee kutuma."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz haftan bitti. Göndermeye devam etmek için bir plan seç."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш безкоштовний тиждень закінчився. Виберіть тариф, щоб надсилати далі."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuần miễn phí của bạn đã hết. Chọn một gói để tiếp tục gửi."
+          }
+        },
+        "yo" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ọ̀sẹ̀ ọ̀fẹ́ rẹ ti parí. Yan ètò kan láti máa fi ránṣẹ́ nìṣó."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的免费试用周已用完。选择方案即可继续发送。"
+          }
+        }
+      }
+    },
+    "Your free week's minutes in your voice are used. Subscribe to speak in your voice again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدمت دقائق أسبوعك المجاني بصوتك. اشترك لتتكلم بصوتك من جديد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Minuten deiner Gratiswoche mit deiner Stimme sind aufgebraucht. Schließe ein Abo ab, um wieder mit deiner Stimme zu sprechen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has usado los minutos con tu voz de tu semana gratis. Suscríbete para volver a hablar con tu voz."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les minutes avec votre voix de votre semaine gratuite sont utilisées. Abonnez-vous pour parler à nouveau avec votre voix."
+          }
+        },
+        "ha" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun yi amfani da mintunan makon kyautarku da muryarku. Yi rajista don sake magana da muryarku."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके मुफ़्त हफ़्ते के आपकी आवाज़ वाले मिनट खत्म हो गए हैं। फिर से अपनी आवाज़ में बोलने के लिए सदस्यता लें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menit dengan suaramu di minggu gratis sudah habis. Berlangganan untuk berbicara dengan suaramu lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai usato i minuti con la tua voce della settimana gratuita. Abbonati per parlare di nuovo con la tua voce."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無料の1週間で使えるあなたの声の時間を使い切りました。もう一度あなたの声で話すには登録してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무료 1주 동안 쓸 수 있는 내 목소리 시간을 모두 썼어요. 다시 내 목소리로 말하려면 구독하세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De minuten met je stem uit je gratis week zijn op. Neem een abonnement om weer met je eigen stem te spreken."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minuty twoim głosem z darmowego tygodnia się skończyły. Wykup subskrypcję, aby znów mówić swoim głosem."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você usou os minutos com a sua voz da semana grátis. Assine para falar com a sua voz de novo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Минуты вашим голосом в бесплатной неделе закончились. Оформите подписку, чтобы снова говорить своим голосом."
+          }
+        },
+        "sw" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umetumia dakika za sauti yako za wiki ya bure. Jisajili ili uzungumze kwa sauti yako tena."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz haftandaki kendi sesinle konuşma dakikaların bitti. Yeniden kendi sesinle konuşmak için abone ol."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хвилини вашим голосом у безкоштовному тижні закінчилися. Оформіть підписку, щоб знову говорити своїм голосом."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn đã dùng hết số phút bằng giọng của mình trong tuần miễn phí. Đăng ký để lại nói bằng giọng của bạn."
+          }
+        },
+        "yo" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ti lo ìṣẹ́jú ohùn rẹ tí ọ̀sẹ̀ ọ̀fẹ́ fún ọ. Forúkọ sílẹ̀ láti tún sọ̀rọ̀ ní ohùn rẹ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免费试用周中用你声音的分钟数已用完。订阅后即可再次用你的声音说话。"
           }
         }
       }

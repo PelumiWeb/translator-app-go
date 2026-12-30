@@ -47,23 +47,23 @@ export default function Terms() {
       <h2>Subscription</h2>
       <p>
         On the App Store, sending voice notes and messages, and using the interpreter, needs a subscription, after a
-        free week. The free week includes 10 minutes in your voice, for voice notes and the interpreter, and 50
-        messages. Reading and hearing what you&rsquo;re sent is always free.
+        free week. The free week begins when you sign up, asks for no payment, and includes 10 minutes in your voice,
+        for voice notes and the interpreter, and 50 messages. It ends after 7 days, and doesn&rsquo;t become a
+        subscription by itself. Each person has one. Reading and hearing what you&rsquo;re sent is always free.
       </p>
       <p>
         The subscription is bought from Apple, at the price the app shows before you start, in your country&rsquo;s
         currency. It renews every month, and Apple charges your Apple account, until you cancel it in your
         iPhone&rsquo;s settings, under your name, then Subscriptions. Cancel at least 24 hours before it renews to stop
-        the next charge; you keep what you&rsquo;ve paid for until then. Cancel during the free week and you pay
-        nothing. Refunds are asked for from Apple. Deleting your {APP_NAME} account doesn&rsquo;t cancel the
-        subscription.
+        the next charge; you keep what you&rsquo;ve paid for until then. Refunds are asked for from
+        Apple. Deleting your {APP_NAME} account doesn&rsquo;t cancel the subscription.
       </p>
 
       <h2>Sharing a Duo plan</h2>
       <p>
         One person buys a Duo plan and pays for it, and can invite one other person by their ID. Once that person
-        accepts, both can send, and they share what each month includes, and the free week if there is one. Either can
-        end the sharing at any time, and blocking the other person, or deleting your account, ends it too. It also ends
+        accepts, both can send, and they share what each month includes. Either can end the sharing at any time,
+        and blocking the other person, or deleting your account, ends it too. It also ends
         when the plan does. Whoever leaves keeps their account and messages, and can still read and hear; to send, they
         need a plan of their own. The second person can change once in each month of the plan.
       </p>

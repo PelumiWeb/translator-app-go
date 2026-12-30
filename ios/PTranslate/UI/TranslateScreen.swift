@@ -311,7 +311,7 @@ private struct InterpreterContent: View {
             )
         case .speaking(.phoneAllowanceUsed(let allowance)):
             let why = switch allowance {
-            case .trial: String(localized: "Your free week's minutes in your voice are used. Your voice comes back when your subscription starts.")
+            case .trial: String(localized: "Your free week's minutes in your voice are used. Subscribe to speak in your voice again.")
             case .month: String(localized: "This month's minutes in your voice are used. Your voice comes back when your subscription renews.")
             case .day: String(localized: "You've used the minutes in your voice that one day allows. Your voice comes back later.")
             }

@@ -15,16 +15,16 @@ struct BillingTests {
 
     @Test func whereTheUserStandsIsReadWithWhatTheyHaveUsed() async throws {
         server.enqueue(.json(status: 200, body: """
-            {"required":true,"state":"trial","until":"2026-11-30T09:00:00Z","renews":true,
+            {"required":true,"state":"trial","until":"2026-11-30T09:00:00Z","renews":false,
              "usage":{"period":"trial","voice_ms":200000,"voice_ms_limit":600000,"texts":12,"texts_limit":50}}
             """))
 
         let standing = try await client.standing()
 
-        #expect(standing.required && standing.state == .trial && standing.renews)
+        #expect(standing.required && standing.state == .trial && !standing.renews)
         #expect(standing.until == Date(timeIntervalSince1970: 1_796_029_200))
         #expect(standing.usage == Standing.Usage(period: .trial, amount: .init(voiceMS: 200_000, voiceMSLimit: 600_000, texts: 12, textsLimit: 50)))
-        #expect(standing.subscribed && standing.canSend)
+        #expect(standing.inFreeWeek && !standing.subscribed && standing.canSend && !standing.locked)
         #expect(server.requests.first?.path == "/v1/me/subscription")
     }
 
@@ -121,11 +121,39 @@ struct BillingTests {
         #expect(standing.canSend == canSend)
     }
 
+    @Test func theFreeWeekRunsOutOneKindAtATime() {
+        func freeWeek(voiceMS: Int, texts: Int) -> Standing {
+            Standing(required: true, state: .trial, usage: .init(
+                period: .trial, amount: .init(voiceMS: voiceMS, voiceMSLimit: 600_000, texts: texts, textsLimit: 50)
+            ))
+        }
+        let fresh = freeWeek(voiceMS: 599_000, texts: 49)
+        #expect(!fresh.locked && !fresh.freeVoiceUsedUp && !fresh.freeTextsUsedUp && !fresh.freeWeekUsedUp)
+        // The minutes are gone, and messages can still be sent.
+        let voice = freeWeek(voiceMS: 600_000, texts: 10)
+        #expect(voice.freeVoiceUsedUp && !voice.locked && voice.freeWeekUsedUp)
+        let texts = freeWeek(voiceMS: 0, texts: 50)
+        #expect(texts.freeTextsUsedUp && !texts.locked && texts.freeWeekUsedUp)
+        #expect(freeWeek(voiceMS: 601_000, texts: 50).locked)
+        // The week is over; and someone whose subscription ended is not told of a free week.
+        #expect(Standing(required: true, state: .none).locked && Standing(required: true, state: .none).freeWeekUsedUp)
+        #expect(Standing(required: true, state: .expired).locked && !Standing(required: true, state: .expired).freeWeekUsedUp)
+    }
+
+    @Test func aFreeTrialOfApplesIsASubscriptionAndTheFreeWeekIsNot() {
+        let apples = Standing(required: true, state: .trial, renews: true, plan: .solo)
+        #expect(apples.subscribed && !apples.inFreeWeek)
+        let ours = Standing(required: true, state: .trial)
+        #expect(!ours.subscribed && ours.inFreeWeek)
+        // While the server lets everyone send, nothing is locked.
+        #expect(!Standing(required: false, state: .none).locked && !Standing(required: false, state: .none).freeWeekUsedUp)
+    }
+
     @Test func thePlanInOneLine() throws {
         let locale = Locale(identifier: "en_GB")
         let until = Date(timeIntervalSince1970: 1_796_029_200) // 30 November 2026
         #expect(planLine(Standing(required: true, state: .none), locale: locale) == "Not subscribed")
-        #expect(planLine(Standing(required: true, state: .trial, until: until, renews: true), locale: locale) == "Free week · until 30 Nov")
+        #expect(planLine(Standing(required: true, state: .trial, until: until), locale: locale) == "Free week · until 30 Nov")
         #expect(planLine(Standing(required: true, state: .active, until: until, renews: true), locale: locale) == "Subscribed · renews 30 Nov")
         #expect(planLine(Standing(required: true, state: .active, until: until, renews: false), locale: locale) == "Subscribed · ends 30 Nov")
         #expect(planLine(Standing(required: true, state: .grace), locale: locale) == "Payment failed · Apple is retrying")
@@ -134,24 +162,22 @@ struct BillingTests {
     }
 
     @Test func aRefusalForWantOfASubscriptionSaysSo() {
-        #expect(RoomViewModel.refusal("subscription_required") == "Start your free week, or subscribe, to send. Your note is kept here to send then.")
+        #expect(RoomViewModel.refusal("subscription_required") == "Subscribe to send. Your note is kept here to send then.")
         #expect(RoomViewModel.refusal("monthly_limit_reached") == "You've sent as much as this month includes. You can send more when your subscription renews.")
-        #expect(RoomViewModel.refusal("trial_limit_reached") == "You've sent as much as the free week allows. Your subscription starts when the week ends.")
+        #expect(RoomViewModel.refusal("trial_limit_reached") == "You've sent as much as your free week includes. Subscribe to keep sending.")
     }
 
     @Test(arguments: [
-        (nil, Standing(required: true, state: .trial), Subscriptions.Outcome.started(trial: true)),
-        (nil, Standing(required: true, state: .active), .started(trial: false)),
-        (Subscriptions.Problem.unchecked, Standing(required: true, state: .none), .problem(.unchecked)),
-        (Subscriptions.Problem.inUse, nil, .problem(.inUse)),
-    ] as [(Subscriptions.Problem?, Standing?, Subscriptions.Outcome)])
-    func whatAPurchaseCameTo(problem: Subscriptions.Problem?, standing: Standing?, outcome: Subscriptions.Outcome) {
-        #expect(Subscriptions.Outcome.afterPurchase(problem: problem, standing: standing) == outcome)
+        (nil, .started),
+        (.unchecked, .problem(.unchecked)),
+        (.inUse, .problem(.inUse)),
+    ] as [(Subscriptions.Problem?, Subscriptions.Outcome)])
+    func whatAPurchaseCameTo(problem: Subscriptions.Problem?, outcome: Subscriptions.Outcome) {
+        #expect(Subscriptions.Outcome.afterPurchase(problem: problem) == outcome)
     }
 
     @Test func theAlertAfterThePaywallSaysWhatCameOfIt() {
-        #expect(Subscriptions.Outcome.started(trial: true).title == "Your free week has started")
-        #expect(Subscriptions.Outcome.started(trial: false).title == "You're subscribed")
+        #expect(Subscriptions.Outcome.started.title == "You're subscribed")
         #expect(Subscriptions.Outcome.pending.title == "Waiting for approval")
         #expect(Subscriptions.Outcome.failed.title == "That didn't go through")
         #expect(Subscriptions.Outcome.failed.message.contains("nothing was charged"))
@@ -159,10 +185,10 @@ struct BillingTests {
     }
 
     /// The StoreKit configuration file sells what App Store Connect sells: two monthly plans in one group, Duo above Solo,
-    /// each with its first week free. Read
+    /// neither with a free trial of Apple's, since the free week is the server's (ADR 0044). Read
     /// as a file, not sold through an SKTestSession: on the iOS 26.4 simulator the session fails to save its
     /// configuration, and StoreKit then answers from App Store Connect instead.
-    @Test @MainActor func thePlansAreAMonthWithAFreeWeek() throws {
+    @Test @MainActor func thePlansAreAMonthPaidFromTheStart() throws {
         let file = try #require(Bundle(for: TestBundleMarker.self).url(forResource: "Shinar", withExtension: "storekit"))
         let configuration = try JSONDecoder().decode(StoreKitConfiguration.self, from: Data(contentsOf: file))
 
@@ -176,9 +202,7 @@ struct BillingTests {
         #expect(plans.allSatisfy { !$0.familyShareable })
         for plan in plans {
             #expect(plan.recurringSubscriptionPeriod == "P1M")
-            let offer = try #require(plan.introductoryOffer)
-            #expect(offer.paymentMode == "free")
-            #expect(offer.subscriptionPeriod == "P1W" && offer.numberOfPeriods == 1)
+            #expect(plan.introductoryOffer == nil)
         }
     }
 }
@@ -202,8 +226,6 @@ private struct StoreKitConfiguration: Decodable {
 
     struct Offer: Decodable {
         let paymentMode: String
-        let subscriptionPeriod: String
-        let numberOfPeriods: Int
     }
 }
 

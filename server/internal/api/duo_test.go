@@ -13,13 +13,16 @@ import (
 )
 
 // newDuoAPI is a rooms world where a subscription is required and ada pays
-// for a Duo plan, with the real billing store.
+// for a Duo plan, with the real billing store. Everyone's free week is over.
 func newDuoAPI(t *testing.T) (roomsWorld, *billing.Store) {
 	t.Helper()
 	w := newRoomsWorld(t, map[string]string{"ada": "en", "rosa": "es", "bola": "yo"})
 	store := billing.NewStore(w.db)
 	w.api.Billing, w.api.RequireSubscription = &billing.Service{Store: store}, true
 	w.api.MonthLimits, w.api.DuoMonthLimits = rooms.Limits{Texts: 1}, rooms.Limits{Texts: 3}
+	if _, err := w.db.Exec(context.Background(), `UPDATE users SET free_week_started_at = '2026-01-01'`); err != nil {
+		t.Fatal(err)
+	}
 	ada, err := w.api.Accounts.UserForToken(context.Background(), w.tokens["ada"])
 	if err != nil {
 		t.Fatal(err)

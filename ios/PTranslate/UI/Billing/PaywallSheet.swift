@@ -1,9 +1,10 @@
 import StoreKit
 import SwiftUI
 
-/// The paywall: Apple's own subscription view for the two plans, which shows each one's price, the free week and how it
-/// renews in the person's currency, with Restore and the terms, as App Review asks (Guideline 3.1.2). Shinar's words
-/// go above it. Not designed yet: built from Glaze's type and colours.
+/// The paywall, for when the free week is over or used up, or for someone who wants a plan before: Apple's own
+/// subscription view for the two plans, which shows each one's price and how it renews in the person's currency, with
+/// Restore and the terms, as App Review asks (Guideline 3.1.2). Shinar's words go above it. Not designed yet: built from
+/// Glaze's type and colours.
 struct PaywallSheet: View {
     let subscriptions: Subscriptions
 
@@ -11,7 +12,7 @@ struct PaywallSheet: View {
 
     var body: some View {
         SubscriptionStoreView(productIDs: [Subscriptions.soloID, Subscriptions.duoID]) {
-            PaywallHeader(problem: subscriptions.problem)
+            PaywallHeader(freeWeekUsedUp: subscriptions.standing?.freeWeekUsedUp ?? false, problem: subscriptions.problem)
         }
         .subscriptionStoreControlStyle(.buttons)
         .storeButton(.visible, for: .restorePurchases)
@@ -40,19 +41,24 @@ struct PaywallSheet: View {
 }
 
 private struct PaywallHeader: View {
+    let freeWeekUsedUp: Bool
     let problem: Subscriptions.Problem?
 
     var body: some View {
         VStack(spacing: 14) {
             Text(Brand.name).textRole(.name).foregroundStyle(Palette.ink)
             Text("Be heard in your own voice").textRole(.bodyStrong).foregroundStyle(Palette.link)
+            if freeWeekUsedUp {
+                Text("Your free week is used up. Choose a plan to keep sending.")
+                    .textRole(.bodyStrong).foregroundStyle(Palette.ink)
+                    .multilineTextAlignment(.center)
+            }
             VStack(spacing: 8) {
                 Text("Send voice notes and messages to anyone. They hear them in their language, in your voice.")
-                // The cap is the server's (TRIAL_VOICE_MINUTES and TRIAL_TEXT_MESSAGES); change the two together.
-                Text("Your free week includes 10 minutes in your voice, for voice notes and Face to face, and 50 messages.")
-                // What a month includes is the server's too (SOLO_, DUO_ and PLAN_DAILY_ settings, ADRs 0041 and 0043).
-                Text("After it, Solo includes 60 minutes and 500 messages a month, for one person.")
-                Text("Duo is for two people. They share the free week, then 120 minutes and 1,000 messages a month.")
+                // What a month includes is the server's (SOLO_, DUO_ and PLAN_DAILY_ settings, ADRs 0041 and 0043);
+                // change the two together.
+                Text("Solo includes 60 minutes in your voice and 500 messages a month, for one person.")
+                Text("Duo is for two people, who share 120 minutes and 1,000 messages a month.")
                 Text("On both plans, each person can send up to 5 minutes and 50 messages a day.")
                 Text("Reading and hearing what you're sent is always free.")
             }
@@ -107,7 +113,7 @@ private struct PaywallPresentation: ViewModifier {
 extension Subscriptions.Outcome {
     var title: String {
         switch self {
-        case .started(let trial): trial ? String(localized: "Your free week has started") : String(localized: "You're subscribed")
+        case .started: String(localized: "You're subscribed")
         case .pending: String(localized: "Waiting for approval")
         case .problem, .failed: String(localized: "That didn't go through")
         }
@@ -115,10 +121,7 @@ extension Subscriptions.Outcome {
 
     var message: String {
         switch self {
-        case .started(let trial):
-            trial
-                ? String(localized: "Send voice notes and messages in your voice. Unless you cancel, it becomes the monthly subscription when the week ends.")
-                : String(localized: "Thank you. Send voice notes and messages in your voice, to anyone.")
+        case .started: String(localized: "Thank you. Send voice notes and messages in your voice, to anyone.")
         case .pending: String(localized: "Your purchase is waiting for someone to approve it. It starts as soon as they do.")
         case .problem(let problem): problem.words
         case .failed: String(localized: "The purchase couldn't be completed, and nothing was charged. Please try again.")
@@ -126,7 +129,7 @@ extension Subscriptions.Outcome {
     }
 }
 
-/// The interpreter, for someone with no subscription: what it does, and the way in.
+/// The interpreter, once the free week or its minutes are used up: what it does, and the way back in.
 struct LockedInterpreter: View {
     let onSeePlan: () -> Void
 
@@ -139,9 +142,9 @@ struct LockedInterpreter: View {
                 .background(Palette.glaze, in: RoundedRectangle(cornerRadius: 20))
                 .accessibilityHidden(true)
             Text("Face to face").textRole(.name).foregroundStyle(Palette.ink).accessibilityAddTraits(.isHeader)
-            Text("Two people, one phone, each speaking their own language. It comes with your free week, and with the subscription after it.")
+            Text("Two people, one phone, each speaking their own language. Both plans include it.")
                 .textRole(.body).foregroundStyle(Palette.ink2).multilineTextAlignment(.center)
-            Button("Start your free week", action: onSeePlan).buttonStyle(PrimaryButtonStyle())
+            Button("See the plans", action: onSeePlan).buttonStyle(PrimaryButtonStyle())
             Spacer()
         }
         .padding(.horizontal, 32)

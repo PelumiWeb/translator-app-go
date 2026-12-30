@@ -33,12 +33,6 @@
           "familyShareable" : false,
           "groupNumber" : 2,
           "internalID" : "6E9F1A27",
-          "introductoryOffer" : {
-            "internalID" : "7B3C5D82",
-            "numberOfPeriods" : 1,
-            "paymentMode" : "free",
-            "subscriptionPeriod" : "P1W"
-          },
           "localizations" : [
             {
               "description" : "Send voice notes and messages in your voice",
@@ -66,12 +60,6 @@
           "familyShareable" : false,
           "groupNumber" : 1,
           "internalID" : "3D7A9C54",
-          "introductoryOffer" : {
-            "internalID" : "4C8E2B19",
-            "numberOfPeriods" : 1,
-            "paymentMode" : "free",
-            "subscriptionPeriod" : "P1W"
-          },
           "localizations" : [
             {
               "description" : "For two people who share one plan",

@@ -114,7 +114,7 @@ private struct MainTabs: View {
                 }
             }
             Tab("Face to face", systemImage: "bubble.left.and.bubble.right", value: TabID.interpreter) {
-                if container.subscriptions.locked {
+                if container.subscriptions.voiceLocked {
                     LockedInterpreter { paywall = true }
                 } else {
                     TranslateScreen(viewModel: translate, hasOwnVoice: container.voice.state.duration != nil)
@@ -150,7 +150,7 @@ private struct MainTabs: View {
             }
         }
         .task {
-            await offerTheTrialOnce()
+            await offerThePlansOnce()
         }
         .onChange(of: scenePhase) { _, phase in
             // Back from Settings, where a subscription can be cancelled, or from buying elsewhere.
@@ -158,7 +158,15 @@ private struct MainTabs: View {
             Task {
                 await container.subscriptions.refresh()
                 await container.duo.refresh()
+                await offerThePlansOnce()
             }
+        }
+        .onChange(of: translate.stage) { old, _ in
+            // The free week's minutes ran out in Face to face: once the words have been said, in the phone's voice.
+            if case .speaking(.phoneAllowanceUsed(.trial)) = old { paywall = true }
+        }
+        .onChange(of: paywall) { _, open in
+            if !open { Task { await container.subscriptions.refresh() } }
         }
         .onChange(of: container.voice.state.duration == nil) { _, deleted in
             // The links to it stopped with the voice, and what it said is no longer offered to share.
@@ -167,12 +175,13 @@ private struct MainTabs: View {
         .paywall(isPresented: $paywall, subscriptions: container.subscriptions)
     }
 
-    /// The first time someone reaches the app with no subscription, the paywall is offered once, with "Not now".
-    private func offerTheTrialOnce() async {
+    /// Someone new has the whole app for their free week, and no paywall (ADR 0044). The first time they come back
+    /// with it over or used up, the plans are offered once, with "Not now".
+    private func offerThePlansOnce() async {
         let subscriptions = container.subscriptions
         if subscriptions.standing == nil { await subscriptions.refresh() }
-        guard let id = container.account.profile?.id, subscriptions.locked, subscriptions.standing?.state == Standing.State.none else { return }
-        let key = "paywallOffered.\(id)"
+        guard let id = container.account.profile?.id, subscriptions.locked, subscriptions.standing?.freeWeekUsedUp == true else { return }
+        let key = "plansOffered.\(id)"
         guard !UserDefaults.standard.bool(forKey: key) else { return }
         UserDefaults.standard.set(true, forKey: key)
         paywall = true
@@ -240,7 +249,10 @@ private struct RoomDestination: View {
                 if notifications.roomOnScreen == roomID { notifications.roomOnScreen = nil }
             }
             .task(id: scenePhase) {
-                if scenePhase == .active { await notifications.clear(roomID: roomID) }
+                guard scenePhase == .active else { return }
+                await notifications.clear(roomID: roomID)
+                // So that a free week used up shows before something is recorded, not after.
+                if subscriptions.standing?.inFreeWeek == true { await subscriptions.refresh() }
             }
     }
 }

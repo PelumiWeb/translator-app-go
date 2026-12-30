@@ -182,6 +182,11 @@ export default function Privacy() {
         <li>A listening link, with its words and speech: 7 days, or until you stop it, or delete your voice or your account.</li>
         <li>Who shared a Duo plan, and when: until the person who pays for it deletes their account.</li>
         <li>How long the interpreter&rsquo;s speech was, in the free week or a subscription: until you delete your account.</li>
+        <li>
+          That you have had your free week, once your account is deleted: a code made from your Apple or Google sign-in,
+          which doesn&rsquo;t say who you are, so that a new account doesn&rsquo;t start another. For as long as{" "}
+          {APP_NAME} gives a free week.
+        </li>
         <li>The waitlist: until {APP_NAME} is out and we&rsquo;ve told you, or until you ask.</li>
         <li>Deleted data can stay in the database&rsquo;s automatic backups for up to 35 days, until they are replaced.</li>
       </ul>
@@ -190,8 +195,9 @@ export default function Privacy() {
       <p>
         Change your name, ID, language or voice in Profile. Delete your voice in Profile, under Your voice. Delete your
         account in Profile: your profile, your voice and everything you said in your rooms are deleted with it, except a
-        message someone reported, which stays with their report until we have looked into it. This can&rsquo;t be undone. If you can&rsquo;t open the app, write to <Contact /> with your ID, and we&rsquo;ll delete it
-        for you.
+        message someone reported, which stays with their report until we have looked into it, and a code
+        that says you have had your free week (above). This can&rsquo;t be undone. If you can&rsquo;t open the app, write
+        to <Contact /> with your ID, and we&rsquo;ll delete it for you.
       </p>
       <p>
         You can also ask us for a copy of what we keep about you, or to correct it: write to <Contact />. If you&rsquo;re

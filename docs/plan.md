@@ -46,8 +46,8 @@ milestone 18: daily limits (checkpoint 18.5) and the waitlist (18.6).
 On 2026-11-21 the owner decided to take the app to the App Store with the
 features it has today, and chose:
 
-- **No free use on the App Store.** A new person gets a free trial, with a
-  cap of its own, then pays by subscription to keep using Shinar
+- **No free use on the App Store.** A new person gets a free week, with a
+  cap of its own and nothing to buy (since 2026-12-30), then pays by subscription to keep using Shinar
   (milestone 21).
 - **The iPhone first, on its own.** Payment through Apple's In-App Purchase
   only. New phone work is built on the iPhone only until Android catches up
@@ -1966,7 +1966,8 @@ physical goods, does not apply. Under the Small Business Program, Apple keeps
   new Shinar account does not bring a second one. Apple's signed record says
   when a period is the free trial, so the server applies the trial's cap
   then. A trial run by our server, without payment details, would let anyone
-  start again with a new account.
+  start again with a new account. *Changed on 2026-12-30: the free week is the
+  server's, with nothing bought (checkpoint 21.5).*
 - **Only senders pay.** Sending a voice note or a message, and using the
   interpreter, needs the trial or the subscription. Reading and hearing what
   you are sent does not, and neither does asking for a text message's voice:
@@ -2171,6 +2172,21 @@ on Profile** (built 2026-12-16, at the owner's request)
   minutes, need a purchase Apple signed: a sandbox purchase on a real iPhone,
   which waits for the Paid Applications Agreement (21.1)
 
+**Checkpoint 21.5: the app first, the paywall after the free week** (owner's ask
+of 2026-12-30, ADR 0044)
+
+- [x] Server: the free week begins with the account, nothing bought; a
+  subscription or a Duo seat comes before it; a deleted account leaves a hash,
+  so that it is given once. Migration 0019
+- [x] iPhone: no paywall for someone new. It comes when a send is refused, before
+  a recording there are no minutes for, after Face to face has used the last of
+  them, and once when the app opens with the week over
+- [x] The paywall, privacy pages, terms, website and listing say so
+- [ ] The owner, in App Store Connect: remove the introductory offer (the free
+  week) from both products
+- Verify: `make server-test`; `make ios-test`; on a phone, sign up with an
+  account that never had one and send a note with nothing bought
+
 ---
 
 ## [ ] Milestone 22: Android catches up, and Google Play
@@ -2193,7 +2209,8 @@ language (18.20, ADR 0038: the choice of language, the message in it from
 Android's own translations, the website's links in the QR code, App Links
 with `/.well-known/assetlinks.json`, reading `/i/` and `/add/` links in the
 scanner, which today refuses an iPhone's new codes, and a Google Play
-button on the page, with the iPhone's test cases), what is used on Profile
+button on the page, with the iPhone's test cases), the free week with nothing bought and
+where the paywall comes after it (21.5, ADR 0044), what is used on Profile
 (21.4: the bricks for the daily limits; the trial's minutes with the
 paywall, and Face to face saying why it speaks in the phone's voice; the month and the day of milestone
 23, `monthly_limit_reached` with it), listening links (milestone 24), the Duo
@@ -2251,7 +2268,7 @@ The handoff's part C. ADR 0043.
   invitation in the You tab with a badge
 - [x] 25.3 The terms, privacy pages, website and listing say both plans
 - [ ] 25.4 The owner, in App Store Connect: the product
-  `com.pelumi.shinar.duo.monthly` at $8.99 with the 7-day trial, in the group
+  `com.pelumi.shinar.duo.monthly` at $8.99, in the group
   "Shinar", level 1, with Solo at level 2; Family Sharing off; multiseat
   purchases off for **both** products
 - [ ] 25.5 In the Sandbox, with two accounts: one purchase lets both send and
@@ -2329,8 +2346,8 @@ Still open:
    on the iPhone, one test on a real phone settles whether iOS decodes it and
    whether WhatsApp's share menu offers the app. The reply reaches WhatsApp as
    an audio file, not a voice-note bubble.
-9. Settled 2026-11-21: one subscription at $4.99 a month, Apple's 7-day free
-   trial, and only senders pay (milestone 21). The trial's cap, 10 minutes of
+9. Settled 2026-11-21: one subscription at $4.99 a month, a free week (the
+   server's since 2026-12-30, ADR 0044), and only senders pay (milestone 21). The trial's cap, 10 minutes of
    voice notes and 50 messages, confirmed 2026-11-23.
 10. Settled 2026-11-22: the owner's company runs Shinar, a private company
     limited by shares registered in Nigeria, under Nigerian law (checkpoints

@@ -117,9 +117,9 @@ type Config struct {
 	// for no one.
 	ReportsNotifyHandle string
 
-	// RequireSubscription makes sending need the free trial or a
+	// RequireSubscription makes sending need the free week (ADR 0044) or a
 	// subscription (BILLING=on, ADR 0034). Purchases are taken and recorded
-	// either way. The trial's cap is counted over the whole trial.
+	// either way. The trial's cap is counted over the whole week.
 	RequireSubscription bool
 	TrialVoiceMinutes   int
 	TrialTexts          int

@@ -1,6 +1,7 @@
 # ADR 0043: The Duo plan: one pays, two send
 
-Status: accepted, 2026-12-29
+Status: accepted, 2026-12-29. The free week is no longer part of a plan, so
+it is not shared: ADR 0044.
 
 ## Context
 

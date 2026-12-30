@@ -241,9 +241,9 @@ struct RoomScreen: View {
                 // Before recording, not after: nothing is recorded that could not be sent.
                 Banner(
                     systemImage: "waveform",
-                    title: "Start your free week to send",
+                    title: "Subscribe to keep sending",
                     message: "Reading and hearing what \(other?.shownName ?? String(localized: "Someone")) sends you is always free.",
-                    action: "See the plan",
+                    action: "See the plans",
                     onAction: { paywall = true }
                 )
             }
@@ -287,7 +287,11 @@ struct RoomScreen: View {
                 }
                 TextComposer(
                     draft: $viewModel.draft, other: other, myLanguage: viewModel.myLanguage.map(Language.init),
-                    showsMic: !viewModel.micDenied, onSend: viewModel.sendTextTapped, onMic: viewModel.micTapped
+                    showsMic: !viewModel.micDenied,
+                    // One kind can run out in the free week before the other. The paywall comes before the recording,
+                    // and what was typed stays.
+                    onSend: { if subscriptions.standing?.freeTextsUsedUp == true { paywall = true } else { viewModel.sendTextTapped() } },
+                    onMic: { if subscriptions.voiceLocked { paywall = true } else { viewModel.micTapped() } }
                 )
             }
             .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 10)

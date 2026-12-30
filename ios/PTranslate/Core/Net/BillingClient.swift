@@ -3,9 +3,11 @@ import Foundation
 /// Where the user stands with the subscription, as the server works it out from Apple's signed records (ADR 0034).
 struct Standing: Decodable, Equatable, Sendable {
     enum State: String, Decodable, Sendable {
-        /// Never subscribed.
+        /// Never subscribed, and the free week is over.
         case none
-        case trial, active
+        /// In the free week, which the server gives with nothing bought (ADR 0044).
+        case trial
+        case active
         /// A payment failed and Apple is retrying: still allowed to send meanwhile.
         case grace
         /// Ended, cancelled or refunded.
@@ -80,7 +82,7 @@ struct Standing: Decodable, Equatable, Sendable {
     let renews: Bool
     /// Nil when the user may not send at all, when there are no limits, and from a server that does not say.
     let usage: Usage?
-    /// Nil when the user may not send, and from a server that does not say.
+    /// Nil in the free week, when the user may not send, and from a server that does not say.
     let plan: Plan?
     /// Someone else pays for the plan: when it renews is then left out.
     let guest: Bool
@@ -111,14 +113,36 @@ struct Standing: Decodable, Equatable, Sendable {
         case required, state, until, renews, usage, plan, guest
     }
 
-    /// Subscribed, in the trial, or in the grace period.
-    var subscribed: Bool { state == .trial || state == .active || state == .grace }
+    /// There is a subscription that works now: paid for, in the grace period, or in a free trial of Apple's, which has
+    /// a plan where the free week has none.
+    var subscribed: Bool { state == .active || state == .grace || (state == .trial && plan != nil) }
+
+    /// With nothing bought yet, and not needing to: what is used counts against the free week.
+    var inFreeWeek: Bool { required && state == .trial && plan == nil }
+
+    /// The free week's minutes in the user's voice are used up. Messages may be left.
+    var freeVoiceUsedUp: Bool {
+        guard inFreeWeek, let amount = usage?.amount, amount.voiceMSLimit > 0 else { return false }
+        return amount.voiceMS >= amount.voiceMSLimit
+    }
+
+    /// The free week's messages are used up. Minutes may be left.
+    var freeTextsUsedUp: Bool {
+        guard inFreeWeek, let amount = usage?.amount, amount.textsLimit > 0 else { return false }
+        return amount.texts >= amount.textsLimit
+    }
 
     /// When the month's amount starts again from nothing: at the renewal. Nil when there is none to come.
     var startsAgain: Date? { state == .active && renews ? until : nil }
 
     /// Whether the user may send: always, while the server does not require a subscription.
-    var canSend: Bool { !required || subscribed }
+    var canSend: Bool { !required || subscribed || state == .trial }
+
+    /// Nothing more can be sent without a plan: neither the free week nor a subscription is left to send on.
+    var locked: Bool { !canSend || (freeVoiceUsedUp && freeTextsUsedUp) }
+
+    /// The free week was had, and some or all of it is used up: why the paywall is showing.
+    var freeWeekUsedUp: Bool { required && ((state == .none) || freeVoiceUsedUp || freeTextsUsedUp) }
 }
 
 /// The backend's view of the subscription: where the user stands, and the purchases this phone passes on.

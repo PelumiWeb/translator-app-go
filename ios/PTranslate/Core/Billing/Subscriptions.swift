@@ -8,8 +8,9 @@ import StoreKit
 @MainActor
 @Observable
 final class Subscriptions {
-    /// The two plans, each a month with a week's free trial, as set up in App Store Connect: in one subscription
-    /// group, so that a person has one of them at a time, and Duo above Solo, so that going to it is an upgrade.
+    /// The two plans, each a month, as set up in App Store Connect: in one subscription group, so that a person has one
+    /// of them at a time, and Duo above Solo, so that going to it is an upgrade. Neither has a free trial of Apple's:
+    /// the free week comes before them, from the server (ADR 0044).
     static let soloID = "com.pelumi.shinar.monthly"
     static let duoID = "com.pelumi.shinar.duo.monthly"
 
@@ -27,8 +28,8 @@ final class Subscriptions {
 
     /// What came of a purchase made on the paywall, for the screen to say once the paywall has closed.
     enum Outcome: Equatable, Identifiable {
-        /// It went through: in the free trial, or subscribed.
-        case started(trial: Bool)
+        /// It went through: they are subscribed.
+        case started
         /// Waiting for someone to approve it, such as a family organiser (Ask to Buy).
         case pending
         /// Bought, but the server did not count it.
@@ -39,9 +40,8 @@ final class Subscriptions {
         var id: String { String(describing: self) }
 
         /// After a purchase went through and was handed to the server: what the user is told.
-        static func afterPurchase(problem: Problem?, standing: Standing?) -> Outcome {
-            if let problem { return .problem(problem) }
-            return .started(trial: standing?.state == .trial)
+        static func afterPurchase(problem: Problem?) -> Outcome {
+            problem.map(Outcome.problem) ?? .started
         }
     }
 
@@ -51,8 +51,12 @@ final class Subscriptions {
     /// The last purchase's outcome, until the screen has said it (`takeOutcome`).
     private(set) var outcome: Outcome?
 
-    /// The paywall stands between the user and sending: the server requires a subscription, and they have none.
-    var locked: Bool { standing.map { !$0.canSend } ?? false }
+    /// The paywall stands between the user and sending: the server requires a subscription, they have none, and their
+    /// free week is over or used up.
+    var locked: Bool { standing?.locked ?? false }
+
+    /// The same for anything in their voice, whose minutes can run out before the free week's messages do.
+    var voiceLocked: Bool { locked || standing?.freeVoiceUsedUp == true }
 
     @ObservationIgnored private let client: BillingClient
     @ObservationIgnored private let userID: @MainActor () -> String?
@@ -92,7 +96,7 @@ final class Subscriptions {
         case .success(let verification):
             problem = nil
             await deliver(verification)
-            outcome = .afterPurchase(problem: problem, standing: standing)
+            outcome = .afterPurchase(problem: problem)
         case .pending:
             outcome = .pending
         case .userCancelled:

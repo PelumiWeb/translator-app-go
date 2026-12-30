@@ -167,6 +167,10 @@ func (a *API) handleAppleNotification(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *API) writeSubscription(w http.ResponseWriter, r *http.Request, user accounts.User, access billing.Access) {
+	if !a.RequireSubscription && access.Plan == "" && access.CanSend() {
+		// While everyone may send, there is no free week to speak of.
+		access = billing.Access{State: billing.StateNone, Payer: user.ID}
+	}
 	response := subscriptionResponse{Required: a.RequireSubscription, State: string(access.State), Renews: access.Renews}
 	if !access.Until.IsZero() {
 		response.Until = &access.Until
@@ -231,7 +235,7 @@ func (a *API) mayUse(w http.ResponseWriter, r *http.Request, user accounts.User)
 	}
 	if !access.CanSend() {
 		// 402, which the phones do not retry: the answer is the paywall.
-		writeError(w, http.StatusPaymentRequired, "subscription_required", "start the free trial, or subscribe, to send")
+		writeError(w, http.StatusPaymentRequired, "subscription_required", "the free week is over: subscribe to send")
 		return nil, false
 	}
 	return a.allowance(user, access), true

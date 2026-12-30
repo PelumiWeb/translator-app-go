@@ -239,7 +239,7 @@ struct ProfileScreen: View {
                 CardDivider()
             } else if !standing.subscribed {
                 Button { paywall = true } label: {
-                    CardRow(title: standing.state == .none ? "Start your free week" : "Subscribe", chevron: false, tint: Palette.link)
+                    CardRow(title: "Subscribe", chevron: false, tint: Palette.link)
                 }
                 CardDivider()
             }

@@ -25,12 +25,16 @@ var (
 type State string
 
 const (
-	StateNone    State = "none"    // never subscribed
-	StateTrial   State = "trial"   // in the free trial
+	StateNone    State = "none"    // never subscribed, and the free week is over
+	StateTrial   State = "trial"   // in the free week, or a free trial of Apple's
 	StateActive  State = "active"  // paid for
 	StateGrace   State = "grace"   // a payment failed; Apple is retrying, and they keep access meanwhile
 	StateExpired State = "expired" // ended, cancelled or refunded
 )
+
+// FreeWeek is how long someone new may send before they have to subscribe
+// (ADR 0044). Its cap can end it sooner.
+const FreeWeek = 7 * 24 * time.Hour
 
 // Access is what someone may do, and until when.
 type Access struct {
@@ -42,11 +46,13 @@ type Access struct {
 	// Since is when the current period began: the start of what the trial's
 	// cap or the month's allowance counts.
 	Since time.Time
-	// FreeTrial says that the period is the free trial, which stays so in the
-	// grace period after it: nothing has been paid yet.
+	// FreeTrial says that the period is the free week or a free trial of
+	// Apple's, which stays so in the grace period after it: nothing has been
+	// paid yet.
 	FreeTrial bool
-	// Plan is what the subscription includes, and Payer whose it is: the
-	// person themself, or who gave them the second seat of a Duo plan.
+	// Plan is what the subscription includes, empty in the free week, and
+	// Payer whose it is: the person themself, or who gave them the second seat
+	// of a Duo plan.
 	Plan  Plan
 	Payer string
 	// Shares is whose use counts against the period (ADR 0043).
@@ -195,7 +201,8 @@ func accountNamed(ctx context.Context, tx pgx.Tx, token string) string {
 
 // Access is where userID stands at now. A Duo plan of their own comes first,
 // then the seat they hold in someone else's, then any other subscription of
-// their own: the seat includes more than Solo does.
+// their own: the seat includes more than Solo does. The free week counts only
+// when none of these does.
 func (s *Store) Access(ctx context.Context, userID string, now time.Time) (Access, error) {
 	access, err := ownAccess(ctx, s.db, userID, now)
 	if err != nil {
@@ -221,7 +228,30 @@ func (s *Store) Access(ctx context.Context, userID string, now time.Time) (Acces
 			return Access{}, err
 		}
 	}
+	if !access.CanSend() {
+		return s.freeWeek(ctx, userID, now, access)
+	}
 	return access, nil
+}
+
+// freeWeek is where userID stands in their free week, or otherwise, once it
+// is over.
+func (s *Store) freeWeek(ctx context.Context, userID string, now time.Time, otherwise Access) (Access, error) {
+	var started *time.Time
+	err := s.db.QueryRow(ctx, `SELECT free_week_started_at FROM users WHERE id = $1`, userID).Scan(&started)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return otherwise, nil // deleted meanwhile
+	}
+	if err != nil {
+		return Access{}, fmt.Errorf("reading the free week: %w", err)
+	}
+	if started == nil || !now.Before(started.Add(FreeWeek)) {
+		return otherwise, nil
+	}
+	return Access{
+		State: StateTrial, Until: started.Add(FreeWeek), Since: *started, FreeTrial: true, Payer: userID,
+		Shares: []allowance.Share{{UserID: userID, From: *started}},
+	}, nil
 }
 
 // ownAccess is where userID stands with the subscriptions they pay for: the

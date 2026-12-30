@@ -108,7 +108,13 @@ func (s *Store) findOrCreate(ctx context.Context, provider, subject, email, name
 	created := false
 	switch {
 	case errors.Is(err, pgx.ErrNoRows):
-		if err := tx.QueryRow(ctx, `INSERT INTO users (display_name) VALUES ($1) RETURNING id`, name).Scan(&userID); err != nil {
+		// The free week begins with the account, unless they had one with an
+		// account since deleted.
+		if err := tx.QueryRow(ctx, `
+			INSERT INTO users (display_name, free_week_started_at)
+			SELECT $1, CASE WHEN EXISTS (SELECT 1 FROM free_weeks_used WHERE identity_hash = $2) THEN NULL ELSE now() END
+			RETURNING id`, name, identityHash(provider, subject),
+		).Scan(&userID); err != nil {
 			return User{}, false, fmt.Errorf("creating a user: %w", err)
 		}
 		if _, err := tx.Exec(ctx,
@@ -235,16 +241,52 @@ func (s *Store) AppleRefreshTokens(ctx context.Context, userID string) ([]string
 	return tokens, nil
 }
 
-// DeleteUser deletes a user, and with them their identities and sessions.
+// DeleteUser deletes a user, and with them their identities and sessions. All
+// that stays of them is a hash of each identity, which says that their free
+// week is used (ADR 0044).
 func (s *Store) DeleteUser(ctx context.Context, userID string) error {
-	tag, err := s.db.Exec(ctx, `DELETE FROM users WHERE id = $1`, userID)
+	err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
+		// Test accounts, the ones with an email address, are left out: App
+		// Review deletes one and signs in again. An address would also be easy
+		// to guess from its hash, which Apple's and Google's IDs are not.
+		rows, err := tx.Query(ctx, `SELECT provider, subject FROM identities WHERE user_id = $1 AND provider <> $2`, userID, ProviderEmail)
+		if err != nil {
+			return err
+		}
+		hashes, err := pgx.CollectRows(rows, func(row pgx.CollectableRow) ([]byte, error) {
+			var provider, subject string
+			err := row.Scan(&provider, &subject)
+			return identityHash(provider, subject), err
+		})
+		if err != nil {
+			return err
+		}
+		if _, err := tx.Exec(ctx,
+			`INSERT INTO free_weeks_used (identity_hash) SELECT unnest($1::bytea[]) ON CONFLICT DO NOTHING`, hashes,
+		); err != nil {
+			return err
+		}
+		tag, err := tx.Exec(ctx, `DELETE FROM users WHERE id = $1`, userID)
+		if err != nil {
+			return err
+		}
+		if tag.RowsAffected() == 0 {
+			return ErrNoUser
+		}
+		return nil
+	})
+	if errors.Is(err, ErrNoUser) {
+		return err
+	}
 	if err != nil {
 		return fmt.Errorf("deleting the user: %w", err)
 	}
-	if tag.RowsAffected() == 0 {
-		return ErrNoUser
-	}
 	return nil
+}
+
+func identityHash(provider, subject string) []byte {
+	sum := sha256.Sum256([]byte(provider + ":" + subject))
+	return sum[:]
 }
 
 const selectUser = `SELECT id, display_name, coalesce(handle, ''), language, services_consent FROM users`

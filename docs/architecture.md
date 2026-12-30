@@ -634,17 +634,18 @@ translation, are not filtered.
 
 | Endpoint | What it does |
 | --- | --- |
-| `GET /v1/me/subscription` | `{ "required", "state", "until", "renews", "usage" }`: `state` is `none`, `trial`, `active`, `grace` or `expired`; `usage` is what was used (below); `required` is false while `BILLING` is off, when the phone shows no paywall |
+| `GET /v1/me/subscription` | `{ "required", "state", "until", "renews", "usage" }`: `state` is `none`, `trial` (the free week, with no `plan`), `active`, `grace` or `expired`; `usage` is what was used (below); `required` is false while `BILLING` is off, when the phone shows no paywall |
 | `POST /v1/me/subscription/apple` | JSON `signed_transaction` (StoreKit's JWS) and optional `signed_renewal_info`, after a purchase, a restore, and when the app opens. `200` with the subscription; `400 invalid_purchase`, `403 not_your_purchase`, `409 subscription_in_use` |
 | `POST /v1/billing/apple/notifications` | the App Store's server notifications, version 2: JSON `signedPayload`. No sign-in; `400` for one that does not verify, `500` for one that could not be applied, which Apple sends again |
 
 Every record is checked before it is believed: its chain to Apple Root CA -
 G3, kept in the program; Apple's marks on the leaf and the intermediate; the
 ES256 signature; the bundle ID. With `BILLING=on`, sending a message and the
-interpreter's work need the trial or a subscription (`402
-subscription_required`); in the trial the cap counts from its start (`429
-trial_limit_reached`), also through the grace period when the first payment
-fails. The trial's minutes are minutes in the person's
+interpreter's work need the free week or a subscription (`402
+subscription_required`). The free week begins with the account and needs no
+purchase (`users.free_week_started_at`, ADR 0044); its cap counts from its
+start (`429 trial_limit_reached`). A subscription, or a seat in a Duo plan,
+comes before it. Its minutes are minutes in the person's
 voice: voice notes and the interpreter's speech (`/v1/speech`), by its real
 length once made and at 80 ms a character while being made, all added up by
 the `voice_use` view (ADR 0034, addendum). Purchases are recorded with the
@@ -783,6 +784,9 @@ CREATE INDEX jobs_ready ON jobs (run_at) WHERE status = 'queued';
 -- account, product, environment, the period and whether it is the trial,
 -- revoked_at, auto_renew, grace_until) and store_notifications (each of
 -- Apple's notifications once). Migration 0012, ADR 0034.
+-- The free week (21.5): users.free_week_started_at, NULL for someone who had
+-- one with an account since deleted; free_weeks_used, a hash of each deleted
+-- account's sign-in ID. Migration 0019, ADR 0044.
 -- Block and report (16.1): blocks (blocker, blocked); reports (reporter and
 -- reported, the reported as they were, reason, note, a copy of the message,
 -- closed_at, outcome); users.suspended_at; jobs.kind gains 'report', with
@@ -1039,7 +1043,7 @@ No DI framework, no Retrofit, no Room.
 | AuthenticationServices, Security (Keychain) | part of the SDK; Sign in with Apple and keeping the session token (ADR 0018) |
 | Core Image, VisionKit | part of the SDK; drawing the user's QR code, and scanning someone's |
 | UserNotifications, and the Push Notifications capability | part of the SDK; notifications through APNs, with no Firebase (ADR 0026) |
-| StoreKit 2, and the In-App Purchase capability (*added* 2026-11-21) | part of the SDK; the subscription and its free trial (milestone 21) |
+| StoreKit 2, and the In-App Purchase capability (*added* 2026-11-21) | part of the SDK; the subscription (milestone 21) |
 | whisper.cpp (the same submodule) | the same engine as on Android |
 | CMake and Ninja, through Homebrew | build whisper.cpp into an xcframework. Already installed on the dev machine (CMake 4.0, Ninja 1.12), but new as build tools of this project |
 | Swift Testing | tests; part of Xcode |
@@ -1125,6 +1129,10 @@ Written in the milestone where the decision is implemented.
 | 0038 | Invitations in the listener's language (written) | 18 |
 | 0039 | Monthly budgets for the paid engines (written) | 18 |
 | 0040 | Kept audio in Cloudflare R2 (written) | 18 |
+| 0041 | A month's allowance and a daily limit (written) | 23 |
+| 0042 | Listening links (written) | 24 |
+| 0043 | The Duo plan (written) | 25 |
+| 0044 | A free week with nothing bought (written) | 21 |
 
 ## 8. Known limits
 
@@ -1163,8 +1171,8 @@ in their own language: what one says reaches the other in the listener's
 language and the speaker's voice. Breaking that language barrier is the whole
 point, and the theme of everything the apps and the website say (ADR 0033). Voice notes first (milestone 14), then text
 messages (15). Live calls (17) are dropped for now (2026-11-21). On the App
-Store, Shinar is paid from the start (milestone 21): a free trial with a cap,
-then a subscription, on the iPhone first.
+Store, Shinar is paid (milestone 21): a free week with a cap and nothing to
+buy (ADR 0044), then a subscription, on the iPhone first.
 
 What stays: the two native apps and their seams; transcription on the phone
 with the server as the fallback; the Go server, Postgres, the job queue and
@@ -1202,7 +1210,7 @@ What changes:
 - **Calls** (milestone 17, dropped for now): a stream, not jobs; designed
   if they come back.
 - **Paying** (milestone 21): Apple's In-App Purchase on the iPhone, a
-  subscription with a free trial. The phone buys with StoreKit; the server
+  subscription after a free week. The phone buys with StoreKit; the server
   checks Apple's signed records itself and decides what each person may
   send. Google Play's billing comes with milestone 22.
 - **Going live** (milestone 18): a public HTTPS server, storage for audio,
