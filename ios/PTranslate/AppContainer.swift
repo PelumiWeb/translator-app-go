@@ -68,6 +68,8 @@ final class AppContainer {
     /// Hands the session to `push` each time it changes. Lives as long as the app.
     private let followSession: Task<Void, Never>
     private let followSubscription: Task<Void, Never>
+    /// Brings the user's voice back whenever someone is signed in and this phone has no copy of it.
+    private let restoreVoice: Task<Void, Never>
 
     /// The recording of the user's voice, in the app's private files.
     let voice: any VoiceSampleStore = FileVoiceSampleStore(directory: .applicationSupportDirectory.appending(path: "voice"))
@@ -139,6 +141,15 @@ final class AppContainer {
                 await nextChange { _ = account.session }
             }
         }
+        let voiceRestorer = KeptVoiceRestorer(account: account, voice: voice)
+        restoreVoice = Task { [weak account] in
+            while let account, !Task.isCancelled {
+                let token = account.token
+                await voiceRestorer.restore()
+                // Someone else may have signed in while it was fetched.
+                if account.token == token { await nextChange { _ = account.session } }
+            }
+        }
         roomFeed = RoomFeed(rooms: rooms)
         let models = ModelManager(
             backend: backend,
@@ -182,12 +193,12 @@ final class AppContainer {
             }
         }
 
-        let (voice, player, spokenClip) = (voice, player, spokenClip)
+        let (player, spokenClip) = (player, spokenClip)
         let phoneVoice = SystemSpeechSynthesizer()
         let synthesizer = FallbackSpeechSynthesizer(
             preferred: RemoteSpeechSynthesizer(
                 backend: backend,
-                hasVoice: { @MainActor in voice.state.duration != nil },
+                hasVoice: { await voiceRestorer.restore() },
                 keep: { @MainActor audio, language, jobID in spokenClip.keep(audio, language: language, jobID: jobID) },
                 play: { @MainActor audio in try await player.play(audio) },
                 stopPlaying: { @MainActor in player.stop() }
@@ -224,6 +235,7 @@ final class AppContainer {
         measureWhenReady.cancel()
         followSession.cancel()
         followSubscription.cancel()
+        restoreVoice.cancel()
     }
 
     /// Multilingual "base", quantised: 57 MB. The reasons are in ADR 0004.

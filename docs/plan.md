@@ -2180,6 +2180,8 @@ first. Android gets what was built for the iPhone alone from milestone 16
 on: block and report (the screens, `you_blocked`, and leaving `***` out of
 the phone's voice; the server's side is shared), `account_suspended` at
 sign-in, the day headings in a room, asking before words leave the phone,
+fetching the kept voice again when a first try is cut off (2026-12-30:
+`KeptVoiceRestorer`, with its test cases),
 the voice passage in the person's language with its words sent as
 `transcript` and the interpreter speaking in the kept voice (18.15), the
 app's words in 20 languages (18.16: Android's `strings.xml` per language),

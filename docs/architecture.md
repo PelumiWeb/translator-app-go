@@ -290,7 +290,10 @@ milestone 22, which shows the English passage to everyone.
 - It never leaves the phone by any other route: it is excluded from cloud
   backup and from transfer to a new phone (Android's backup rules, iOS's
   backup exclusion). From milestone 13 the server keeps each user's voice,
-  with their consent (section 9, ADR 0016). So are the Whisper model, which can be downloaded again,
+  with their consent (section 9, ADR 0016). On the iPhone, `KeptVoiceRestorer`
+  brings it back to a phone without a copy: at launch, at sign-in, and again
+  before speaking, so a fetch that is cut off is never the last try
+  (2026-12-30). Also excluded are the Whisper model, which can be downloaded again,
   and Android's `device` preferences, which describe this phone only.
 
 The app has three screens, the interpreter, settings and recording the voice,

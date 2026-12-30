@@ -201,7 +201,8 @@ private struct InterpreterContent: View {
                     .foregroundStyle(Palette.onGlaze)
                     .textSelection(.enabled)
             }
-            if idle, state.canShareVoice {
+            // From the moment it is heard, not only once it has been said to the end.
+            if idle || speaking, state.canShareVoice {
                 Button { sharing = true } label: {
                     Label(state.makingLink ? "Making the link…" : "Share in your voice", systemImage: "square.and.arrow.up")
                         .textRole(.previewStrong)

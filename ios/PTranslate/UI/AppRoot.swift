@@ -47,7 +47,7 @@ private struct OnboardingFlow: View {
     init(container: AppContainer, voiceSetup: VoiceSetupViewModel) {
         self.container = container
         self.voiceSetup = voiceSetup
-        _viewModel = State(initialValue: OnboardingViewModel(account: container.account, voice: container.voice, phoneLanguage: container.phoneLanguage))
+        _viewModel = State(initialValue: OnboardingViewModel(account: container.account, phoneLanguage: container.phoneLanguage))
     }
 
     var body: some View {
@@ -257,7 +257,7 @@ private struct EditProfileScreen: View {
         self.onSaved = onSaved
         phoneLanguage = container.phoneLanguage
         _viewModel = State(
-            initialValue: OnboardingViewModel(account: container.account, voice: container.voice, phoneLanguage: container.phoneLanguage, editing: true)
+            initialValue: OnboardingViewModel(account: container.account, phoneLanguage: container.phoneLanguage, editing: true)
         )
     }
 

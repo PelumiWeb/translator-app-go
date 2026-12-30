@@ -32,7 +32,6 @@ final class OnboardingViewModel {
     private(set) var saved = false
 
     @ObservationIgnored private let account: Account
-    @ObservationIgnored private let voice: any VoiceSampleStore
     @ObservationIgnored private let editing: Bool
     @ObservationIgnored private let checkDelay: Duration
     /// The check of the ID being typed; replaced, and so cancelled, by the next keystroke.
@@ -40,9 +39,8 @@ final class OnboardingViewModel {
     /// Saving a step, or signing out from the first; owned here so it ends with the screen.
     @ObservationIgnored private var work: Task<Void, Never>?
 
-    init(account: Account, voice: any VoiceSampleStore, phoneLanguage: Language?, editing: Bool = false, checkDelay: Duration = .milliseconds(400)) {
+    init(account: Account, phoneLanguage: Language?, editing: Bool = false, checkDelay: Duration = .milliseconds(400)) {
         self.account = account
-        self.voice = voice
         self.editing = editing
         self.checkDelay = checkDelay
         let profile = account.profile
@@ -80,7 +78,6 @@ final class OnboardingViewModel {
             let profile = account.profile
             self.name = profile?.displayName ?? ""
             if let handle = profile?.handle, !handle.isEmpty { handleChanged(handle) } else { handleChanged(Self.suggestedHandle(from: self.name)) }
-            if account.step == .done { await restoreVoice() }
         } catch let error as BackendError {
             signInProblem = switch true {
             case error.status == 0: String(localized: "No connection. Check you're online, then try again.")
@@ -187,12 +184,6 @@ final class OnboardingViewModel {
                 problem = String(localized: "That could not be saved just now. Please try again.")
             }
         }
-    }
-
-    /// On a new phone, the voice kept on the server comes back, so the interpreter speaks in it too.
-    private func restoreVoice() async {
-        guard (try? await account.keptVoice()) != nil, let wav = try? await account.keptVoiceAudio(), let audio = try? PCMAudio(wav: wav) else { return }
-        try? await voice.save(audio)
     }
 
     /// Thrown by a step's work to stay on the step without showing a problem: it has shown its own.
