@@ -1825,6 +1825,15 @@ owner's request; to be uploaded by them)
 - Verify: open the files; `docs/marketing/app-store/source/render.sh` draws
   the pictures again and checks each one's size.
 
+**Checkpoint 18.24: iPhone only for the first version** (the owner's choice,
+2027-01-01)
+
+- `TARGETED_DEVICE_FAMILY` is 1. The screens were never laid out for an iPad,
+  and Apple does not let a released app drop iPad. On an iPad it runs as an
+  iPhone app, which App Review may do.
+- iPad can come in an update: a limited width for the screens and the
+  conversation, a look the owner approves, and 13-inch screenshots.
+
 **Checkpoint 18.12: paid engines, within a monthly budget** (the server
 built 2026-12-27)
 - Paying people cannot be cut off by a free allowance that everyone shares.
