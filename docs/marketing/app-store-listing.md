@@ -11,7 +11,7 @@ server do; if either changes, change this too.
    USPTO (United States), UKIPO (United Kingdom), and the Nigerian registry.
    WIPO's Global Brand Database searches many at once. Look for the same or a
    similar-sounding name on software or messaging. ADR 0021.
-2. **The icon.** It is still the old design's. It is part of the build.
+2. **The icon** is part of the build: the S since 2026-12-30 (ADR 0045).
 3. **The server** is up, with `BILLING=on`, and the build has the paywall.
 
 ## App information
@@ -82,14 +82,16 @@ Privacy: https://shinar.app/privacy
 
 ## Screenshots
 
-At least one set for the 6.9-inch iPhone; Apple scales it for the others. In
-this order, each with real words from the app and Rosa's story:
+Ready to upload, in `app-store/` (its README says which file goes where): six
+screenshots, an app preview, the header and the search results image. In this
+order, each with real words from the app and Rosa's story:
 
-1. A room, with a Spanish note heard in English. "They hear you in their language, in your voice."
-2. Recording a note. "Talk in your language."
+1. A room, with a Spanish note heard in English. "She speaks Spanish. You hear English, in her voice."
+2. Recording a note. "Talk in your language. They hear theirs."
 3. Face to face. "Two people, one phone."
-4. Recording your voice. "Your voice, with your agreement."
-5. Add someone. "Only people you know."
+4. Recording your voice. "Record your voice once. It stays yours."
+5. Add someone. "Only people with your ID can find you."
+6. Chats, in dark. "Everyone you love, in your language."
 
 ## App Privacy
 

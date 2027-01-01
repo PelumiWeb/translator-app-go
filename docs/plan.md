@@ -1813,6 +1813,18 @@ after the owner saw it more and more; iPhone only)
 - Verify: `make ios-test`; `make ios-device IOS_BACKEND=...`, leave the app
   for a few minutes and come back; then turn on Airplane Mode for 10 seconds
 
+**Checkpoint 18.23: the App Store's pictures** (built 2026-12-31, at the
+owner's request; to be uploaded by them)
+
+- In `docs/marketing/app-store/`: six iPhone screenshots, an app preview, and
+  the two images Apple now takes for the product page's header and for search
+  results. English only.
+- The screens are the app's own, with Rosa's story, from a throwaway copy
+  with a stand-in microphone and server. The README there says how to take
+  them again; nothing was added to the app.
+- Verify: open the files; `docs/marketing/app-store/source/render.sh` draws
+  the pictures again and checks each one's size.
+
 **Checkpoint 18.12: paid engines, within a monthly budget** (the server
 built 2026-12-27)
 - Paying people cannot be cut off by a free allowance that everyone shares.

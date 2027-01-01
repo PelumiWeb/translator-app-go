@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- The App Store's pictures, one per #name. render.sh draws each at its exact size. Colours and type are Glaze's
+     (docs/design/glaze/README.md); the screens in screens/ are the app's own (capture/). -->
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Display; font-weight: 700; src: url(../../../../ios/PTranslate/Resources/Fonts/FunnelDisplay-Bold.ttf); }
+  @font-face { font-family: Display; font-weight: 500; src: url(../../../../ios/PTranslate/Resources/Fonts/FunnelDisplay-Medium.ttf); }
+  :root { --glaze: #1A4BB0; --ink: #0D2A6B; --gold: #F2B23A; --surface: #EEF2FA; --night: #0B1633; --white: #FFFFFF; --pale: #DCE5F6; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: Display; overflow: hidden; }
+  main { position: relative; overflow: hidden; }
+  .phone { position: absolute; background: #05143C; }
+  .phone img { display: block; width: 100%; }
+  .shot { width: 1320px; height: 2868px; }
+  .shot h1 { position: absolute; left: 60px; right: 60px; top: 128px; height: 390px; display: grid; place-content: center;
+    text-align: center; white-space: nowrap; font-size: 112px; line-height: 1.06; letter-spacing: -0.03em; font-weight: 700; }
+  .shot .phone { left: 142px; top: 590px; width: 1036px; padding: 18px; border-radius: 158px; }
+  .shot .phone img { border-radius: 140px; }
+  .gold { background: var(--gold); color: var(--ink); }
+  .pale { background: var(--pale); color: var(--ink); }
+  .cobalt { background: var(--glaze); color: var(--white); }
+  .night { background: var(--night); color: var(--white); }
+  .night .phone { background: #33457A; padding: 6px; border-radius: 146px; left: 154px; width: 1012px; top: 602px; }
+
+  .card { width: 886px; height: 1920px; display: grid; place-content: center; text-align: center; }
+  .card h1 { font-size: 122px; line-height: 1.04; letter-spacing: -0.03em; }
+  .card img { height: 420px; margin-bottom: 40px; }
+  .card small { display: block; margin-top: 60px; font-size: 56px; font-weight: 500; letter-spacing: -0.02em; }
+
+  .header { width: 3840px; height: 1646px; background: linear-gradient(90deg, var(--gold) 50%, var(--glaze) 50%); }
+  .header p { position: absolute; top: 482px; font-size: 196px; line-height: 0.98; white-space: nowrap; letter-spacing: -0.03em; font-weight: 700; }
+  .header svg { position: absolute; left: 0; top: 0; }
+
+  .search { width: 3840px; height: 2560px; background: var(--gold); color: var(--ink); }
+  .search h1 { position: absolute; left: 836px; top: 850px; font-size: 192px; line-height: 0.98; letter-spacing: -0.035em; font-weight: 700; }
+  .search p { position: absolute; left: 842px; top: 1500px; font-size: 92px; line-height: 1.12; letter-spacing: -0.02em; font-weight: 500; }
+  .search .phone { left: 1760px; top: -1010px; width: 1480px; padding: 26px; border-radius: 226px; }
+  .search .phone img { border-radius: 200px; }
+</style>
+<body>
+<script>
+  const shots = {
+    "1-hear-them": ["gold", "room", "She speaks Spanish.<br>You hear English,<br>in her voice."],
+    "2-talk": ["pale", "record", "Talk in your language.<br>They hear theirs."],
+    "3-face-to-face": ["cobalt", "face", "Two people,<br>one phone."],
+    "4-your-voice": ["gold", "voice", "Record your voice once.<br>It stays yours."],
+    "5-add-someone": ["pale", "add", "Only people with<br>your ID can find you."],
+    "6-chats": ["night", "chats-dark", "Everyone you love,<br>in your language."],
+  };
+  // Between the scenes of the app preview.
+  const mark = `<img src="../../../design/glaze/mark/assets/svg/mark-on-cobalt.svg"><br>shinar<br><small>Break the language barrier.</small>`;
+  const cards = {
+    "card-1": ["gold", "Rosa speaks<br>Spanish.<br>Mateo speaks<br>English."],
+    "card-2": ["cobalt", "He answers<br>in English.<br>She hears<br>Spanish."],
+    "card-3": ["gold", "Side by side:<br>two people,<br>one phone."],
+    "card-4": ["cobalt end", mark],
+  };
+  const name = location.hash.slice(1);
+  const main = document.body.appendChild(document.createElement("main"));
+
+  if (shots[name]) {
+    const [colour, screen, words] = shots[name];
+    main.className = `shot ${colour}`;
+    main.innerHTML = `<h1>${words}</h1><div class="phone"><img src="screens/${screen}.png"></div>`;
+  } else if (cards[name]) {
+    const [colour, words] = cards[name];
+    main.className = `card ${colour}`;
+    main.innerHTML = `<h1>${words}</h1>`;
+  } else if (name === "search") {
+    main.className = "search";
+    main.innerHTML = `<h1>Break the<br>language<br>barrier.</h1><p>Be heard in your<br>own voice.</p><div class="phone"><img src="screens/room.png"></div>`;
+  } else {
+    // One sentence crossing from one language to the other on one voice, drawn in the app's bricks.
+    main.className = "header";
+    const w = 49, h = 35, gap = 14, floor = 1130, step = w + gap;
+    let bricks = "";
+    for (let i = 0; i * step < 3840; i++) {
+      const x = i * step + (3840 / 2 % step) + gap / 2 - step, middle = Math.abs(x + w / 2 - 1920) / 1920;
+      const loud = Math.abs(Math.sin(i * 1.13)) * 0.6 + Math.abs(Math.sin(i * 0.47 + 1)) * 0.4;
+      // Low under the words, and rising towards the edges.
+      const count = 1 + Math.round(loud * (middle < 0.45 ? 3 : 3 + (middle - 0.45) * 24));
+      const colour = x + w / 2 < 1920 ? "#0D2A6B" : "#F2B23A";
+      for (let n = 0; n < count; n++) bricks += `<rect x="${x}" y="${floor - n * (h + gap) - h}" width="${w}" height="${h}" rx="10" fill="${colour}"/>`;
+    }
+    main.innerHTML = `<svg width="3840" height="1646">${bricks}</svg>
+      <p lang="es" style="left:1097px;color:#0D2A6B">Ven en<br>agosto.</p><p style="left:1985px;color:#fff">Come in<br>August.</p>`;
+  }
+</script>
