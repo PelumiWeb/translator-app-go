@@ -1834,6 +1834,17 @@ owner's request; to be uploaded by them)
 - iPad can come in an update: a limited width for the screens and the
   conversation, a look the owner approves, and 13-inch screenshots.
 
+**Checkpoint 18.25: the microphone and camera prompts** (2027-01-02, after
+App Review's automated check refused version 1.0, build 13)
+
+- English had no entry in `InfoPlist.xcstrings`, so Xcode shipped the key's
+  name as the prompt. It has one now, and both prompts say what is done and
+  give an example, in all 21 languages.
+- The local network text, about the development server, is in Debug builds
+  only.
+- Test: `PermissionPromptTests` reads both prompts in every language from the
+  built app.
+
 **Checkpoint 18.12: paid engines, within a monthly budget** (the server
 built 2026-12-27)
 - Paying people cannot be cut off by a free allowance that everyone shares.

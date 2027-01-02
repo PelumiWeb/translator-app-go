@@ -11,9 +11,9 @@
 	<key>CFBundleDisplayName</key>
 	<string>$(APP_NAME)</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>$(APP_NAME) records what you say so it can write it down and translate it.</string>
+	<string>$(APP_NAME) records what you say, to write it down, translate it and speak it in your voice. For example, a voice note you record in English can be heard in Spanish.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>$(APP_NAME) scans the QR code of someone you want to add.</string>
+	<string>$(APP_NAME) scans the QR code of someone you want to add. For example, point it at the code on a friend's phone to start a conversation.</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -25,8 +25,6 @@
 			</array>
 		</dict>
 	</array>
-	<key>NSLocalNetworkUsageDescription</key>
-	<string>$(APP_NAME) talks to the development server on this network.</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

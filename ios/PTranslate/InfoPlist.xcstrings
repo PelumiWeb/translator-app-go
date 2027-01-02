@@ -32,259 +32,259 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يمسح رمز QR لشخص تريد إضافته."
+            "value" : "يمسح رمز QR لشخص تريد إضافته. على سبيل المثال، وجّه الكاميرا إلى الرمز على هاتف صديق لبدء محادثة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scannt den QR-Code einer Person, die du hinzufügen möchtest."
+            "value" : "Scannt den QR-Code einer Person, die du hinzufügen möchtest. Richte die Kamera zum Beispiel auf den Code auf dem Handy eines Freundes, um eine Unterhaltung zu beginnen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scans the QR code of someone you want to add. For example, point it at the code on a friend's phone to start a conversation."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escanea el código QR de alguien a quien quieres añadir."
+            "value" : "Escanea el código QR de alguien a quien quieres añadir. Por ejemplo, apunta al código en el teléfono de un amigo para empezar una conversación."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scanne le code QR d'une personne que vous voulez ajouter."
+            "value" : "Scanne le code QR d'une personne que vous voulez ajouter. Par exemple, visez le code sur le téléphone d'un ami pour commencer une conversation."
           }
         },
         "ha" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yana duba lambar QR ta wanda kuke son ƙarawa."
+            "value" : "Yana duba lambar QR ta wanda kuke son ƙarawa. Misali, nuna kyamara ga lambar da ke wayar aboki don fara hira."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "जिसे आप जोड़ना चाहते हैं, उसका QR कोड स्कैन करता है।"
+            "value" : "जिसे आप जोड़ना चाहते हैं, उसका QR कोड स्कैन करता है। उदाहरण के लिए, बातचीत शुरू करने के लिए कैमरे को दोस्त के फ़ोन पर दिख रहे कोड की ओर करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Memindai kode QR orang yang ingin kamu tambahkan."
+            "value" : "Memindai kode QR orang yang ingin kamu tambahkan. Misalnya, arahkan kamera ke kode di ponsel teman untuk memulai percakapan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scansiona il codice QR di qualcuno che vuoi aggiungere."
+            "value" : "Scansiona il codice QR di qualcuno che vuoi aggiungere. Per esempio, inquadra il codice sul telefono di un amico per iniziare una conversazione."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "追加したい人のQRコードを読み取ります。"
+            "value" : "追加したい人のQRコードを読み取ります。たとえば、友だちのスマートフォンに表示されたコードにカメラを向けると、会話を始められます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "추가하려는 사람의 QR 코드를 스캔합니다."
+            "value" : "추가하려는 사람의 QR 코드를 스캔합니다. 예를 들어 친구의 휴대폰에 있는 코드를 비추면 대화를 시작할 수 있습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scant de QR-code van iemand die je wilt toevoegen."
+            "value" : "Scant de QR-code van iemand die je wilt toevoegen. Richt de camera bijvoorbeeld op de code op de telefoon van een vriend om een gesprek te beginnen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skanuje kod QR osoby, którą chcesz dodać."
+            "value" : "Skanuje kod QR osoby, którą chcesz dodać. Na przykład skieruj aparat na kod w telefonie znajomego, aby rozpocząć rozmowę."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lê o código QR de alguém que você quer adicionar."
+            "value" : "Lê o código QR de alguém que você quer adicionar. Por exemplo, aponte a câmera para o código no celular de um amigo para começar uma conversa."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сканирует QR-код человека, которого вы хотите добавить."
+            "value" : "Сканирует QR-код человека, которого вы хотите добавить. Например, наведите камеру на код в телефоне друга, чтобы начать разговор."
           }
         },
         "sw" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Huchanganua msimbo wa QR wa mtu unayetaka kumwongeza."
+            "value" : "Huchanganua msimbo wa QR wa mtu unayetaka kumwongeza. Kwa mfano, elekeza kamera kwenye msimbo ulio kwenye simu ya rafiki ili kuanza mazungumzo."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eklemek istediğin kişinin QR kodunu tarar."
+            "value" : "Eklemek istediğin kişinin QR kodunu tarar. Örneğin, sohbet başlatmak için kamerayı arkadaşının telefonundaki koda tut."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сканує QR-код людини, яку ви хочете додати."
+            "value" : "Сканує QR-код людини, яку ви хочете додати. Наприклад, наведіть камеру на код у телефоні друга, щоб почати розмову."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quét mã QR của người bạn muốn thêm."
+            "value" : "Quét mã QR của người bạn muốn thêm. Ví dụ, hướng camera vào mã trên điện thoại của bạn bè để bắt đầu trò chuyện."
           }
         },
         "yo" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ó ń ka kóòdù QR ẹni tí o fẹ́ fi kún un."
+            "value" : "Ó ń ka kóòdù QR ẹni tí o fẹ́ fi kún un. Fún àpẹẹrẹ, kọjú kámẹ́rà sí kóòdù tó wà lórí fóònù ọ̀rẹ́ rẹ láti bẹ̀rẹ̀ ìbánisọ̀rọ̀."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "扫描你想添加的人的二维码。"
-          }
-        }
-      }
-    },
-    "NSLocalNetworkUsageDescription" : {
-      "comment" : "Privacy - Local Network Usage Description",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Shinar talks to the development server on this network."
+            "value" : "扫描你想添加的人的二维码。例如，将相机对准朋友手机上的二维码，即可开始对话。"
           }
         }
       }
     },
     "NSMicrophoneUsageDescription" : {
-      "comment" : "Privacy - Microphone Usage Description. English comes from Info.plist, with the app's name; the translations leave the name out, since the prompt's title already shows it (ADR 0021).",
+      "comment" : "Privacy - Microphone Usage Description. English has to be here too: without it Xcode ships the key's name as the text, which App Review refused on 2027-01-02. All leave the app's name out, since the prompt's title already shows it (ADR 0021).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يسجّل ما تقوله ليكتبه ويترجمه."
+            "value" : "يسجّل ما تقوله ليكتبه ويترجمه وينطقه بصوتك. على سبيل المثال، يمكن سماع رسالة صوتية تسجّلها بالعربية باللغة الإسبانية."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nimmt auf, was du sagst, um es aufzuschreiben und zu übersetzen."
+            "value" : "Nimmt auf, was du sagst, um es aufzuschreiben, zu übersetzen und in deiner Stimme zu sprechen. Zum Beispiel kann eine Sprachnachricht, die du auf Deutsch aufnimmst, auf Spanisch gehört werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Records what you say, to write it down, translate it and speak it in your voice. For example, a voice note you record in English can be heard in Spanish."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Graba lo que dices para escribirlo y traducirlo."
+            "value" : "Graba lo que dices para escribirlo, traducirlo y decirlo con tu voz. Por ejemplo, una nota de voz que grabas en español se puede escuchar en inglés."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enregistre ce que vous dites pour l'écrire et le traduire."
+            "value" : "Enregistre ce que vous dites pour l'écrire, le traduire et le dire avec votre voix. Par exemple, un message vocal enregistré en français peut être écouté en espagnol."
           }
         },
         "ha" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yana naɗar abin da kuke faɗa don a rubuta shi kuma a fassara shi."
+            "value" : "Yana naɗar abin da kuke faɗa don a rubuta shi, a fassara shi, kuma a faɗe shi da muryarku. Misali, ana iya jin saƙon murya da kuka naɗa da Hausa a cikin Turanci."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आप जो कहते हैं उसे लिखने और अनुवाद करने के लिए रिकॉर्ड करता है।"
+            "value" : "आप जो कहते हैं उसे लिखने, अनुवाद करने और आपकी आवाज़ में बोलने के लिए रिकॉर्ड करता है। उदाहरण के लिए, हिन्दी में रिकॉर्ड किया गया आपका वॉइस नोट स्पेनिश में सुना जा सकता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Merekam ucapanmu agar bisa ditulis dan diterjemahkan."
+            "value" : "Merekam ucapanmu agar bisa ditulis, diterjemahkan, dan diucapkan dengan suaramu. Misalnya, pesan suara yang kamu rekam dalam bahasa Indonesia bisa didengar dalam bahasa Spanyol."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Registra ciò che dici per scriverlo e tradurlo."
+            "value" : "Registra ciò che dici per scriverlo, tradurlo e pronunciarlo con la tua voce. Per esempio, un messaggio vocale che registri in italiano può essere ascoltato in spagnolo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "話した内容を文字にして翻訳するために録音します。"
+            "value" : "話した内容を文字にして翻訳し、あなたの声で伝えるために録音します。たとえば、日本語で録音したボイスメッセージを、相手はスペイン語で聞けます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "말한 내용을 받아 적고 번역하기 위해 녹음합니다."
+            "value" : "말한 내용을 받아 적고 번역하여 내 목소리로 들려주기 위해 녹음합니다. 예를 들어 한국어로 녹음한 음성 메시지를 상대방이 스페인어로 들을 수 있습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Neemt op wat je zegt om het op te schrijven en te vertalen."
+            "value" : "Neemt op wat je zegt om het op te schrijven, te vertalen en in jouw stem uit te spreken. Een spraakbericht dat je in het Nederlands opneemt, kan bijvoorbeeld in het Spaans worden beluisterd."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nagrywa to, co mówisz, aby to zapisać i przetłumaczyć."
+            "value" : "Nagrywa to, co mówisz, aby to zapisać, przetłumaczyć i wypowiedzieć twoim głosem. Na przykład wiadomości głosowej nagranej po polsku można posłuchać po hiszpańsku."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grava o que você diz para escrever e traduzir."
+            "value" : "Grava o que você diz para escrever, traduzir e falar com a sua voz. Por exemplo, uma mensagem de voz que você grava em português pode ser ouvida em espanhol."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Записывает то, что вы говорите, чтобы записать это текстом и перевести."
+            "value" : "Записывает то, что вы говорите, чтобы записать это текстом, перевести и произнести вашим голосом. Например, голосовое сообщение, записанное на русском, можно услышать на испанском."
           }
         },
         "sw" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hurekodi unachosema ili kiandikwe na kutafsiriwa."
+            "value" : "Hurekodi unachosema ili kiandikwe, kitafsiriwe na kusemwa kwa sauti yako. Kwa mfano, ujumbe wa sauti unaorekodi kwa Kiswahili unaweza kusikilizwa kwa Kiingereza."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Söylediklerini yazıya dökmek ve çevirmek için kaydeder."
+            "value" : "Söylediklerini yazıya dökmek, çevirmek ve senin sesinle söylemek için kaydeder. Örneğin, Türkçe kaydettiğin bir sesli mesaj İspanyolca dinlenebilir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Записує те, що ви говорите, щоб записати це текстом і перекласти."
+            "value" : "Записує те, що ви говорите, щоб записати це текстом, перекласти й озвучити вашим голосом. Наприклад, голосове повідомлення, записане українською, можна почути іспанською."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ghi âm lời bạn nói để viết ra và dịch."
+            "value" : "Ghi âm lời bạn nói để viết ra, dịch và đọc lại bằng giọng của bạn. Ví dụ, tin nhắn thoại bạn ghi bằng tiếng Việt có thể được nghe bằng tiếng Tây Ban Nha."
           }
         },
         "yo" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ó ń gba ohun tí o sọ sílẹ̀ kí ó lè kọ ọ́ sílẹ̀ kí ó sì túmọ̀ rẹ̀."
+            "value" : "Ó ń gba ohun tí o sọ sílẹ̀ kí ó lè kọ ọ́ sílẹ̀, kí ó túmọ̀ rẹ̀, kí ó sì sọ ọ́ ní ohùn rẹ. Fún àpẹẹrẹ, a lè gbọ́ ọ̀rọ̀ ohùn tí o gbà sílẹ̀ ní Yorùbá ní èdè Gẹ̀ẹ́sì."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "录下你说的话，以便写成文字并翻译。"
+            "value" : "录下你说的话，以便写成文字、翻译并用你的声音说出来。例如，你用中文录制的语音消息，对方可以听到西班牙语版本。"
           }
         }
       }
